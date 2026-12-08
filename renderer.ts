@@ -2074,7 +2074,7 @@ export function renderCourseSchematicMap(
   const toY = (wy: number) => padTop + ((wy - minY) / worldSpanY) * plotH;
   const baseLineY = canvasH - 12;
 
-  // Colored zone bands & labels (Free Play Sandbox & Level 6 Boss Course Zones)
+  // Colored zone bands (Free Play Sandbox & Level 6 Boss Course Zones)
   if (mapZones && mapZones.length > 0) {
     for (let i = 0; i < mapZones.length; i++) {
       const z = mapZones[i];
@@ -2094,20 +2094,6 @@ export function renderCourseSchematicMap(
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Zone header pill
-      ctx.fillStyle = z.color;
-      ctx.strokeStyle = WINTER.snow;
-      ctx.lineWidth = 1.4;
-      traceRoundedRect(ctx, zx1 + 3, 10, Math.max(24, zw - 6), 22, 5);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = z.color === THEME.yellow ? THEME.ink : '#FFFFFF';
-      ctx.font = `800 9px ${THEME.fontDisplay}`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      const shortLabel = z.name.split('&')[0].trim();
-      ctx.fillText(shortLabel, zx1 + zw * 0.5, 21, Math.max(20, zw - 12));
       ctx.restore();
     }
   }
@@ -2514,6 +2500,30 @@ export function renderCourseSchematicMap(
     );
     ctx.restore();
   }
+
+  // Labels stay above schematic obstacles, including tall boss-course overhangs.
+  for (const z of mapZones ?? []) {
+    const zx1 = Math.max(padLeft, toX(z.xStart));
+    const zx2 = Math.min(canvasW - padRight, toX(z.xEnd));
+    const zw = Math.max(4, zx2 - zx1);
+    ctx.save();
+    // Zone header pill
+    ctx.fillStyle = z.color;
+    ctx.strokeStyle = WINTER.snow;
+    ctx.lineWidth = 1.4;
+    traceRoundedRect(ctx, zx1 + 3, 10, Math.max(24, zw - 6), 22, 5);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = z.color === THEME.yellow ? THEME.ink : '#FFFFFF';
+    ctx.font = `800 9px ${THEME.fontDisplay}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const shortLabel = z.name.split('&')[0].trim();
+    ctx.fillText(shortLabel, zx1 + zw * 0.5, 21, Math.max(20, zw - 12));
+    ctx.restore();
+  }
+
 }
 
 // ============================================================================
