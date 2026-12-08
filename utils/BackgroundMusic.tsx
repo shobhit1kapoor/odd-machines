@@ -258,6 +258,10 @@ export function BackgroundMusic({
 
   const effectiveMuted = isMuted || platformMuted;
   const sanitizedVolume = clampGain(volume);
+  // Loading may finish after the controls change. Async setup must use the
+  // latest settings rather than the render that started the fetch.
+  const latestSettingsRef = useRef({muted: effectiveMuted, volume: sanitizedVolume});
+  latestSettingsRef.current = {muted: effectiveMuted, volume: sanitizedVolume};
 
   // Sync latest playing state ref
   useEffect(() => {
@@ -297,7 +301,8 @@ export function BackgroundMusic({
     try {
       const ctx = new AudioContextClass();
       const masterGain = ctx.createGain();
-      const targetGain = effectiveMuted ? 0 : sanitizedVolume;
+      const settings = latestSettingsRef.current;
+      const targetGain = settings.muted ? 0 : settings.volume;
       const now = Number.isFinite(ctx.currentTime)
         ? Math.max(0, ctx.currentTime)
         : 0;
@@ -482,12 +487,28 @@ export function BackgroundMusic({
     if (useFallback) {
       const audio = fallbackAudioRef.current;
       if (!audio) return;
-      if (isPlaying) {
-        void audio.play().catch(() => {});
-      } else {
-        audio.pause();
+      const syncPlayback = () => {
+        if (isPlayingRef.current && !document.hidden) {
+          void audio.play().catch(() => {});
+        } else {
+          audio.pause();
+        }
+      };
+      // A browser can reject the initial autoplay attempt. Retry within the
+      // next user gesture without requiring a change to the playing prop.
+      const gestures = ['pointerdown', 'keydown', 'touchstart', 'click'] as const;
+      for (const event of gestures) {
+        window.addEventListener(event, syncPlayback, {passive: true});
       }
-      return;
+      document.addEventListener('visibilitychange', syncPlayback);
+      syncPlayback();
+      return () => {
+        for (const event of gestures) {
+          window.removeEventListener(event, syncPlayback);
+        }
+        document.removeEventListener('visibilitychange', syncPlayback);
+        audio.pause();
+      };
     }
 
     const ctx = audioCtxRef.current;
@@ -580,6 +601,7 @@ export function BackgroundMusic({
         src={url}
         loop
         autoPlay={isPlaying}
+        muted={effectiveMuted}
         style={{display: 'none'}}
       />
     );

@@ -89,6 +89,13 @@ export function useOverlayFocusNavigation(
   containerRef: RefObject<HTMLElement>,
   autoFocus = true,
 ): void {
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const wasAutoFocusRef = useRef(false);
+  if (autoFocus && !wasAutoFocusRef.current && typeof document !== 'undefined') {
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  }
+  wasAutoFocusRef.current = autoFocus;
   useEffect(() => {
     const container = containerRef.current;
     if (autoFocus && container) {
@@ -114,7 +121,7 @@ export function useOverlayFocusNavigation(
           ) ??
           focusables.find(isVisible) ??
           focusables[0];
-        target?.focus();
+        (target ?? container).focus();
       }
     }
 
@@ -122,6 +129,34 @@ export function useOverlayFocusNavigation(
       if (e.defaultPrevented) return;
       const currentContainer = containerRef.current;
       if (!currentContainer) return;
+      if (e.key === 'Tab' && currentContainer.getAttribute('aria-modal') === 'true') {
+        const modals = Array.from(
+          document.querySelectorAll<HTMLElement>('[role="dialog"][aria-modal="true"]'),
+        ).filter(isVisible).sort((a, b) =>
+          (Number.parseInt(getComputedStyle(a).zIndex, 10) || 0) -
+          (Number.parseInt(getComputedStyle(b).zIndex, 10) || 0),
+        );
+        if (modals[modals.length - 1] !== currentContainer) return;
+        const items = Array.from(currentContainer.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"]), [contenteditable="true"]',
+        )).filter((element) => element.tabIndex >= 0 && isVisible(element));
+        const index = items.indexOf(document.activeElement as HTMLElement);
+        if (!items.length) {
+          e.preventDefault();
+          currentContainer.focus();
+        } else if (index < 0 || (!e.shiftKey && index === items.length - 1)) {
+          e.preventDefault();
+          (e.shiftKey ? items[items.length - 1] : items[0]).focus();
+        } else if (e.shiftKey && index === 0) {
+          e.preventDefault();
+          items[items.length - 1].focus();
+        }
+        return;
+      }
+      // Native text controls keep arrow keys for caret and range editing.
+      if (e.target instanceof Element && e.target.closest(
+        'input, textarea, select, [contenteditable="true"], [contenteditable=""]',
+      )) return;
       const isDown = e.key === 'ArrowDown' || e.code === 'ArrowDown';
       const isUp = e.key === 'ArrowUp' || e.code === 'ArrowUp';
       const isRight = e.key === 'ArrowRight' || e.code === 'ArrowRight';
@@ -176,6 +211,10 @@ export function useOverlayFocusNavigation(
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
+      if (autoFocus && container?.getAttribute('aria-modal') === 'true') {
+        const previous = previousFocusRef.current;
+        if (previous?.isConnected) previous.focus();
+      }
     };
   }, [containerRef, autoFocus]);
 }
@@ -361,6 +400,7 @@ export function MenuOverlay({
     <div
       ref={containerRef}
       role="dialog"
+      tabIndex={-1}
       aria-modal="true"
       aria-labelledby={titleId}
       aria-label={titleId ? undefined : 'Game menu'}

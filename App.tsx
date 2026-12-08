@@ -121,6 +121,7 @@ import {
   useAssets,
   useInput,
   useIsMobile,
+  useOverlayFocusNavigation,
 } from './utils/helper';
 import {
   usePlayground,
@@ -735,6 +736,10 @@ export default function App() {
   const [isMoreMenuOpen, setIsMoreMenuOpen] = useState(false);
   const [isMapPreviewOpen, setIsMapPreviewOpen] = useState(false);
   const [isBuildGuideOpen, setIsBuildGuideOpen] = useState(false);
+  const mapDialogRef = useRef<HTMLDivElement>(null);
+  const buildGuideDialogRef = useRef<HTMLDivElement>(null);
+  useOverlayFocusNavigation(mapDialogRef, isMapPreviewOpen);
+  useOverlayFocusNavigation(buildGuideDialogRef, isBuildGuideOpen);
   const [guideDismissedInSession, setGuideDismissedInSession] = useState(() =>
     hasSeenBuildGuideThisSession(),
   );
@@ -1320,7 +1325,8 @@ export default function App() {
   const commitBlueprint = useCallback(
     (nextParts: BlueprintPart[], pushUndo = true) => {
       if (pushUndo) {
-        setUndoStack((prev) => [...prev.slice(-29), blueprintRef.current]);
+        const previousParts = blueprintRef.current;
+        setUndoStack((prev) => [...prev.slice(-29), previousParts]);
         setRedoStack([]);
       }
       blueprintDirtyRef.current = true;
@@ -1697,44 +1703,42 @@ export default function App() {
   }, [commitBlueprint]);
 
   const handleUndo = useCallback(() => {
-    setUndoStack((prev) => {
-      if (prev.length === 0) return prev;
-      const last = prev[prev.length - 1];
-      blueprintDirtyRef.current = true;
-      setRedoStack((r) => [...r.slice(-29), blueprintRef.current]);
-      setBlueprint(last);
-      blueprintRef.current = last;
-      setValidationToast(null);
-      const lvlId = gameStateRef.current.level;
-      syncSandboxBoundsForParts(last, getLevelById(lvlId));
-      updateProgress((p) => ({
-        ...p,
-        blueprints: {...p.blueprints, [lvlId]: last},
-      }));
-      gameAudio.playCrispClick();
-      return prev.slice(0, -1);
-    });
-  }, [updateProgress, syncSandboxBoundsForParts]);
+    if (undoStack.length === 0) return;
+    const last = undoStack[undoStack.length - 1];
+    const current = blueprintRef.current;
+    setUndoStack(undoStack.slice(0, -1));
+    blueprintDirtyRef.current = true;
+    setRedoStack((r) => [...r.slice(-29), current]);
+    setBlueprint(last);
+    blueprintRef.current = last;
+    setValidationToast(null);
+    const lvlId = gameStateRef.current.level;
+    syncSandboxBoundsForParts(last, getLevelById(lvlId));
+    updateProgress((p) => ({
+      ...p,
+      blueprints: {...p.blueprints, [lvlId]: last},
+    }));
+    gameAudio.playCrispClick();
+  }, [undoStack, updateProgress, syncSandboxBoundsForParts]);
 
   const handleRedo = useCallback(() => {
-    setRedoStack((prev) => {
-      if (prev.length === 0) return prev;
-      const next = prev[prev.length - 1];
-      blueprintDirtyRef.current = true;
-      setUndoStack((u) => [...u.slice(-29), blueprintRef.current]);
-      setBlueprint(next);
-      blueprintRef.current = next;
-      setValidationToast(null);
-      const lvlId = gameStateRef.current.level;
-      syncSandboxBoundsForParts(next, getLevelById(lvlId));
-      updateProgress((p) => ({
-        ...p,
-        blueprints: {...p.blueprints, [lvlId]: next},
-      }));
-      gameAudio.playCrispClick();
-      return prev.slice(0, -1);
-    });
-  }, [updateProgress, syncSandboxBoundsForParts]);
+    if (redoStack.length === 0) return;
+    const next = redoStack[redoStack.length - 1];
+    const current = blueprintRef.current;
+    setRedoStack(redoStack.slice(0, -1));
+    blueprintDirtyRef.current = true;
+    setUndoStack((u) => [...u.slice(-29), current]);
+    setBlueprint(next);
+    blueprintRef.current = next;
+    setValidationToast(null);
+    const lvlId = gameStateRef.current.level;
+    syncSandboxBoundsForParts(next, getLevelById(lvlId));
+    updateProgress((p) => ({
+      ...p,
+      blueprints: {...p.blueprints, [lvlId]: next},
+    }));
+    gameAudio.playCrispClick();
+  }, [redoStack, updateProgress, syncSandboxBoundsForParts]);
 
   const handleQuickBuild = useCallback(() => {
     const lvl = getLevelById(gameStateRef.current.level);
@@ -4781,6 +4785,8 @@ export default function App() {
               role="dialog"
               aria-modal="true"
               aria-label="Quick Build Guide"
+              ref={buildGuideDialogRef}
+              tabIndex={-1}
               onPointerDown={(e) => e.stopPropagation()}
               onClick={(e) => {
                 e.stopPropagation();
@@ -4944,7 +4950,7 @@ export default function App() {
                       }
                     }}
                     title="Flip Upright & Repair"
-                    className="px-2 py-1 rounded-lg border border-[#2F855A]/30 bg-[#123B35] text-[#80EBC1] text-[10px] sm:text-xs font-semibold whitespace-nowrap hover:bg-[#d8f1e4] transition-colors">
+                    className="px-2 py-1 rounded-lg border border-[#2F855A]/30 bg-[#123B35] text-[#80EBC1] text-[10px] sm:text-xs font-semibold whitespace-nowrap hover:bg-[#1B4640] transition-colors">
                     Flip
                   </button>
                   <button
@@ -5199,6 +5205,8 @@ export default function App() {
           role="dialog"
           aria-modal="true"
           aria-label={`Map Preview — ${currentLevel.name}`}
+          ref={mapDialogRef}
+          tabIndex={-1}
           data-overlay-container=""
           data-playground-modal="true"
           onClick={(e) => {

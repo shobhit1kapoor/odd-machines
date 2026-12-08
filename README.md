@@ -38,6 +38,18 @@ Responsive touch smoke checks passed at 768×1024, 390×844, 844×390 and 320×5
 
 A source audit against preceding revision `06f411c` confirmed that 12 protected gameplay files, 266 non-JSX App functions/handlers, gameplay configuration values, and geometry/control flow in 17 renderer functions are unchanged. The renderer changes only paint, static scenery, and background selection. The build retains its existing large-bundle warning and informational third-party `use client` directive warnings.
 
+## Full game regression testing
+
+The subsequent regression pass covered all 23 courses and maps, 816 palette selections across 80 unique parts, blueprint validation and round-trips, saved layouts, driving, nested dialogs, retry/edit, and settings. The physics harness ran 25 starter/template scenarios for 90,000 fixed simulation steps with finite-state checks; all 80 palette entries also passed footprint checks at four rotations. First Gear was completed through normal controls, followed by the results dialog and Next Course navigation.
+
+Edge and Chrome passed clipboard success and denial handling, JSON download/file upload, multi-step Undo/Redo and history branching, all three Free Play templates, sandbox actions, zoom/fit, and touch joystick drag/release plus viewport rotation at 768×1024, 390×844, 844×390 and 320×568 (DPR 2). The all-course browser run recorded no runtime errors, console warnings, or failed HTTP assets.
+
+Twenty-one audio checks verified a nonzero browser audio signal, continuous playback across a full music loop, independent music/SFX mute, game pause/resume, page visibility, host mute events, delayed music loading, and HTML audio fallback recovery after a controlled autoplay denial. These checks measure browser output; physical speakers were not audited.
+
+This pass fixed stale build-history snapshots, music mute settings captured before slow loading, missing autoplay/visibility recovery in the HTML audio fallback, modal keyboard focus escape, arrow keys leaving blueprint text fields, and the Flip button's hover contrast. An audit against `0d3f1a4` confirmed 12 protected physics/data/rendering/control/serialization files are byte-identical. The SFX synthesizer and music loop-shaping algorithms are unchanged. Production build passes with the existing bundle-size and third-party directive warnings.
+
+These results cover the tested paths, rather than every possible custom machine or a full completion of every challenge. Safari, Firefox and physical touch devices remain outside this pass. Netlify-specific submission work described above is still separate.
+
 Confirm the original creation date, contributor eligibility, and rights to code, artwork and music. The archive includes third-party notices, which are retained; its existence does not establish permission for every asset. No project license was added on the owner's behalf.
 
 See the [official contest rules](https://www.netlify.com/unwrapped/rules/) and [submission form](https://www.netlify.com/unwrapped/submit/). Checked December 7, 2026. The form's indexed content includes both entry fields and a closed message, so actual acceptance needs confirmation in the signed-in submission UI.
