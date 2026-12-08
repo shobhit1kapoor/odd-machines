@@ -217,228 +217,17 @@ export function drawDraftingBackdrop(
   timeSec = 0,
   reducedMotion = false,
 ) {
-  // Crisp ice-white to soft warm-gray daylight workshop sky gradient
-  const skyGrad = ctx.createLinearGradient(0, 0, 0, canvasH);
-  skyGrad.addColorStop(0, '#F7F9FC');
-  skyGrad.addColorStop(0.55, '#EEF3F8');
-  skyGrad.addColorStop(1, '#E6EDF3');
-  ctx.fillStyle = skyGrad;
-  ctx.fillRect(0, 0, canvasW, canvasH);
-
-  const bgImg = assets['bg_drafting_workshop'];
-  if (bgImg && bgImg.complete && bgImg.naturalWidth > 0) {
-    const aspect = getConfig('assetBgDraftingAspectRatio') as number;
-    const tileH = canvasH;
-    const tileW = tileH * aspect;
-    const parallaxX = (((cameraX * 0.14) % tileW) + tileW) % tileW;
-    ctx.save();
-    ctx.globalAlpha = 0.08;
-    for (let x = -parallaxX; x < canvasW + tileW; x += tileW) {
-      ctx.drawImage(bgImg, x, 0, tileW + 1, tileH);
-    }
-    ctx.restore();
-  }
-
+  // Static distant scenery only: it never changes terrain or physics state.
   ctx.save();
-  ctx.strokeStyle = 'rgba(29, 61, 92, 0.055)';
-  ctx.lineWidth = 1;
-  const gridStep = 48;
-  const offsetX = -((((cameraX * 0.5) % gridStep) + gridStep) % gridStep);
-  ctx.beginPath();
-  for (let x = offsetX; x < canvasW; x += gridStep) {
-    ctx.moveTo(x, 0);
-    ctx.lineTo(x, canvasH);
+  ctx.fillStyle = THEME.workshopBg;
+  ctx.fillRect(0, 0, canvasW, canvasH);
+  const winter = assets['holiday_winter_backdrop'];
+  if (winter?.complete && winter.naturalWidth > 0) {
+    const scale = Math.max(canvasW / winter.naturalWidth, canvasH / winter.naturalHeight);
+    const width = winter.naturalWidth * scale;
+    const height = winter.naturalHeight * scale;
+    ctx.drawImage(winter, (canvasW - width) / 2, canvasH - height, width, height);
   }
-  for (let y = 0; y < canvasH; y += gridStep) {
-    ctx.moveTo(0, y);
-    ctx.lineTo(canvasW, y);
-  }
-  ctx.stroke();
-
-  const sunTile = 1600;
-  const sunParallax = (((cameraX * 0.08) % sunTile) + sunTile) % sunTile;
-  const sunX = canvasW * 0.78 - sunParallax * 0.18;
-  const sunY = canvasH * 0.19;
-  ctx.fillStyle = 'rgba(242, 106, 39, 0.16)';
-  ctx.beginPath();
-  ctx.arc(sunX, sunY, 52, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(29, 61, 92, 0.16)';
-  ctx.lineWidth = 1.8;
-  ctx.stroke();
-  ctx.setLineDash([7, 7]);
-  ctx.beginPath();
-  ctx.arc(sunX, sunY, 78, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  const archSpan = 740;
-  const archScroll = cameraX * 0.16;
-  const firstArch = Math.floor(archScroll / archSpan) - 1;
-  const lastArch = firstArch + Math.ceil(canvasW / archSpan) + 3;
-
-  for (let i = firstArch; i <= lastArch; i++) {
-    const sx = i * archSpan - archScroll;
-    const baseY = canvasH * 0.66;
-
-    ctx.save();
-    ctx.fillStyle = '#E4EBF2';
-    ctx.strokeStyle = 'rgba(29, 61, 92, 0.22)';
-    ctx.lineWidth = 1.8;
-    ctx.beginPath();
-    ctx.moveTo(sx + 60, baseY);
-    ctx.lineTo(sx + 60, baseY - 120);
-    ctx.lineTo(sx + 230, baseY - 120);
-    ctx.lineTo(sx + 230, baseY);
-    ctx.lineTo(sx + 198, baseY);
-    ctx.lineTo(sx + 198, baseY - 56);
-    ctx.arc(sx + 145, baseY - 56, 53, 0, Math.PI, true);
-    ctx.lineTo(sx + 92, baseY);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = 'rgba(29, 61, 92, 0.16)';
-    ctx.fillRect(sx + 62, baseY - 118, 166, 12);
-
-    const tx = sx + 470;
-    ctx.fillStyle = '#DFE7EF';
-    ctx.fillRect(tx, baseY - 165, 42, 165);
-    ctx.strokeRect(tx, baseY - 165, 42, 165);
-    ctx.fillStyle = 'rgba(242, 106, 39, 0.28)';
-    ctx.beginPath();
-    ctx.moveTo(tx - 6, baseY - 165);
-    ctx.lineTo(tx + 21, baseY - 196);
-    ctx.lineTo(tx + 48, baseY - 165);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = '#FFFFFF';
-    ctx.beginPath();
-    ctx.arc(tx + 21, baseY - 134, 11, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  const drawParallaxHill = (
-    parallax: number,
-    baseY: number,
-    amp1: number,
-    amp2: number,
-    freq1: number,
-    freq2: number,
-    phase: number,
-    fill: string,
-    stripeColor: string,
-    outlineAlpha: number,
-  ) => {
-    const sampleY = (x: number) => {
-      const wx = x + cameraX * parallax;
-      return (
-        baseY +
-        Math.sin(wx * freq1 + phase) * amp1 +
-        Math.cos(wx * freq2 + phase * 0.7) * amp2
-      );
-    };
-
-    ctx.save();
-    ctx.beginPath();
-    ctx.moveTo(0, canvasH);
-    for (let x = 0; x <= canvasW + 24; x += 24) {
-      ctx.lineTo(x, sampleY(x));
-    }
-    ctx.lineTo(canvasW, canvasH);
-    ctx.closePath();
-    ctx.fillStyle = fill;
-    ctx.fill();
-
-    ctx.save();
-    ctx.clip();
-    ctx.beginPath();
-    ctx.moveTo(0, sampleY(0) + 18);
-    for (let x = 24; x <= canvasW + 24; x += 24) {
-      ctx.lineTo(x, sampleY(x) + 18);
-    }
-    ctx.lineTo(canvasW, canvasH);
-    ctx.lineTo(0, canvasH);
-    ctx.closePath();
-    ctx.fillStyle = stripeColor;
-    ctx.fill();
-    ctx.restore();
-
-    ctx.beginPath();
-    ctx.moveTo(0, sampleY(0));
-    for (let x = 24; x <= canvasW + 24; x += 24) {
-      ctx.lineTo(x, sampleY(x));
-    }
-    ctx.strokeStyle = `rgba(29, 61, 92, ${outlineAlpha})`;
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    ctx.restore();
-  };
-
-  drawParallaxHill(
-    0.18,
-    canvasH * 0.62,
-    38,
-    18,
-    0.0022,
-    0.0048,
-    0.4,
-    '#E0E7EF',
-    'rgba(195, 208, 222, 0.45)',
-    0.22,
-  );
-  drawParallaxHill(
-    0.28,
-    canvasH * 0.7,
-    34,
-    15,
-    0.0028,
-    0.0056,
-    2.1,
-    '#CFE0DA',
-    'rgba(176, 201, 193, 0.40)',
-    0.28,
-  );
-
-  const pwSpan = 560;
-  const pwScroll = cameraX * 0.28;
-  const firstPw = Math.floor(pwScroll / pwSpan) - 1;
-  const lastPw = firstPw + Math.ceil(canvasW / pwSpan) + 2;
-  const pwSpin = reducedMotion ? 0.35 : timeSec * 1.15;
-  for (let i = firstPw; i <= lastPw; i++) {
-    const px = i * pwSpan + 220 - pwScroll;
-    const ridgeY =
-      canvasH * 0.7 +
-      Math.sin((px + pwScroll) * 0.0028 + 2.1) * 34 +
-      Math.cos((px + pwScroll) * 0.0056 + 2.1 * 0.7) * 15;
-    drawGeometricPinwheel(
-      ctx,
-      px,
-      ridgeY - 46,
-      ridgeY + 8,
-      16,
-      pwSpin + i * 0.8,
-      0.66,
-    );
-  }
-
-  drawParallaxHill(
-    0.38,
-    canvasH * 0.78,
-    26,
-    12,
-    0.0034,
-    0.0068,
-    4.0,
-    '#C4D8DC',
-    'rgba(164, 194, 200, 0.36)',
-    0.32,
-  );
-
   ctx.restore();
 }
 
@@ -1790,7 +1579,7 @@ export function renderBuildGridCanvas(
   ctx.stroke();
 
   // Subtle ice-white tint inside the active grid footprint
-  ctx.fillStyle = '#FAFBFD';
+  ctx.fillStyle = '#FFFDFA';
   ctx.fillRect(matLeft, matTop, gridWidth, gridHeight);
 
   // Ground baseline indicator strip below the bottom row

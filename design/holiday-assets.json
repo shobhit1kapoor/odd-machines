@@ -1,0 +1,27 @@
+{
+  "generatedWith": "Built-in image_gen tool",
+  "purpose": "Decorative Christmas visual refresh. No sprite, collision, physics, scoring, course objective, or inventory changes.",
+  "assets": [
+    {
+      "file": "assets/images/christmas-workshop.png",
+      "role": "Transparent welcome-page Santa workshop illustration",
+      "prompt": "Extract/recreate ONLY the hero illustration from the supplied Christmas game design as a standalone production website illustration. No UI, no typography, no letters, no border. Friendly Santa with rosy cheeks in a muted dusty red outfit and cream apron sitting on a little wooden stool beside a whimsical sage green wooden wheeled contraption with visible gears and 3 wrapped pastel presents, miniature snow-dusted fir behind it, warm small workshop door with hanging star at far right, quiet snow bank underneath. Match the exact delicate hand-painted paper-cut children's book style, cream and muted pastel palette. Preserve the soft expressive Santa and beautiful toy machine. Landscape composition wider than tall, entire vehicle and Santa comfortably visible, no clipped subjects. Isolated TRANSPARENT background, soft painted snow base and faint snowflakes as part of artwork, no opaque rectangular background. Fine grain, premium tasteful restrained, plenty of airy breathing space. This illustration will be displayed at roughly 600x400 on a warm ivory website."
+    },
+    {
+      "file": "assets/images/christmas-winter-backdrop.png",
+      "role": "Static distant scenery behind the unchanged physics world",
+      "prompt": "Production background art for a minimal gentle Christmas children's physics construction game. Landscape image 3:2 or wider, hand-painted paper-cut texture matching a premium Scandinavian children's storybook. Almost empty warm ivory sky (#fffaf3) taking up TOP 75 PERCENT of the image, very sparse tiny still snowflake dots, lower 25 percent softly layered distant snow banks with a few small sage mint evergreen trees at left and right. A tiny warm wooden toy workshop with a pink door far in the distance on the right, one softly glowing star. Muted mint, cream, dusty rose, pale honey, no saturated color, no black outlines. Calm winter daylight, low visual contrast, no gradient effects or vignette. BACKGROUND SCENERY ONLY, no floor/platform/road, no obstacles, no characters, no vehicles, no labels, no text, no interface. Wide airy composition so foreground game vehicles and real collision terrain remain completely distinct and legible. No frame or border. Seamless simple ivory color along top edge."
+    },
+    {
+      "file": "assets/images/christmas-workshop-cabin.png",
+      "role": "Transparent decorative cabin in the builder's course sidebar",
+      "prompt": "Create one small standalone decorative workshop cabin illustration matching the supplied Santa workshop's exact hand-painted paper-cut style, cream snow, sage mint and dusty rose palette. A cute tiny wooden Christmas workshop with a glowing window and snow roof, one small fir tree, three wrapped pastel gifts. No Santa or other character. No text, no sign lettering, no frame, no UI. Entire subject in a compact square composition, comfortably padded. Genuine transparent background, no dark glow, no rectangular backdrop. Low contrast restrained premium children's storybook aesthetic. Will display as a small 160 pixel decoration at bottom of existing game sidebar, so keep silhouette simple and charming. Its only purpose is decorative, no game element."
+    }
+  ],
+  "intentionalDesignAdaptations": [
+    "Original code-native part art, terrain, hazards, goals and preview machines retained to preserve visual meaning and geometry.",
+    "Typography lighter and decorations smaller than the generated mockups, following the user's request for minimal soft styling.",
+    "Original campaign names, course objectives, handlers and responsive panel architecture retained.",
+    "Simple seasonal brand mark, sprig and favicon are code-native SVG icons. All real controls and text remain HTML."
+  ]
+}

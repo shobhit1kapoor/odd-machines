@@ -6,20 +6,20 @@ import {SpriteConfig} from './utils/helper';
  */
 export const THEME = {
   // Modern Workshop UI Chrome Palette
-  workshopBg: '#F7F9FC',
+  workshopBg: '#FFFAF3',
   workshopSurface: '#FFFFFF',
-  workshopMuted: '#EEF2F6',
-  workshopSubtle: '#F3F5F7',
-  workshopBorder: '#D8E0E8',
-  workshopBorderStrong: '#CBD5E1',
-  mineralBlue: '#1D3D5C',
-  mineralBlueHover: '#2B547E',
-  mineralBlueTint: '#EBF2F8',
-  tangerine: '#F26A27',
-  tangerineHover: '#DC5718',
-  tangerineTint: '#FFF3EC',
-  charcoal: '#1B2430',
-  charcoalMuted: '#526071',
+  workshopMuted: '#EDF3ED',
+  workshopSubtle: '#F5F5EE',
+  workshopBorder: '#D7E1D7',
+  workshopBorderStrong: '#BDCEC1',
+  mineralBlue: '#36594C',
+  mineralBlueHover: '#29493D',
+  mineralBlueTint: '#E8F2EB',
+  tangerine: '#B95765',
+  tangerineHover: '#A74755',
+  tangerineTint: '#FBECEF',
+  charcoal: '#334D43',
+  charcoalMuted: '#66716A',
   workshopGreen: '#2F855A',
   workshopGreenTint: '#EAF7F0',
 
@@ -45,7 +45,7 @@ export const THEME = {
   slateTerrainEdge: '#8D816B',
   sageZone: '#2E9E76',
   creamPanel: '#FAF5E8',
-  fontDisplay: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif",
+  fontDisplay: "'Nunito Sans', 'Inter', system-ui, sans-serif",
   fontMono: "'JetBrains Mono', ui-monospace, monospace",
   strokeWidth: 3,
   borderRadius: 12,
@@ -62,7 +62,7 @@ export const CONFIG = {
     group: 'Visuals',
   },
   title: {
-    value: 'Odd Machines',
+    value: 'Auto Machines',
     type: 'string',
     label: 'Game Title',
     group: 'GAME',
@@ -100,19 +100,19 @@ export const CONFIG = {
 
   // Theme colors & typography
   backgroundColor: {
-    value: '#F7F9FC',
+    value: '#FFFAF3',
     type: 'color',
     label: 'Background Color',
     group: 'THEME',
   },
   primaryColor: {
-    value: '#1D3D5C',
+    value: '#36594C',
     type: 'color',
     label: 'Primary Color',
     group: 'THEME',
   },
   fontFamily: {
-    value: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif",
+    value: "'Nunito Sans', 'Inter', system-ui, sans-serif",
     type: 'string',
     label: 'Font Family',
     group: 'THEME',
@@ -579,6 +579,7 @@ export const PRESETS = {};
 
 export const ASSETS_MANIFEST: Record<string, string> = {
   bg_drafting_workshop: 'assets/images/bg_drafting_workshop.png',
+  holiday_winter_backdrop: 'assets/images/christmas-winter-backdrop.png',
   hero_showcase: 'assets/images/new_asset_1796621059216.png',
   env_breakable_barrier: 'assets/images/env_breakable_barrier.png',
   env_sweeper_head: 'assets/images/env_sweeper_head.png',

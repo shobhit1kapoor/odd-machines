@@ -10,6 +10,148 @@ html, body, #root {
 }
 
 body {
-  font-family: Inter, system-ui, sans-serif;
-  background: #f7f9fc;
+  font-family: 'Nunito Sans', Inter, system-ui, sans-serif;
+  background: #fffaf3;
+}
+
+:root {
+  --holiday-paper: #fffaf3;
+  --holiday-mint: #e8f2eb;
+  --holiday-rose: #b95765;
+  --holiday-ink: #36594c;
+  --holiday-border: #d7e1d7;
+}
+
+.holiday-game button:focus-visible,
+.holiday-game [role='tab']:focus-visible,
+.holiday-game input:focus-visible,
+.holiday-game textarea:focus-visible {
+  outline: 2px solid var(--holiday-ink);
+  outline-offset: 3px;
+}
+
+.holiday-game button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.holiday-game button:disabled {
+  cursor: not-allowed;
+}
+
+.holiday-landing {
+  position: relative;
+  scroll-padding-top: 80px;
+}
+
+.holiday-landing nav { background: rgb(255 250 243 / 96%); }
+.holiday-landing nav > div { min-height: 72px; }
+.holiday-header-sprig {
+  display: block;
+  width: 195px;
+  height: 34px;
+  margin: 0 auto -26px;
+  position: relative;
+  pointer-events: none;
+  z-index: 31;
+}
+
+.holiday-hero { padding-top: 52px; padding-bottom: 28px; }
+.holiday-hero h1 {
+  font-size: clamp(2rem, 3.5vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+  color: var(--holiday-ink);
+}
+.holiday-hero p { max-width: 390px; line-height: 1.8; }
+.holiday-hero-art { min-width: 0; }
+.holiday-santa-art { aspect-ratio: 3 / 2; max-height: 430px; }
+.holiday-hero button { font-weight: 600; }
+.holiday-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  max-width: 1104px;
+  margin: 0 auto;
+  padding: 16px 20px 34px;
+  color: #66716a;
+  text-align: center;
+  font-size: 15px;
+}
+.holiday-divider::before, .holiday-divider::after {
+  content: '';
+  height: 1px;
+  background: var(--holiday-border);
+  flex: 1;
+}
+.holiday-divider > span { color: #829c83; font-size: 22px; }
+.holiday-landing h2 { font-weight: 600; color: var(--holiday-ink); letter-spacing: -0.025em; }
+.holiday-landing h3 { font-weight: 600; }
+.holiday-landing #parts-showcase { background: #f2f5ed; padding-top: 36px; padding-bottom: 36px; }
+.holiday-landing #parts-showcase > div > div:first-child { max-width: 48rem; }
+.holiday-landing #how-to-play { background: #fffcf7; }
+.holiday-footer { border: 1px solid var(--holiday-border); }
+.christmas-note {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #66716a;
+  font-size: 11px;
+  letter-spacing: 0.025em;
+  gap: 1px;
+  user-select: none;
+  pointer-events: none;
+}
+.christmas-note svg { width: 120px; height: 25px; flex-shrink: 0; }
+.course-christmas-note { padding-top: 8px; flex-shrink: 0; }
+.builder-christmas-note { padding: 12px 0 18px; margin-top: auto; }
+.builder-christmas-note img { width: 150px; height: 150px; object-fit: contain; }
+.holiday-game aside[aria-label='Course details and launch'],
+.holiday-game aside[aria-label='Parts palette'],
+.holiday-game aside[aria-label='Parts palette'] > div { background-color: #fffcf7; }
+.holiday-game [aria-label='Part Categories'] [aria-selected='true'] { background-color: var(--holiday-rose); }
+/* Shared host/touch helpers retain their source; recolor their visual utilities. */
+.holiday-game [class*='text-[#1D3D5C]'] { color: var(--holiday-ink); }
+.holiday-game [class*='border-[#1D3D5C]'] { border-color: var(--holiday-ink); }
+.holiday-game [class*='bg-[#1D3D5C]'] { background-color: var(--holiday-ink); }
+.holiday-game [class*='bg-[#F26A27]'] { background-color: var(--holiday-rose); }
+.holiday-game [class*='border-[#F26A27]'] { border-color: var(--holiday-rose); }
+
+@media (max-width: 767px) {
+  .holiday-landing nav > div { min-height: 62px; }
+  .holiday-header-sprig { width: 135px; height: 28px; margin-bottom: -18px; }
+  .holiday-hero { padding-top: 45px; padding-bottom: 8px; }
+  .holiday-hero > div { gap: 10px; }
+  .holiday-hero h1 { font-size: clamp(2rem, 7.8vw, 3rem); }
+  .holiday-hero p { max-width: 32rem; font-size: 15px; }
+  .holiday-santa-art { max-height: 320px; }
+  .holiday-divider { gap: 9px; font-size: 12px; padding-bottom: 24px; }
+  .holiday-divider > span { font-size: 16px; }
+  .holiday-divider::before, .holiday-divider::after { display: none; }
+}
+
+@media (max-height: 600px) {
+  .builder-christmas-note, .course-christmas-note { display: none; }
+}
+
+@media (max-width: 359px) {
+  .holiday-nav-start { display: none; }
+}
+
+@media (max-height: 460px) and (min-width: 640px) {
+  .holiday-landing nav > div { min-height: 48px; }
+  .holiday-hero { padding-top: 25px; }
+  .holiday-hero h1 { font-size: 27px; }
+  .holiday-hero p { font-size: 13px; line-height: 1.6; }
+  .holiday-santa-art { max-height: 235px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-game *, .holiday-game *::before, .holiday-game *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
 }
