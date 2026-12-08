@@ -2812,7 +2812,7 @@ export default function App() {
   const openGiftWorkshop = useCallback(() => {
     let saved = '';
     try { saved = sessionStorage.getItem('odd-machines-gift-room') ?? ''; } catch {}
-    setGiftRoomCode(saved || new URLSearchParams(window.location.search).get('room') || '');
+    setGiftRoomCode(new URLSearchParams(window.location.search).get('room') || saved || '');
     setIsMoreMenuOpen(false);
     setIsGiftWorkshopOpen(true);
   }, []);

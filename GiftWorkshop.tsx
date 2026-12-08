@@ -48,6 +48,8 @@ export default function GiftWorkshop({initialCode, currentBlueprint, assets, onC
 }) {
   const modal = useRef<HTMLDivElement>(null);
   const linkRef = useRef<HTMLInputElement>(null);
+  const confirmationRef = useRef<HTMLElement>(null);
+  const unwrapButtonRef = useRef<HTMLButtonElement | null>(null);
   const generation = useRef(0);
   const requestId = useRef<string | null>(null);
   const [code, setCode] = useState(initialCode);
@@ -58,7 +60,17 @@ export default function GiftWorkshop({initialCode, currentBlueprint, assets, onC
   const [notice, setNotice] = useState('');
   const [connection, setConnection] = useState('Connecting…');
   const [pendingGift, setPendingGift] = useState<MachineGift | null>(null);
+  const [retry, setRetry] = useState(0);
   useOverlayFocusNavigation(modal);
+
+  useEffect(() => {
+    if (!pendingGift) return;
+    const frame = requestAnimationFrame(() => {
+      confirmationRef.current?.scrollIntoView({block: 'nearest'});
+      confirmationRef.current?.focus({preventScroll: true});
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pendingGift]);
 
   const receive = (next: GiftRoom) => setRoom(previous => !previous || previous.code !== next.code || previous.revision <= next.revision ? next : previous);
   useEffect(() => {
@@ -85,7 +97,7 @@ export default function GiftWorkshop({initialCode, currentBlueprint, assets, onC
       };
     }).catch(e => {if (active) {setError(e.message); setConnection('Not connected');}});
     return () => {active = false; events?.close(); if (poll) clearInterval(poll);};
-  }, [code]);
+  }, [code, retry]);
   useEffect(() => () => {generation.current++;}, []);
   useEffect(() => {
     const close = (e: KeyboardEvent) => {if (e.key === 'Escape') {e.preventDefault(); e.stopImmediatePropagation(); onClose();}};
@@ -112,7 +124,11 @@ export default function GiftWorkshop({initialCode, currentBlueprint, assets, onC
     let value = joinCode.trim();
     try {if (value.includes('://')) value = new URL(value).searchParams.get('room') ?? '';} catch {}
     if (!ROOM_CODE.test(value)) {setError('Paste a full workshop link or its 16-character room code.'); return;}
-    if (value === code && room) {setNotice('You are already in this workshop.'); return;}
+    if (value === code) {
+      if (room) setNotice('You are already in this workshop.');
+      else setRetry(previous => previous + 1);
+      return;
+    }
     enterRoom(value);
   };
   const copy = () => act(async () => {
@@ -144,13 +160,13 @@ export default function GiftWorkshop({initialCode, currentBlueprint, assets, onC
           <div className="gift-link-row"><input id="gift-room-link" ref={linkRef} value={shareUrl} readOnly onFocus={e => e.currentTarget.select()} /><button type="button" className="gift-secondary" disabled={busy} onClick={() => void copy()}>Copy link</button></div>
           <p>Anyone with this link can see and add machine blueprints.</p>
         </section>
-        <div className="gift-shelf-heading"><h3>Under the tree</h3><button type="button" className="gift-text-button" disabled={busy} onClick={() => void act(async () => {receive(await api(`/rooms/${code}`));})}>Refresh gifts</button></div>
+        <div className="gift-shelf-heading"><h3>Under the tree</h3><button type="button" className="gift-text-button" disabled={busy} onClick={() => {if (!room) setRetry(previous => previous + 1); else void act(async () => {receive(await api(`/rooms/${code}`));});}}>Refresh gifts</button></div>
         {room ? <div className="gift-shelf">
           {room.gifts.length ? [...room.gifts].reverse().map((gift, i) => <article className="gift-machine" key={gift.id}>
             <span className="gift-number">GIFT {room.gifts.length - i < 10 ? '0' : ''}{room.gifts.length - i}</span>
             <MachinePreview gift={gift} assets={assets} />
             <h4>{gift.courseName}</h4><p>{gift.blueprint.parts.length} parts · ready to unwrap</p>
-            <button type="button" className="gift-secondary" onClick={() => {setPendingGift(gift); setError('');}}>Unwrap machine</button>
+            <button type="button" className="gift-secondary" onClick={event => {unwrapButtonRef.current = event.currentTarget; setPendingGift(gift); setError('');}}>Unwrap machine</button>
           </article>) : <div className="gift-empty"><span aria-hidden="true">✧</span><h4>Something wonderful belongs here.</h4><p>Build a machine, open Gift Workshop from the workbench, and wrap the first gift.</p></div>}
         </div> : <p className="gift-empty">{error ? 'Try another invitation below, or create a new workshop.' : 'Looking under the tree…'}</p>}
         <section className="gift-wrap"><div><h3>Wrap your machine</h3><p>{currentBlueprint ? 'Share the blueprint currently on your workbench.' : 'Return to a workbench, build a machine, then open Gift Workshop to share it here.'}</p></div>
@@ -160,9 +176,9 @@ export default function GiftWorkshop({initialCode, currentBlueprint, assets, onC
             receive(next); requestId.current = null; setNotice('Your machine is wrapped! Everyone in this workshop can unwrap it now.');
           })}>{busy ? 'Wrapping…' : 'Wrap this machine'}</button>
         </section>
-        {pendingGift && <section className="gift-confirm" role="region" aria-label="Confirm gifted machine">
+        {pendingGift && <section ref={confirmationRef} tabIndex={-1} className="gift-confirm" role="region" aria-label="Confirm gifted machine">
           <h3>Build {pendingGift.courseName}?</h3><p>This opens its original course and replaces that course’s current machine. Your previous machine will be available in Undo.</p>
-          <div><button type="button" className="gift-primary" onClick={() => {const message = onLoad(pendingGift); if (message) setError(message);}}>Load into workbench</button><button type="button" className="gift-secondary" onClick={() => setPendingGift(null)}>Keep browsing</button></div>
+          <div><button type="button" className="gift-primary" onClick={() => {const message = onLoad(pendingGift); if (message) setError(message);}}>Load into workbench</button><button type="button" className="gift-secondary" onClick={() => {setPendingGift(null); unwrapButtonRef.current?.focus();}}>Keep browsing</button></div>
         </section>}
       </>}
       <form className="gift-join" onSubmit={join}><label htmlFor="gift-join-code">Have an invitation?</label><div className="gift-link-row"><input id="gift-join-code" placeholder="Paste a room link or code" autoComplete="off" spellCheck={false} maxLength={500} value={joinCode} onChange={e => setJoinCode(e.target.value)} /><button className="gift-secondary" type="submit" disabled={busy}>Join room</button></div></form>
