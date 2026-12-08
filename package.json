@@ -4,20 +4,28 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
-    "build": "vite build",
-    "preview": "vite preview --host 127.0.0.1"
+    "dev": "node scripts/build-server.mjs && vite --host 127.0.0.1",
+    "build": "vite build && node scripts/build-server.mjs && node scripts/collect-notices.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "build:server": "node scripts/build-server.mjs"
   },
-  "engines": { "node": ">=22.12.0" },
+  "engines": {
+    "node": ">=24.0.0"
+  },
   "dependencies": {
+    "@netlify/blobs": "^11.1.12",
+    "@netlify/server": "^0.1.6",
     "lucide-react": "1.88.0",
     "react": "19.2.7",
     "react-dom": "19.2.7"
   },
   "devDependencies": {
     "autoprefixer": "^10.4.0",
+    "esbuild": "^0.28.1",
     "postcss": "^8.5.0",
     "tailwindcss": "^3.4.17",
+    "tsx": "^4.23.15",
     "vite": "8.4.1"
   }
 }

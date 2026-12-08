@@ -150,6 +150,7 @@ interface LandingPageProps {
   onToggleMute: () => void;
   onOpenSettings: () => void;
   onStartBuilding: () => void;
+  onOpenGiftWorkshop: () => void;
 }
 
 export function LandingPage({
@@ -159,6 +160,7 @@ export function LandingPage({
   onToggleMute,
   onOpenSettings,
   onStartBuilding,
+  onOpenGiftWorkshop,
 }: LandingPageProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [heroImgFailed, setHeroImgFailed] = useState(false);
@@ -280,6 +282,7 @@ export function LandingPage({
                 className="min-h-[48px] [@media(max-height:450px)]:min-h-[42px] px-5 py-2.5 rounded-xl border border-[#1A725C] bg-[#123337] hover:bg-[#123B35] text-[#80EBC1] font-semibold text-sm sm:text-base transition-colors">
                 See how it works
               </button>
+              <button type="button" onClick={onOpenGiftWorkshop} className="min-h-[48px] px-5 py-2.5 rounded-xl border border-[#A98443] bg-[#3B3524] hover:bg-[#49402A] text-[#FFD46C] font-semibold text-sm transition-colors">🎁 Gift Workshop</button>
             </div>
           </div>
 

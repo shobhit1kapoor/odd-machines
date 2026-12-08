@@ -1,3 +1,4 @@
+import type {MachineGift} from './giftWorkshopTypes';
 // tslint:disable
 /* eslint-disable */
 import {
@@ -22,6 +23,8 @@ import {
 } from 'lucide-react';
 import React, {
   useCallback,
+  lazy,
+  Suspense,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -620,6 +623,8 @@ function DragGhostPreviewCanvas({
   );
 }
 
+const GiftWorkshop = lazy(() => import('./GiftWorkshop'));
+
 export default function App() {
   const buildCanvasRef = useRef<HTMLCanvasElement>(null);
   const buildContainerRef = useRef<HTMLDivElement>(null);
@@ -736,6 +741,12 @@ export default function App() {
   const [isMoreMenuOpen, setIsMoreMenuOpen] = useState(false);
   const [isMapPreviewOpen, setIsMapPreviewOpen] = useState(false);
   const [isBuildGuideOpen, setIsBuildGuideOpen] = useState(false);
+  const [isGiftWorkshopOpen, setIsGiftWorkshopOpen] = useState(() => new URLSearchParams(window.location.search).has('room'));
+  const giftWorkshopOpenRef = useRef(isGiftWorkshopOpen);
+  giftWorkshopOpenRef.current = isGiftWorkshopOpen;
+  const [giftRoomCode, setGiftRoomCode] = useState(() => new URLSearchParams(window.location.search).get('room') ?? '');
+  const [pendingMachineGift, setPendingMachineGift] = useState<{level: number; parts: BlueprintPart[]} | null>(null);
+
   const mapDialogRef = useRef<HTMLDivElement>(null);
   const buildGuideDialogRef = useRef<HTMLDivElement>(null);
   useOverlayFocusNavigation(mapDialogRef, isMapPreviewOpen);
@@ -1001,6 +1012,7 @@ export default function App() {
     isBlueprintModalOpen,
     isMapPreviewOpen,
     isBuildGuideOpen,
+    isGiftWorkshopOpen,
     resetStepperClock,
     clearAllInputs,
   ]);
@@ -1827,6 +1839,10 @@ export default function App() {
 
       if (key === 'Escape' || code === 'Escape') {
         e.preventDefault();
+        if (giftWorkshopOpenRef.current) {
+          setIsGiftWorkshopOpen(false);
+          return;
+        }
         if (isMoreMenuOpenRef.current) {
           setIsMoreMenuOpen(false);
           return;
@@ -1894,7 +1910,8 @@ export default function App() {
         isLandingSettingsOpenRef.current ||
         isBlueprintModalOpenRef.current ||
         isMapPreviewOpenRef.current ||
-        isBuildGuideOpenRef.current
+        isBuildGuideOpenRef.current ||
+        giftWorkshopOpenRef.current
       ) {
         return;
       }
@@ -2213,7 +2230,8 @@ export default function App() {
         isHowToPlayOpenRef.current ||
         isBlueprintModalOpenRef.current ||
         isMapPreviewOpenRef.current ||
-        isBuildGuideOpenRef.current
+        isBuildGuideOpenRef.current ||
+        giftWorkshopOpenRef.current
       ) {
         return;
       }
@@ -2327,7 +2345,8 @@ export default function App() {
         playPhaseRef.current !== 'BUILD' ||
         isGameMenuOpenRef.current ||
         isMapPreviewOpenRef.current ||
-        isBuildGuideOpenRef.current
+        isBuildGuideOpenRef.current ||
+        giftWorkshopOpenRef.current
       ) {
         resolvedGhostRef.current = null;
         return;
@@ -2533,7 +2552,8 @@ export default function App() {
         isGameMenuOpenRef.current ||
         isBlueprintModalOpenRef.current ||
         isMapPreviewOpenRef.current ||
-        isBuildGuideOpenRef.current
+        isBuildGuideOpenRef.current ||
+        giftWorkshopOpenRef.current
       ) {
         paletteDragRef.current = null;
         resolvedGhostRef.current = null;
@@ -2789,6 +2809,34 @@ export default function App() {
     [currentLevel, commitBlueprint],
   );
 
+  const openGiftWorkshop = useCallback(() => {
+    let saved = '';
+    try { saved = sessionStorage.getItem('odd-machines-gift-room') ?? ''; } catch {}
+    setGiftRoomCode(saved || new URLSearchParams(window.location.search).get('room') || '');
+    setIsMoreMenuOpen(false);
+    setIsGiftWorkshopOpen(true);
+  }, []);
+
+  const loadMachineGift = useCallback((gift: MachineGift): string | null => {
+    const level = findLevelById(gift.blueprint.level);
+    if (!level) return 'This machine belongs to an unknown course.';
+    const parsed = parseAndValidateBlueprintImport(JSON.stringify(gift.blueprint), level, nextPartId);
+    if (!parsed.ok) return parsed.error;
+    persistActiveBlueprint();
+    startRun(level.id, gameStateRef.current.score, false);
+    setPendingMachineGift({level: level.id, parts: parsed.parts});
+    setIsGiftWorkshopOpen(false);
+    return null;
+  }, [startRun, persistActiveBlueprint]);
+
+  useEffect(() => {
+    if (!pendingMachineGift || gameState.level !== pendingMachineGift.level || gameState.status !== 'PLAYING') return;
+    commitBlueprint(pendingMachineGift.parts, true);
+    setSelectedPartId(null);
+    setBuildMode('select');
+    setPendingMachineGift(null);
+  }, [pendingMachineGift, gameState.level, gameState.status, commitBlueprint]);
+
   const handleImportFileChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
       const file = e.target.files?.[0];
@@ -2823,7 +2871,8 @@ export default function App() {
       isLandingSettingsOpenRef.current ||
       isBlueprintModalOpenRef.current ||
       isMapPreviewOpenRef.current ||
-      isBuildGuideOpenRef.current
+      isBuildGuideOpenRef.current ||
+      giftWorkshopOpenRef.current
     ) {
       return;
     }
@@ -3612,6 +3661,10 @@ export default function App() {
         </div>
       )}
 
+      {isGiftWorkshopOpen && assetsReady && <Suspense fallback={<div className="gift-backdrop"><button className="gift-secondary" onClick={() => setIsGiftWorkshopOpen(false)}>Opening gift workshop… Close</button></div>}>
+        <GiftWorkshop initialCode={giftRoomCode} currentBlueprint={isBuildScreen ? exportedBlueprintJson : null} assets={assets} onClose={() => setIsGiftWorkshopOpen(false)} onLoad={loadMachineGift} />
+      </Suspense>}
+
       <BackgroundMusic
         url={BACKGROUND_MUSIC_URL}
         isPlaying={isMusicPlaying}
@@ -3635,6 +3688,7 @@ export default function App() {
                 setIsSfxMuted(nextMuted);
                 setIsMusicMuted(nextMuted);
               }}
+              onOpenGiftWorkshop={openGiftWorkshop}
               onOpenSettings={() => setIsLandingSettingsOpen(true)}
               onStartBuilding={() => setStartScreenView('LEVEL_SELECT')}
             />
@@ -4268,6 +4322,8 @@ export default function App() {
                     </button>
                   </div>
                 )}
+
+                <button type="button" onClick={openGiftWorkshop} aria-label="Open Gift Workshop" title="Gift Workshop" className="min-h-[36px] px-2.5 rounded-lg border border-[#A98443] bg-[#3B3524] text-[#FFD46C] text-[11px] font-semibold whitespace-nowrap">🎁 <span className="hidden sm:inline">Gifts</span></button>
 
                 <div ref={moreMenuRef} className="relative">
                   <button

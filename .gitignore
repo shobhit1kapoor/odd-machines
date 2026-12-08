@@ -9,3 +9,7 @@ dist/
 Thumbs.db
 *.pem
 *.key
+
+# Generated Netlify Server entry (rebuilt from server/ at build time)
+netlify/server/index.mjs
+netlify/server/index.mjs.map

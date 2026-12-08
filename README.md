@@ -1,55 +1,72 @@
 # Odd Machines
 
-A React and TypeScript physics construction game set in a colorful Christmas Eve workshop. Dark evergreen and midnight-blue backgrounds frame vivid red, gold and mint accents, Santa artwork, snowy scenery, and accurate holiday map previews. Build vehicles from modular parts, run courses, and experiment in the workshop. The original campaigns, course names, objectives and gameplay are preserved.
+A Christmas physics construction game: build a curious machine, try 23 courses across four modes, and give your creations to friends in the **Christmas Gift Workshop**.
+
+- **Live app:** https://odd-machines.netlify.app/
+- **Netlify team:** `shobhit1kapoor`
+- **Track/theme:** Netlify Unwrapped Week 1 / Games
+- **Featured primitive:** Netlify Server
+
+## Play and share
+
+1. Start Building, choose a course, and build a machine. Quick Build supplies an existing starter.
+2. Open **Gifts** on the workbench and create a workshop. Copy its invitation link to another browser or friend.
+3. **Wrap this machine** uploads the blueprint. Everyone in the room sees it arrive live.
+4. **Unwrap machine → Load into workbench** opens the original course. The recipient's previous layout remains in Undo.
+5. Start Drive and play with the original rules, controls, scoring, and physics.
+
+No account, purchase, installation, or test credentials are needed to play. Solo building remains available if the shared service is unavailable.
+
+## Netlify Server integration
+
+`server/index.ts` adapts Netlify Blobs to the handler in `server/workshop.ts`. The build bundles it into the single detected entry `netlify/server/index.mjs`. Netlify Server owns room creation, blueprint validation and gift exchange, and holds Server-Sent Events connections open to deliver new machines to other players. The primitive powers a playable exchange.
+
+The server reuses the existing import validator and canonical exporter. Conditional ETag writes prevent simultaneous gifts from overwriting each other. Idempotency keys prevent retries from duplicating gifts. Named, strongly consistent Blobs storage retains rooms across restarts and deploys. In-memory subscriptions use one small server instance that scales to zero when idle. EventSource reconnects and reloads the durable snapshot; manual refresh and polling recovery remain available.
+
+Rooms have random 128-bit invitation codes and no public directory. Anyone with a link may read and add gifts. Each holds up to 20 gifts. Sharing accepts machines with up to 250 parts and requests up to 64 KiB. App-level IP rate limits reset with the process. These are small-workshop safeguards, not comprehensive abuse prevention. There are no edit/delete/admin endpoints.
+
+Room links expire after 30 days. Stored blueprints may remain in the site's Blobs store until the owner removes them. The UI discloses what is shared and asks for no names, emails, or chat. Netlify may process normal hosting request data under its own policies. Site-level stores are shared across deploys; keep test rooms separate from real invitations.
 
 ## Run locally
 
-Use Node.js 22.12 or newer.
+Use Node.js 24 or newer, matching the Netlify runtime.
 
 ```sh
 npm ci
-npm run dev
+npm run build
+npx netlify-cli@27.23.1 dev --offline
 ```
 
-## Production build
+Open `http://localhost:8888/`. This serves production assets with Netlify's local Server/Blobs runtime. Local Blobs are sandboxed. Rebuild after source changes. `npm run dev` or `npm run preview` alone serves the frontend; the shared API needs Netlify Dev. The CLI is kept outside application dependencies.
 
 ```sh
+npm test
+npm audit
 npm run build
-npm run preview
 ```
 
-Netlify can import this repository using `netlify.toml`: build command `npm run build`, output directory `dist`. No environment variables are required for the current client-only game. Keep secrets outside Git. The build copies the original asset directory to the deployed site.
+Tests cover all 23 starters, validation failures, conditional concurrent writes, duplicate requests, room isolation, expiry/capacity/rate limits, live subscribers, reconnect, and stream cleanup.
 
-The standalone HTML entry disables the original Playground host SDK. Local gameplay and browser storage remain available; hosted Playground leaderboard/lobby services are not supplied by this repository. Host integrations remain in the imported source for reference. Existing gameplay and artwork are preserved.
+## Deploy and preserve the judged version
 
-## Week 1 submission readiness
+`netlify.toml` sets Node 24, the Vite output directory, and a small Netlify Server with maximum one instance. API traffic is not swallowed by an SPA wildcard rewrite. Static assets are served from the CDN.
 
-The Christmas visual phase is complete: original vivid Santa artwork, dark evergreen/midnight-blue styling, festive lights and sprigs, three Christmas Eve scenery variants, snowy terrain colors, matching dialogs, and accurate map thumbnails on every course card. All 23 map previews and all 23 course launches have been checked. All game-part art, physics, active terrain geometry, rules, progression, controls and saves are preserved. The earlier art is documented in [design/holiday-assets.json](design/holiday-assets.json); the current art and its prompts are documented in [design/christmas-eve-assets.json](design/christmas-eve-assets.json).
+```sh
+npx netlify-cli@27.23.1 login
+npx netlify-cli@27.23.1 link
+npx netlify-cli@27.23.1 deploy --build
+# After preview checks:
+npx netlify-cli@27.23.1 deploy --build --prod
+```
 
-This repository is not yet a complete qualifying entry: it still has no Netlify Server or Agent Runners integration. Recommended next phase: an optional shared workshop challenge room powered by Netlify Server, wrapping the existing game without modifying its physics or local controls. Design, implement and verify that feature separately, then deploy and prepare submission evidence.
+No secret belongs in Git. `.netlify/` and local environment files are ignored. The current project uses CLI deploys without a Git build hook, so Git pushes do not automatically replace production.
 
-## Verification of the Christmas refresh
+Review the [official rules](https://www.netlify.com/unwrapped/rules/) before submitting. Keep the app public/free through December 31. Avoid production updates after the Week 1 cutoff until winners are announced. The owner personally reviews eligibility, accepts the rules and submits; deployment does not submit an entry.
 
-The production build passes. Playwright with Microsoft Edge opened all 23 maps and launched all 23 existing Quick Build/template courses: 6 classic, 8 Contraption Trials, 8 Builder Challenges and Free Play. Every map was captured and visually reviewed. Slingshot, automaton, button and pipe labels were adjusted for readability against dark scenery.
+## Preserved game and verification
 
-The regression run also verified naming, welcome/tutorial navigation, all campaign tabs, settings and reduced motion, guide/map dialogs, Quick Build, canvas part selection/rotation/placement/removal/undo, blueprint JSON validation and import/export/download, persistence after reload, keyboard driving, retry/edit, and pause/resume. First Gear was completed through normal controls, including collecting all three gears and satisfying the existing upright finish requirement; the Course Complete screen rendered correctly.
+The preceding regression covered 23 maps/launches, 816 palette selections across 80 parts, 90,000 fixed physics steps across 25 scenarios, audio signal/loop controls, blueprint files/clipboard, Undo/Redo, settings, and responsive touch controls in Edge and Chrome. First Gear completed through normal driving.
 
-Responsive touch smoke checks passed at 768×1024, 390×844, 844×390 and 320×568, in addition to desktop at 1440×1000. No page exceptions, console errors or HTTP asset failures were observed in the final run. The Browser plugin was unavailable, so validation used Playwright with the installed Edge browser. These checks do not cover every course to completion, all browsers, or physical touch devices.
+Gift Workshop adds an overlay and reuses the existing import/start/commit handlers. Game inputs pause while it is open. Physics engines, level data, collision geometry, scoring, palette, serialization, audio and renderer remain unchanged against `885fb7f`. Backend tests and local/deployed browser checks supplement the earlier regression. Tests do not cover every custom build, every challenge to completion, physical devices/audio hardware, Safari, or Firefox.
 
-A source audit against preceding revision `06f411c` confirmed that 12 protected gameplay files, 266 non-JSX App functions/handlers, gameplay configuration values, and geometry/control flow in 17 renderer functions are unchanged. The renderer changes only paint, static scenery, and background selection. The build retains its existing large-bundle warning and informational third-party `use client` directive warnings.
-
-## Full game regression testing
-
-The subsequent regression pass covered all 23 courses and maps, 816 palette selections across 80 unique parts, blueprint validation and round-trips, saved layouts, driving, nested dialogs, retry/edit, and settings. The physics harness ran 25 starter/template scenarios for 90,000 fixed simulation steps with finite-state checks; all 80 palette entries also passed footprint checks at four rotations. First Gear was completed through normal controls, followed by the results dialog and Next Course navigation.
-
-Edge and Chrome passed clipboard success and denial handling, JSON download/file upload, multi-step Undo/Redo and history branching, all three Free Play templates, sandbox actions, zoom/fit, and touch joystick drag/release plus viewport rotation at 768×1024, 390×844, 844×390 and 320×568 (DPR 2). The all-course browser run recorded no runtime errors, console warnings, or failed HTTP assets.
-
-Twenty-one audio checks verified a nonzero browser audio signal, continuous playback across a full music loop, independent music/SFX mute, game pause/resume, page visibility, host mute events, delayed music loading, and HTML audio fallback recovery after a controlled autoplay denial. These checks measure browser output; physical speakers were not audited.
-
-This pass fixed stale build-history snapshots, music mute settings captured before slow loading, missing autoplay/visibility recovery in the HTML audio fallback, modal keyboard focus escape, arrow keys leaving blueprint text fields, the Flip button's hover contrast, and boss-map zone headings hidden by tall obstacles. An audit against `0d3f1a4` confirmed 11 protected physics/data/control/serialization files and 17 renderer functions are unchanged. The only renderer edit moves static map heading pills above obstacles. The SFX synthesizer and music loop-shaping algorithms are unchanged. Production build passes with the existing bundle-size and third-party directive warnings.
-
-These results cover the tested paths, rather than every possible custom machine or a full completion of every challenge. Safari, Firefox and physical touch devices remain outside this pass. Netlify-specific submission work described above is still separate.
-
-Confirm the original creation date, contributor eligibility, and rights to code, artwork and music. The archive includes third-party notices, which are retained; its existence does not establish permission for every asset. No project license was added on the owner's behalf.
-
-See the [official contest rules](https://www.netlify.com/unwrapped/rules/) and [submission form](https://www.netlify.com/unwrapped/submit/). Checked December 7, 2026. The form's indexed content includes both entry fields and a closed message, so actual acceptance needs confirmation in the signed-in submission UI.
+Existing large-bundle and third-party directive build warnings remain. The standalone entry disables original Playground host services; local gameplay and browser saves work independently. Original notices remain in `THIRD_PARTY_NOTICES.md`; installed production-package licenses are included in the deployed `credits.txt`. Artwork prompts remain in `design/holiday-assets.json` and `design/christmas-eve-assets.json`. No application license is granted on the owner's behalf.
