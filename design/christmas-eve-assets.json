@@ -1,0 +1,24 @@
+{
+  "generator": "Built-in image_gen",
+  "encoding": "Lossless WebP; decoded RGBA bytes verified identical to the generated PNG. Alpha preserved. No resizing or cropping of production assets.",
+  "sharedBackdropPrompt": "Standalone production BACKGROUND SCENERY for Odd Machines, a children's Christmas physics game. [scene] Wide landscape 1536x1024 composition. Top 70 percent mostly clear dark blue teal night sky, bottom 30 percent distant painted snowy scenery. Dark sky #081e28 / #102d40 with vivid turquoise blue snow shadows, crisp warm ivory snow, Christmas red accents and bright gold window lights. Beautiful hand-painted textured paper-cut storybook art, tasteful, luminous, colorful and festive against dark night, no photorealism or neon. Tiny static stars, no heavy particle clutter. Foreground will have original game terrain and vehicles; no playable ground, floor, track, obstacles or vehicles in foreground. Keep middle of image open and low contrast so game objects are easy to see. No text, letters, UI, border or vignette. This is a backdrop, not a new level or collision geometry. Entire rectangular image filled with nighttime scenery.",
+  "backdrops": [
+    {
+      "file": "assets/images/christmas-night-forest.webp",
+      "scene": "Moonlit Christmas evergreen forest, a big softly luminous honey moon, strings of warm golden bulbs along distant snow-dusted fir trees at the lower margins, tiny wrapped scarlet and turquoise gifts by trees, no cabins."
+    },
+    {
+      "file": "assets/images/christmas-night-village.webp",
+      "scene": "Santa's tiny Alpine toy workshop village at Christmas Eve, glowing honey windows, red doors and holly wreaths, miniature snow-capped roofs and evergreen trees along the lower margins, a small gold star in the sky."
+    },
+    {
+      "file": "assets/images/christmas-night-mountains.webp",
+      "scene": "Enchanted Christmas snowy mountains and frozen valley under midnight blue sky, distant teal fir trees, small golden star decorations on the trees and a tiny red Santa sleigh silhouette with reindeer high in the far right sky, joyous but subtle."
+    }
+  ],
+  "hero": {
+    "file": "assets/images/christmas-workshop-vivid.webp",
+    "prompt": "Create ONLY the standalone HERO ILLUSTRATION from the supplied dark Christmas Odd Machines website concept. No website UI, no text, no typography, no frame. Joyful friendly Santa with rosy cheeks in a VIVID CHRISTMAS RED suit, cream fur and brown boots, standing with open welcoming arm beside a whimsical emerald/turquoise green mechanical toy wagon on round wheels carrying bright scarlet, gold and green wrapped gifts. Behind Santa a small warmly glowing wood toy workshop with snowy roof, red ribbon wreath and warm golden Christmas lights along eaves; one deep evergreen snow-dusted fir. Ground a soft clean white snow bank. Match the premium hand-painted textured paper-cut storybook style of reference. Bright saturated holiday red, gold and emerald against dark backgrounds, keep it charming and crafted, never plastic or photorealistic. Entire characters and vehicle inside frame with breathing room. Landscape 3:2 composition, genuine TRANSPARENT background, NO grey halo or vignette. Need strong clean alpha edges to layer on #081e20 dark website. No giant cast glow around subject; warm light inside windows only."
+  },
+  "implementation": "Scenes are selected by existing level ID only for rendering. Physics state is never modified. All maps are drawn from original terrain coordinates. Original vehicles, parts, hazards, goals, route labels and course identities are retained. SVG sprigs and static string lights are decorative, have no input handlers, and cannot intercept pointer input."
+}

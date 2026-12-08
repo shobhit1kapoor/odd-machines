@@ -6,20 +6,20 @@ import {SpriteConfig} from './utils/helper';
  */
 export const THEME = {
   // Modern Workshop UI Chrome Palette
-  workshopBg: '#FFFAF3',
-  workshopSurface: '#FFFFFF',
-  workshopMuted: '#EDF3ED',
-  workshopSubtle: '#F5F5EE',
-  workshopBorder: '#D7E1D7',
-  workshopBorderStrong: '#BDCEC1',
-  mineralBlue: '#36594C',
-  mineralBlueHover: '#29493D',
-  mineralBlueTint: '#E8F2EB',
-  tangerine: '#B95765',
-  tangerineHover: '#A74755',
-  tangerineTint: '#FBECEF',
-  charcoal: '#334D43',
-  charcoalMuted: '#66716A',
+  workshopBg: '#081E20',
+  workshopSurface: '#123337',
+  workshopMuted: '#0D292E',
+  workshopSubtle: '#102F34',
+  workshopBorder: '#31555A',
+  workshopBorderStrong: '#4C7276',
+  mineralBlue: '#1A725C',
+  mineralBlueHover: '#165A4A',
+  mineralBlueTint: '#123B35',
+  tangerine: '#D93150',
+  tangerineHover: '#B92543',
+  tangerineTint: '#48222D',
+  charcoal: '#FFF6DF',
+  charcoalMuted: '#B4D3CE',
   workshopGreen: '#2F855A',
   workshopGreenTint: '#EAF7F0',
 
@@ -41,8 +41,8 @@ export const THEME = {
   sage: '#3A9472',
   sageDark: '#266B52',
   warmCream: '#FBF6EA',
-  slateTerrain: '#C9BEA8',
-  slateTerrainEdge: '#8D816B',
+  slateTerrain: '#256757',
+  slateTerrainEdge: '#BFEAE1',
   sageZone: '#2E9E76',
   creamPanel: '#FAF5E8',
   fontDisplay: "'Nunito Sans', 'Inter', system-ui, sans-serif",
@@ -62,7 +62,7 @@ export const CONFIG = {
     group: 'Visuals',
   },
   title: {
-    value: 'Auto Machines',
+    value: 'Odd Machines',
     type: 'string',
     label: 'Game Title',
     group: 'GAME',
@@ -100,13 +100,13 @@ export const CONFIG = {
 
   // Theme colors & typography
   backgroundColor: {
-    value: '#FFFAF3',
+    value: '#081E20',
     type: 'color',
     label: 'Background Color',
     group: 'THEME',
   },
   primaryColor: {
-    value: '#36594C',
+    value: '#1A725C',
     type: 'color',
     label: 'Primary Color',
     group: 'THEME',
@@ -579,7 +579,9 @@ export const PRESETS = {};
 
 export const ASSETS_MANIFEST: Record<string, string> = {
   bg_drafting_workshop: 'assets/images/bg_drafting_workshop.png',
-  holiday_winter_backdrop: 'assets/images/christmas-winter-backdrop.png',
+  holiday_night_forest: 'assets/images/christmas-night-forest.webp',
+  holiday_night_village: 'assets/images/christmas-night-village.webp',
+  holiday_night_mountains: 'assets/images/christmas-night-mountains.webp',
   hero_showcase: 'assets/images/new_asset_1796621059216.png',
   env_breakable_barrier: 'assets/images/env_breakable_barrier.png',
   env_sweeper_head: 'assets/images/env_sweeper_head.png',

@@ -1,3 +1,4 @@
+import {drawHolidayScenery, drawHolidayDraftingPaper, WINTER} from './holidayScenery';
 import {
   BUILDER_SCALE,
   getPartOccupancyMask,
@@ -216,19 +217,9 @@ export function drawDraftingBackdrop(
   cameraX: number,
   timeSec = 0,
   reducedMotion = false,
+  levelId = 1,
 ) {
-  // Static distant scenery only: it never changes terrain or physics state.
-  ctx.save();
-  ctx.fillStyle = THEME.workshopBg;
-  ctx.fillRect(0, 0, canvasW, canvasH);
-  const winter = assets['holiday_winter_backdrop'];
-  if (winter?.complete && winter.naturalWidth > 0) {
-    const scale = Math.max(canvasW / winter.naturalWidth, canvasH / winter.naturalHeight);
-    const width = winter.naturalWidth * scale;
-    const height = winter.naturalHeight * scale;
-    ctx.drawImage(winter, (canvasW - width) / 2, canvasH - height, width, height);
-  }
-  ctx.restore();
+  drawHolidayScenery(ctx, assets, canvasW, canvasH, levelId);
 }
 
 function drawTerrainAndZones(
@@ -385,7 +376,7 @@ function drawTerrainAndZones(
       ctx.lineTo(pts[i].x, pts[i].y + 20);
     }
     ctx.lineWidth = 18;
-    ctx.strokeStyle = 'rgba(181, 165, 136, 0.45)';
+    ctx.strokeStyle = 'rgba(102, 206, 181, 0.30)';
     ctx.stroke();
 
     ctx.beginPath();
@@ -394,7 +385,7 @@ function drawTerrainAndZones(
       ctx.lineTo(pts[i].x, pts[i].y);
     }
     ctx.lineWidth = 15;
-    ctx.strokeStyle = '#EFE6D1';
+    ctx.strokeStyle = WINTER.snow;
     ctx.stroke();
 
     ctx.beginPath();
@@ -996,6 +987,7 @@ export function renderPhysicsWorld(
     world.cameraX,
     timeSec,
     reducedMotion,
+    world.level.id,
   );
 
   const shakeX =
@@ -1554,7 +1546,7 @@ export function renderBuildGridCanvas(
   ctx.shadowBlur = 16;
   ctx.shadowOffsetX = 0;
   ctx.shadowOffsetY = 4;
-  ctx.fillStyle = '#FFFFFF';
+  ctx.fillStyle = WINTER.board;
   traceRoundedRect(
     ctx,
     matLeft - matPad,
@@ -1579,7 +1571,7 @@ export function renderBuildGridCanvas(
   ctx.stroke();
 
   // Subtle ice-white tint inside the active grid footprint
-  ctx.fillStyle = '#FFFDFA';
+  ctx.fillStyle = WINTER.board;
   ctx.fillRect(matLeft, matTop, gridWidth, gridHeight);
 
   // Ground baseline indicator strip below the bottom row
@@ -1619,7 +1611,7 @@ export function renderBuildGridCanvas(
 
   // Subtle cool-gray minor grid lines for all visible fine cells
   if (cellSize >= 7) {
-    ctx.strokeStyle = 'rgba(29, 61, 92, 0.065)';
+    ctx.strokeStyle = 'rgba(165, 219, 223, 0.12)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     for (let c = visMinCol; c <= visMaxCol; c++) {
@@ -1640,7 +1632,7 @@ export function renderBuildGridCanvas(
   // Slightly crisper major grid lines every 4th cell (supports negative & positive indices!)
   const firstMajorCol = Math.ceil(visMinCol / FINE_SUBDIV) * FINE_SUBDIV;
   const firstMajorRow = Math.ceil(visMinRow / FINE_SUBDIV) * FINE_SUBDIV;
-  ctx.strokeStyle = 'rgba(29, 61, 92, 0.17)';
+  ctx.strokeStyle = 'rgba(174, 224, 222, 0.24)';
   ctx.lineWidth = 1.2;
   ctx.beginPath();
   for (let c = firstMajorCol; c <= visMaxCol; c += FINE_SUBDIV) {
@@ -1656,7 +1648,7 @@ export function renderBuildGridCanvas(
   ctx.stroke();
 
   // Subtle mineral-blue markers at visible major intersections
-  ctx.fillStyle = 'rgba(29, 61, 92, 0.28)';
+  ctx.fillStyle = 'rgba(174, 224, 222, 0.40)';
   for (let c = firstMajorCol; c <= visMaxCol; c += FINE_SUBDIV) {
     const gx = originX + c * cellSize - 1.25;
     for (let r = firstMajorRow; r <= visMaxRow; r += FINE_SUBDIV) {
@@ -1900,7 +1892,7 @@ export function renderBuildGridCanvas(
       traceRoundedRect(ctx, px, py, pillW, pillH, 5);
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = '#FFFFFF';
+      ctx.fillStyle = WINTER.board;
       ctx.font = `800 9px ${THEME.fontMono}`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -2017,15 +2009,14 @@ export function renderCourseSchematicMap(
   canvasH: number,
 ): void {
   if (level.builderData) {
-    renderBuilderCourseSchematicMap(ctx, level, canvasW, canvasH);
+    renderBuilderCourseSchematicMap(ctx, assets, level, canvasW, canvasH);
     return;
   }
 
-  ctx.fillStyle = '#F7F9FC';
-  ctx.fillRect(0, 0, canvasW, canvasH);
+  drawHolidayScenery(ctx, assets, canvasW, canvasH, level.id, true);
 
   ctx.save();
-  ctx.strokeStyle = 'rgba(29, 61, 92, 0.065)';
+  ctx.strokeStyle = 'rgba(165, 219, 223, 0.12)';
   ctx.lineWidth = 1;
   for (let x = 28; x < canvasW; x += 28) {
     ctx.beginPath();
@@ -2105,7 +2096,7 @@ export function renderCourseSchematicMap(
 
       // Zone header pill
       ctx.fillStyle = z.color;
-      ctx.strokeStyle = THEME.ink;
+      ctx.strokeStyle = WINTER.snow;
       ctx.lineWidth = 1.4;
       traceRoundedRect(ctx, zx1 + 3, 10, Math.max(24, zw - 6), 22, 5);
       ctx.fill();
@@ -2172,7 +2163,7 @@ export function renderCourseSchematicMap(
     ctx.lineTo(clippedPts[0].x, baseLineY);
     ctx.closePath();
 
-    ctx.fillStyle = '#D4C8B0';
+    ctx.fillStyle = WINTER.ground;
     ctx.fill();
 
     ctx.beginPath();
@@ -2180,7 +2171,7 @@ export function renderCourseSchematicMap(
     for (let i = 1; i < clippedPts.length; i++) {
       ctx.lineTo(clippedPts[i].x, clippedPts[i].y);
     }
-    ctx.strokeStyle = THEME.ink;
+    ctx.strokeStyle = WINTER.snow;
     ctx.lineWidth = 2.4;
     ctx.lineJoin = 'round';
     ctx.stroke();
@@ -2192,7 +2183,7 @@ export function renderCourseSchematicMap(
     const sx = toX(ss.pivotX);
     const sy = toY(ss.pivotY);
     ctx.save();
-    ctx.strokeStyle = THEME.ink;
+    ctx.strokeStyle = WINTER.snow;
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(sx - 12, sy - 3);
@@ -2248,7 +2239,7 @@ export function renderCourseSchematicMap(
         : w.kind === 'overhang'
           ? '#B8AD98'
           : '#4A5563';
-    ctx.strokeStyle = THEME.ink;
+    ctx.strokeStyle = WINTER.snow;
     ctx.lineWidth = 1.4;
     ctx.fillRect(wx, wy, ww, wh);
     ctx.strokeRect(wx, wy, ww, wh);
@@ -2270,7 +2261,7 @@ export function renderCourseSchematicMap(
       }
     }
     ctx.fillStyle = THEME.yellow;
-    ctx.strokeStyle = THEME.ink;
+    ctx.strokeStyle = WINTER.snow;
     ctx.lineWidth = 1.8;
     ctx.beginPath();
     ctx.arc(gx, gy, isCoin ? 7 : 8.5, 0, Math.PI * 2);
@@ -2293,7 +2284,7 @@ export function renderCourseSchematicMap(
     const bw = Math.max(10, bh * 0.42);
     ctx.save();
     ctx.fillStyle = '#D99B38';
-    ctx.strokeStyle = THEME.ink;
+    ctx.strokeStyle = WINTER.snow;
     ctx.lineWidth = 1.8;
     ctx.fillRect(bx - bw / 2, by - bh, bw, bh);
     ctx.strokeRect(bx - bw / 2, by - bh, bw, bh);
@@ -2323,7 +2314,7 @@ export function renderCourseSchematicMap(
     }
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.strokeStyle = THEME.ink;
+    ctx.strokeStyle = WINTER.snow;
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(px, py);
@@ -2344,7 +2335,7 @@ export function renderCourseSchematicMap(
     const ty = toY(tc.y);
     ctx.save();
     ctx.fillStyle = THEME.coral;
-    ctx.strokeStyle = THEME.ink;
+    ctx.strokeStyle = WINTER.snow;
     ctx.lineWidth = 1.8;
     ctx.fillRect(tx - 9, ty - 24, 18, 24);
     ctx.strokeRect(tx - 9, ty - 24, 18, 24);
@@ -2360,7 +2351,7 @@ export function renderCourseSchematicMap(
     const isBox = e.archetype === 'box';
 
     ctx.save();
-    ctx.strokeStyle = THEME.ink;
+    ctx.strokeStyle = WINTER.snow;
     ctx.lineWidth = 1.8;
     if (isBoss) {
       ctx.fillStyle = THEME.coral;
@@ -2402,7 +2393,7 @@ export function renderCourseSchematicMap(
     const by = toY(level.beastBoss.groundY - 78);
     ctx.save();
     ctx.fillStyle = THEME.coral;
-    ctx.strokeStyle = THEME.ink;
+    ctx.strokeStyle = WINTER.snow;
     ctx.lineWidth = 1.8;
     traceRoundedRect(ctx, bx - 22, by - 14, 44, 24, 5);
     ctx.fill();
@@ -2421,7 +2412,7 @@ export function renderCourseSchematicMap(
     const gyTop = Math.max(padTop, gyBottom - 44);
     ctx.save();
     ctx.fillStyle = THEME.mineralBlue;
-    ctx.strokeStyle = THEME.ink;
+    ctx.strokeStyle = WINTER.snow;
     ctx.lineWidth = 1.6;
     ctx.fillRect(gx - 3, gyTop, 6, gyBottom - gyTop);
     ctx.strokeRect(gx - 3, gyTop, 6, gyBottom - gyTop);
@@ -2488,7 +2479,7 @@ export function renderCourseSchematicMap(
     ctx.setLineDash([]);
 
     ctx.fillStyle = THEME.sageZone;
-    ctx.strokeStyle = THEME.ink;
+    ctx.strokeStyle = WINTER.snow;
     ctx.lineWidth = 1.8;
     ctx.fillRect(gx1, gy - 4, gw, 6);
     ctx.strokeRect(gx1, gy - 4, gw, 6);
@@ -2507,7 +2498,7 @@ export function renderCourseSchematicMap(
       Math.max(8, gMid - finPillW * 0.5),
     );
     ctx.fillStyle = THEME.sageZone;
-    ctx.strokeStyle = THEME.ink;
+    ctx.strokeStyle = WINTER.snow;
     ctx.lineWidth = 1.8;
     traceRoundedRect(ctx, finPillX, finLabelY - 10, finPillW, 20, 6);
     ctx.fill();
@@ -2990,7 +2981,7 @@ function renderBuilderChallengesWorld(
     }
     ctx.stroke();
 
-    ctx.fillStyle = THEME.tealDark;
+    ctx.fillStyle = WINTER.mint;
     ctx.font = `800 12px ${THEME.fontMono}`;
     ctx.textAlign = 'center';
     ctx.fillText('POND HAZARD', wz.x + wz.width * 0.5, wz.y + 42);
@@ -3013,7 +3004,7 @@ function renderBuilderChallengesWorld(
       }
       const midX = (minX + maxX) * 0.5;
       ctx.save();
-      ctx.strokeStyle = 'rgba(31, 36, 43, 0.35)';
+      ctx.strokeStyle = 'rgba(182, 232, 225, 0.55)';
       ctx.lineWidth = 4;
       ctx.setLineDash([8, 6]);
       ctx.beginPath();
@@ -3031,7 +3022,7 @@ function renderBuilderChallengesWorld(
       ctx.lineTo(solid.outline[i][0], solid.outline[i][1] + solid.offsetY);
     }
     ctx.closePath();
-    ctx.fillStyle = solid.color;
+    ctx.fillStyle = solid.moves ? '#A84B51' : WINTER.groundAlt;
     ctx.fill();
 
     // Subtle top trim & drafting diagonal hatch
@@ -3041,7 +3032,7 @@ function renderBuilderChallengesWorld(
     ctx.fillRect(-12000, -4000, 28000, 12);
     ctx.restore();
 
-    ctx.strokeStyle = THEME.ink;
+    ctx.strokeStyle = WINTER.snow;
     ctx.lineWidth = 2.8;
     ctx.lineJoin = 'round';
     ctx.stroke();
@@ -3532,14 +3523,14 @@ function renderBuilderChallengesWorld(
  */
 function renderBuilderCourseSchematicMap(
   ctx: CanvasRenderingContext2D,
+  assets: Record<string, HTMLImageElement | null>,
   level: LevelDefinition,
   canvasW: number,
   canvasH: number,
 ) {
-  ctx.fillStyle = '#F7F9FC';
-  ctx.fillRect(0, 0, canvasW, canvasH);
+  drawHolidayScenery(ctx, assets, canvasW, canvasH, level.id, true);
   ctx.save();
-  ctx.strokeStyle = 'rgba(29, 61, 92, 0.06)';
+  ctx.strokeStyle = 'rgba(165, 219, 223, 0.12)';
   ctx.lineWidth = 1;
   for (let x = 28; x < canvasW; x += 28) {
     ctx.beginPath();
@@ -3614,9 +3605,9 @@ function renderBuilderCourseSchematicMap(
       ctx.lineTo(tx(solid.outline[i][0]), ty(solid.outline[i][1]));
     }
     ctx.closePath();
-    ctx.fillStyle = solid.color;
+    ctx.fillStyle = solid.moves ? '#A84B51' : WINTER.ground;
     ctx.fill();
-    ctx.strokeStyle = THEME.ink;
+    ctx.strokeStyle = WINTER.snow;
     ctx.lineWidth = 1.6;
     ctx.stroke();
     ctx.restore();
@@ -3640,14 +3631,16 @@ function renderBuilderCourseSchematicMap(
     const sy = ty(spec.slingshot.anchorY * S);
     ctx.save();
     ctx.fillStyle = THEME.coral;
-    ctx.strokeStyle = THEME.ink;
+    ctx.strokeStyle = WINTER.snow;
     ctx.lineWidth = 1.6;
     ctx.beginPath();
     ctx.arc(sx, sy, 6, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
-    ctx.fillStyle = THEME.ink;
-    ctx.font = `800 9px ${THEME.fontMono}`;
+    ctx.fillStyle = WINTER.gold;
+    ctx.shadowColor = '#031A26';
+  ctx.shadowBlur = 3;
+  ctx.font = `800 9px ${THEME.fontMono}`;
     ctx.textAlign = 'center';
     ctx.fillText('SLINGSHOT', sx, sy - 10);
     ctx.restore();
@@ -3658,14 +3651,16 @@ function renderBuilderCourseSchematicMap(
     const ay = ty((spec.automaton.groundY - 120) * S);
     ctx.save();
     ctx.fillStyle = THEME.coral;
-    ctx.strokeStyle = THEME.ink;
+    ctx.strokeStyle = WINTER.snow;
     ctx.lineWidth = 1.6;
     ctx.beginPath();
     ctx.arc(ax, ay, 7, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
-    ctx.fillStyle = THEME.ink;
-    ctx.font = `800 9px ${THEME.fontMono}`;
+    ctx.fillStyle = WINTER.gold;
+    ctx.shadowColor = '#031A26';
+  ctx.shadowBlur = 3;
+  ctx.font = `800 9px ${THEME.fontMono}`;
     ctx.textAlign = 'center';
     ctx.fillText('AUTOMATON', ax, ay - 11);
     ctx.restore();
@@ -3676,12 +3671,14 @@ function renderBuilderCourseSchematicMap(
     const by = ty(spec.button.y * S);
     ctx.save();
     ctx.fillStyle = THEME.coral;
-    ctx.strokeStyle = THEME.ink;
+    ctx.strokeStyle = WINTER.snow;
     ctx.lineWidth = 1.6;
     ctx.fillRect(bx - 6, by - 5, 12, 8);
     ctx.strokeRect(bx - 6, by - 5, 12, 8);
-    ctx.fillStyle = THEME.coralDark;
-    ctx.font = `800 9px ${THEME.fontMono}`;
+    ctx.fillStyle = WINTER.rose;
+    ctx.shadowColor = '#031A26';
+  ctx.shadowBlur = 3;
+  ctx.font = `800 9px ${THEME.fontMono}`;
     ctx.textAlign = 'center';
     ctx.fillText('BUTTON', bx, by - 11);
     ctx.restore();
@@ -3692,12 +3689,14 @@ function renderBuilderCourseSchematicMap(
     const dy = ty(spec.dispenser.y * S);
     ctx.save();
     ctx.fillStyle = THEME.teal;
-    ctx.strokeStyle = THEME.ink;
+    ctx.strokeStyle = WINTER.snow;
     ctx.lineWidth = 1.6;
     ctx.fillRect(dx - 5, dy - 12, 10, 12);
     ctx.strokeRect(dx - 5, dy - 12, 10, 12);
-    ctx.fillStyle = THEME.ink;
-    ctx.font = `800 9px ${THEME.fontMono}`;
+    ctx.fillStyle = WINTER.gold;
+    ctx.shadowColor = '#031A26';
+  ctx.shadowBlur = 3;
+  ctx.font = `800 9px ${THEME.fontMono}`;
     ctx.textAlign = 'center';
     ctx.fillText('PIPE', dx, dy - 16);
     ctx.restore();
@@ -3708,13 +3707,15 @@ function renderBuilderCourseSchematicMap(
   const stY = ty(-spec.playerStart.y * S);
   ctx.save();
   ctx.fillStyle = THEME.teal;
-  ctx.strokeStyle = THEME.ink;
+  ctx.strokeStyle = WINTER.snow;
   ctx.lineWidth = 1.8;
   ctx.beginPath();
   ctx.arc(stX, stY, 6, 0, Math.PI * 2);
   ctx.fill();
   ctx.stroke();
-  ctx.fillStyle = THEME.tealDark;
+  ctx.fillStyle = WINTER.mint;
+  ctx.shadowColor = '#031A26';
+  ctx.shadowBlur = 3;
   ctx.font = `800 10px ${THEME.fontDisplay}`;
   ctx.textAlign = 'center';
   ctx.fillText('START', stX, Math.max(14, stY - 10));
@@ -3725,15 +3726,17 @@ function renderBuilderCourseSchematicMap(
     const ex = tx(spec.end.x * S);
     const ey = ty(spec.end.y * S);
     ctx.save();
-    ctx.fillStyle = THEME.workshopGreen;
+    ctx.fillStyle = WINTER.mint;
     ctx.strokeStyle = '#FFFFFF';
     ctx.lineWidth = 1.8;
     ctx.beginPath();
     ctx.arc(ex, ey - 8, 6, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
-    ctx.fillStyle = '#1C6B43';
-    ctx.font = `800 10px ${THEME.fontDisplay}`;
+    ctx.fillStyle = WINTER.mint;
+    ctx.shadowColor = '#031A26';
+  ctx.shadowBlur = 3;
+  ctx.font = `800 10px ${THEME.fontDisplay}`;
     ctx.textAlign = 'center';
     ctx.fillText(spec.end.goesLeft ? '← FINISH' : 'FINISH →', ex, Math.max(14, ey - 20));
     ctx.restore();
@@ -3758,12 +3761,11 @@ export function renderShowcaseContraption(
   const unit = MAJOR_CELL_PX;
 
   // Clean bright ice-white drafting stage
-  ctx.fillStyle = '#F7F9FC';
-  ctx.fillRect(0, 0, canvasW, canvasH);
+  drawHolidayDraftingPaper(ctx, canvasW, canvasH);
 
   // Subtle technical grid
   ctx.save();
-  ctx.strokeStyle = 'rgba(29, 61, 92, 0.065)';
+  ctx.strokeStyle = 'rgba(165, 219, 223, 0.12)';
   ctx.lineWidth = 1;
   const step = 18;
   ctx.beginPath();
@@ -3779,7 +3781,7 @@ export function renderShowcaseContraption(
 
   // Clean ground horizon bar
   const groundY = Math.round(canvasH * 0.78);
-  ctx.strokeStyle = 'rgba(29, 61, 92, 0.24)';
+  ctx.strokeStyle = 'rgba(165, 219, 223, 0.35)';
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(16, groundY);

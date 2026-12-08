@@ -94,7 +94,7 @@ import {
   validateBlueprint,
 } from './physicsEngine';
 import {LandingPage, WorkshopBrandMark} from './LandingPage';
-import {ChristmasNote} from './HolidayDecor';
+import {ChristmasNote, HolidayLights, HolidaySprig} from './HolidayDecor';
 import {
   computeBuildGridLayout,
   renderBuildGridCanvas,
@@ -417,9 +417,11 @@ function GeometricEyeIcon({size = 18}: {size?: number}) {
 function CourseSchematicCanvas({
   level,
   assets,
+  compact = false,
 }: {
   level: LevelDefinition;
   assets: Record<string, HTMLImageElement | null>;
+  compact?: boolean;
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const mapCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -459,7 +461,8 @@ function CourseSchematicCanvas({
   return (
     <div
       ref={wrapRef}
-      className="w-full h-[210px] sm:h-[250px] [@media(max-height:450px)]:h-[145px] rounded-xl border border-[#D7E1D7] overflow-hidden bg-[#FFFAF3]">
+      aria-hidden={compact || undefined}
+      className={`${compact ? 'h-[112px] [@media(max-height:460px)]:h-[84px]' : 'h-[210px] sm:h-[250px] [@media(max-height:450px)]:h-[145px]'} w-full rounded-xl border border-[#31555A] overflow-hidden bg-[#081E20]`}>
       <canvas
         ref={mapCanvasRef}
         className="w-full h-full block"
@@ -3545,21 +3548,21 @@ export default function App() {
         }}
         className={`group relative rounded-xl p-1 sm:p-1.5 [@media(max-height:460px)]:p-1 min-h-[68px] [@media(max-height:460px)]:min-h-[58px] transition-all flex flex-col items-center justify-center gap-0.5 text-center ${
           isOver
-            ? 'border-2 border-[#A74755] bg-[#FBECEF]'
+            ? 'border-2 border-[#B92543] bg-[#48222D]'
             : isSelected
-              ? 'border-2 border-[#36594C] bg-[#E8F2EB] shadow-sm'
-              : 'border border-transparent bg-[#FFFAF3] hover:border-[#BDCEC1] hover:bg-[#EDF3ED]'
+              ? 'border-2 border-[#1A725C] bg-[#123B35] shadow-sm'
+              : 'border border-transparent bg-[#081E20] hover:border-[#4C7276] hover:bg-[#0D292E]'
         } ${!isUnlimited && remaining === 0 && !isOver ? 'opacity-45' : ''}`}>
         {showBadge && (
           <span
             className={`absolute top-1 right-1 px-1.5 py-[1px] rounded-md text-[8.5px] font-mono font-semibold leading-none pointer-events-none ${
               isOver
-                ? 'bg-[#A74755] text-white'
+                ? 'bg-[#B92543] text-white'
                 : isUnlimited
-                  ? 'bg-[#36594C] text-white'
+                  ? 'bg-[#1A725C] text-white'
                   : entry.type === 'spike'
-                    ? 'bg-[#B95765] text-white'
-                    : 'bg-[#E8F2EB] text-[#36594C] border border-[#BDCEC1]'
+                    ? 'bg-[#D93150] text-white'
+                    : 'bg-[#123B35] text-[#80EBC1] border border-[#4C7276]'
             }`}>
             {isOver
               ? `${stat?.used}/${stat?.cap}`
@@ -3580,7 +3583,7 @@ export default function App() {
           />
         </div>
 
-        <span className="w-full text-[9.5px] sm:text-[10px] [@media(max-height:460px)]:text-[9px] font-semibold text-[#334D43] leading-tight truncate">
+        <span className="w-full text-[9.5px] sm:text-[10px] [@media(max-height:460px)]:text-[9px] font-semibold text-[#FFF6DF] leading-tight truncate">
           {entry.shortName}
         </span>
       </button>
@@ -3595,10 +3598,11 @@ export default function App() {
         color: THEME.charcoal,
         fontFamily: THEME.fontDisplay,
       }}>
+      <HolidayLights className="holiday-shell-lights" />
       {!assetsReady && (
-        <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-[#FFFAF3] text-[#334D43]">
-          <div className="w-11 h-11 rounded-full border-[3px] border-[#D7E1D7] border-t-[#36594C] animate-spin mb-3" />
-          <div className="text-sm font-semibold tracking-wide text-[#66716A]">
+        <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-[#081E20] text-[#FFF6DF]">
+          <div className="w-11 h-11 rounded-full border-[3px] border-[#31555A] border-t-[#1A725C] animate-spin mb-3" />
+          <div className="text-sm font-semibold tracking-wide text-[#B4D3CE]">
             Opening Santa’s workshop...
           </div>
         </div>
@@ -3615,7 +3619,7 @@ export default function App() {
       {/* SCREEN 1 & 2: SCROLLABLE LANDING PAGE & LEVEL SELECT              */}
       {/* ================================================================= */}
       {gameState.status === 'START' && !autoStartPending && assetsReady && (
-        <div className="relative flex-1 w-full h-full min-h-0 flex flex-col overflow-hidden bg-[#FFFAF3]">
+        <div className="relative flex-1 w-full h-full min-h-0 flex flex-col overflow-hidden bg-[#081E20]">
           {/* --- SCREEN 1: FULL-SCREEN SCROLLABLE LANDING PAGE --- */}
           {startScreenView === 'LANDING' && (
             <LandingPage
@@ -3636,21 +3640,21 @@ export default function App() {
           {startScreenView === 'LEVEL_SELECT' && (
             <div
               data-overlay-container=""
-              className="relative z-10 w-full h-full flex flex-col bg-[#FFFAF3]">
+              className="relative z-10 w-full h-full flex flex-col bg-[#081E20]">
               {/* Top Bar */}
-              <div className="w-full bg-white border-b border-[#D7E1D7] px-3 sm:px-6 py-2.5 [@media(max-height:460px)]:py-1.5 flex items-center justify-between gap-2 shrink-0">
+              <div className="w-full bg-[#123337] border-b border-[#31555A] px-3 sm:px-6 py-2.5 [@media(max-height:460px)]:py-1.5 flex items-center justify-between gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={openLandingScreen}
                   aria-label="Back to Landing Page"
-                  className="min-h-[38px] [@media(max-height:460px)]:min-h-[32px] px-3 py-1.5 rounded-xl border border-[#D7E1D7] bg-white hover:bg-[#EDF3ED] text-[#334D43] font-semibold text-xs sm:text-sm flex items-center gap-1.5 shrink-0 transition-colors">
+                  className="min-h-[38px] [@media(max-height:460px)]:min-h-[32px] px-3 py-1.5 rounded-xl border border-[#31555A] bg-[#123337] hover:bg-[#0D292E] text-[#FFF6DF] font-semibold text-xs sm:text-sm flex items-center gap-1.5 shrink-0 transition-colors">
                   <ArrowLeft size={15} />
                   <span>Back</span>
                 </button>
 
                 <div className="flex items-center gap-2 min-w-0">
                   <WorkshopBrandMark size={24} />
-                  <h1 className="text-base sm:text-xl [@media(max-height:460px)]:text-base font-semibold tracking-tight text-[#334D43] truncate">
+                  <h1 className="text-base sm:text-xl [@media(max-height:460px)]:text-base font-semibold tracking-tight text-[#FFF6DF] truncate">
                     Choose a Course
                   </h1>
                 </div>
@@ -3659,7 +3663,7 @@ export default function App() {
                   {activeCampaignId !== 'free_play' && (
                     <span
                       title="Campaign Badges Earned"
-                      className="px-2.5 py-1 rounded-lg bg-[#FBECEF] border border-[#B95765]/30 text-[#A74755] font-mono font-semibold text-xs sm:text-sm tabular-nums whitespace-nowrap">
+                      className="px-2.5 py-1 rounded-lg bg-[#48222D] border border-[#D93150]/30 text-[#FF8497] font-mono font-semibold text-xs sm:text-sm tabular-nums whitespace-nowrap">
                       {activeCampaignBadgesEarned}/
                       {activeCampaignLevels.length * 3} ★
                     </span>
@@ -3672,7 +3676,7 @@ export default function App() {
                     }}
                     aria-label="Workshop Settings"
                     title="Settings"
-                    className="w-9 h-9 [@media(max-height:460px)]:w-8 [@media(max-height:460px)]:h-8 rounded-xl border border-[#D7E1D7] bg-white hover:bg-[#EDF3ED] text-[#66716A] hover:text-[#334D43] flex items-center justify-center transition-colors">
+                    className="w-9 h-9 [@media(max-height:460px)]:w-8 [@media(max-height:460px)]:h-8 rounded-xl border border-[#31555A] bg-[#123337] hover:bg-[#0D292E] text-[#B4D3CE] hover:text-[#FFF6DF] flex items-center justify-center transition-colors">
                     <Settings size={16} />
                   </button>
                 </div>
@@ -3684,7 +3688,7 @@ export default function App() {
                 <div
                   role="tablist"
                   aria-label="Game Modes"
-                  className="max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-2xl border border-[#D7E1D7] bg-[#EDF3ED]">
+                  className="max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-2xl border border-[#31555A] bg-[#0D292E]">
                   {CAMPAIGNS.map((camp) => {
                     const isActive = activeCampaignId === camp.id;
                     const count = getLevelsByCampaign(camp.id).length;
@@ -3700,8 +3704,8 @@ export default function App() {
                         }}
                         className={`min-h-[38px] [@media(max-height:460px)]:min-h-[30px] px-2.5 py-1 rounded-xl font-semibold text-[11px] sm:text-xs md:text-sm [@media(max-height:460px)]:text-xs transition-all flex items-center justify-center gap-1.5 truncate ${
                           isActive
-                            ? 'bg-[#36594C] text-white shadow-sm'
-                            : 'bg-transparent text-[#66716A] hover:bg-white/80 hover:text-[#334D43]'
+                            ? 'bg-[#1A725C] text-white shadow-sm'
+                            : 'bg-transparent text-[#B4D3CE] hover:bg-[#123337]/80 hover:text-[#FFF6DF]'
                         }`}>
                         <span className="truncate">
                           {isMobile ? camp.shortLabel : camp.label}
@@ -3709,8 +3713,8 @@ export default function App() {
                         <span
                           className={`px-1.5 py-0.5 rounded-md font-mono text-[10px] tabular-nums shrink-0 ${
                             isActive
-                              ? 'bg-white/20 text-white'
-                              : 'bg-white text-[#66716A] border border-[#D7E1D7]'
+                              ? 'bg-[#123337]/20 text-white'
+                              : 'bg-[#123337] text-[#B4D3CE] border border-[#31555A]'
                           }`}>
                           {camp.id === 'free_play' ? '∞' : count}
                         </span>
@@ -3733,23 +3737,24 @@ export default function App() {
                             gameAudio.playConfirmSelect();
                             startRun(lvl.id, gameState.score, false);
                           }}
-                          className="w-full text-left bg-white hover:border-[#36594C] border border-[#D7E1D7] rounded-2xl p-6 [@media(max-height:460px)]:p-4 shadow-sm hover:shadow-md transition-all flex flex-col gap-3.5 [@media(max-height:460px)]:gap-2">
+                          className="w-full text-left bg-[#123337] hover:border-[#1A725C] border border-[#31555A] rounded-2xl p-6 [@media(max-height:460px)]:p-4 shadow-sm hover:shadow-md transition-all flex flex-col gap-3.5 [@media(max-height:460px)]:gap-2">
                           <div className="flex items-center justify-between gap-2">
                             <div className="flex items-center gap-2.5">
-                              <span className="px-2.5 py-1 rounded-lg bg-[#EAF7F0] border border-[#2F855A]/25 text-[#2F855A] font-mono font-semibold text-xs">
+                              <span className="px-2.5 py-1 rounded-lg bg-[#123B35] border border-[#2F855A]/25 text-[#80EBC1] font-mono font-semibold text-xs">
                                 ∞ SANDBOX
                               </span>
-                              <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#334D43]">
+                              <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#FFF6DF]">
                                 Free Play
                               </h2>
                             </div>
-                            <span className="px-4 py-2 rounded-xl bg-[#B95765] text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 shadow-sm">
+                            <span className="px-4 py-2 rounded-xl bg-[#D93150] text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 shadow-sm">
                               <Play size={14} />
                               <span>Open Sandbox</span>
                             </span>
                           </div>
 
-                          <p className="text-xs sm:text-sm text-[#66716A] leading-relaxed">
+                          <CourseSchematicCanvas level={lvl} assets={assets} compact />
+                          <p className="text-xs sm:text-sm text-[#B4D3CE] leading-relaxed">
                             Build freely on an expandable 64×40 workbench with
                             unlimited parts, Hover Fans, Spring Hoppers, Offroad
                             Tires &amp; Toy Rockets. Explore 5 peaceful zones
@@ -3760,7 +3765,7 @@ export default function App() {
                             {(lvl.sandboxZones ?? []).map((z) => (
                               <span
                                 key={z.id}
-                                className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#FFFAF3] border border-[#D7E1D7] text-[#36594C] flex items-center gap-1.5">
+                                className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#081E20] border border-[#31555A] text-[#80EBC1] flex items-center gap-1.5">
                                 <span
                                   className="w-2 h-2 rounded-full shrink-0"
                                   style={{backgroundColor: z.color}}
@@ -3782,11 +3787,11 @@ export default function App() {
                       {activeCampaignLevels.map((lvl) => {
                         const ach = progress.achievements[lvl.id];
                         const accentPalette = [
-                          '#36594C',
-                          '#B95765',
-                          '#1C8A8A',
-                          '#2F855A',
-                          '#29493D',
+                          '#61DCA7',
+                          '#FF617B',
+                          '#FFD26C',
+                          '#69C8FF',
+                          '#B8A0FF',
                         ];
                         const accentColor =
                           accentPalette[
@@ -3800,7 +3805,7 @@ export default function App() {
                               gameAudio.playConfirmSelect();
                               startRun(lvl.id, gameState.score, false);
                             }}
-                            className="group text-left bg-white hover:border-[#36594C] border border-[#D7E1D7] rounded-2xl p-4 [@media(max-height:460px)]:p-2.5 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all flex flex-col justify-between gap-3 [@media(max-height:460px)]:gap-1.5 min-h-[104px] [@media(max-height:460px)]:min-h-[72px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#36594C]">
+                            className="group text-left bg-[#123337] hover:border-[#1A725C] border border-[#31555A] rounded-2xl p-4 [@media(max-height:460px)]:p-2.5 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all flex flex-col justify-between gap-3 [@media(max-height:460px)]:gap-1.5 min-h-[104px] [@media(max-height:460px)]:min-h-[72px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1A725C]">
                             <div className="flex flex-col gap-1.5">
                               <div className="flex items-center gap-2 min-w-0">
                                 <span
@@ -3808,16 +3813,17 @@ export default function App() {
                                   className="w-2 h-6 [@media(max-height:460px)]:h-4 rounded-full shrink-0"
                                   style={{backgroundColor: accentColor}}
                                 />
-                                <div className="font-semibold text-sm sm:text-[15px] [@media(max-height:460px)]:text-xs tracking-tight text-[#334D43] leading-tight">
+                                <div className="font-semibold text-sm sm:text-[15px] [@media(max-height:460px)]:text-xs tracking-tight text-[#FFF6DF] leading-tight">
                                   {lvl.campaignIndex}. {lvl.name}
                                 </div>
                               </div>
-                              <p className="text-[11px] text-[#66716A] leading-snug line-clamp-2 [@media(max-height:460px)]:hidden">
+                              <p className="text-[11px] text-[#B4D3CE] leading-snug line-clamp-2 [@media(max-height:460px)]:hidden">
                                 {lvl.goalSummary}
                               </p>
                             </div>
 
-                            <div className="flex items-center justify-between gap-2 pt-1 border-t border-[#EDF3ED]">
+                            <CourseSchematicCanvas level={lvl} assets={assets} compact />
+                            <div className="flex items-center justify-between gap-2 pt-1 border-t border-[#0D292E]">
                               <div className="flex items-center gap-1">
                                 {[
                                   {
@@ -3842,8 +3848,8 @@ export default function App() {
                                     aria-label={`${badge.label}: ${badge.earned ? 'Earned' : 'Not yet earned'}`}
                                     className={`w-5 h-5 rounded-full border flex items-center justify-center ${
                                       badge.earned
-                                        ? 'bg-[#FBECEF] border-[#B95765] text-[#B95765]'
-                                        : 'bg-[#FFFAF3] border-[#D7E1D7] text-[#B8C4D0]'
+                                        ? 'bg-[#48222D] border-[#D93150] text-[#FF8497]'
+                                        : 'bg-[#081E20] border-[#31555A] text-[#B8C4D0]'
                                     }`}>
                                     <Star
                                       size={10}
@@ -3854,7 +3860,7 @@ export default function App() {
                                   </span>
                                 ))}
                               </div>
-                              <span className="text-[11px] font-semibold text-[#36594C] group-hover:text-[#B95765] transition-colors">
+                              <span className="text-[11px] font-semibold text-[#80EBC1] group-hover:text-[#FF8497] transition-colors">
                                 Build →
                               </span>
                             </div>
@@ -3874,12 +3880,12 @@ export default function App() {
       {/* SCREEN 3: 3-COLUMN BUILD SCREEN (LEFT RAIL · CANVAS · RIGHT PARTS) */}
       {/* ================================================================= */}
       {isBuildScreen && assetsReady && (
-        <div className="relative flex-1 w-full min-h-0 flex flex-row overflow-hidden bg-[#EDF3ED]">
+        <div className="relative flex-1 w-full min-h-0 flex flex-row overflow-hidden bg-[#0D292E]">
           {/* Narrow-viewport backdrop when Left Course Rail drawer is open */}
           {isNarrowBuildViewport && leftRailOpen && (
             <div
               onClick={() => setLeftRailOpen(false)}
-              className="fixed inset-0 z-20 bg-[#334D43]/30 backdrop-blur-[1px]"
+              className="fixed inset-0 z-20 bg-[#020E16]/70 backdrop-blur-[1px]"
               aria-hidden="true"
             />
           )}
@@ -3893,19 +3899,19 @@ export default function App() {
                 isNarrowBuildViewport
                   ? 'absolute inset-y-0 left-0 w-[264px] max-w-[85vw] shadow-xl z-30'
                   : 'w-[228px] xl:w-[254px] shrink-0 z-10'
-              } bg-white border-r border-[#D7E1D7] flex flex-col min-h-0`}>
+              } bg-[#123337] border-r border-[#31555A] flex flex-col min-h-0`}>
               {/* Top Navigation Row */}
-              <div className="px-3 py-2.5 border-b border-[#EDF3ED] flex items-center justify-between gap-1.5 shrink-0">
+              <div className="px-3 py-2.5 border-b border-[#0D292E] flex items-center justify-between gap-1.5 shrink-0">
                 <button
                   type="button"
                   onClick={openLevelSelectScreen}
                   aria-label="Back to Level Select"
-                  className="min-h-[34px] px-2.5 py-1 rounded-lg border border-[#D7E1D7] bg-white hover:bg-[#EDF3ED] text-[#334D43] font-semibold text-xs flex items-center gap-1 transition-colors shrink-0">
+                  className="min-h-[34px] px-2.5 py-1 rounded-lg border border-[#31555A] bg-[#123337] hover:bg-[#0D292E] text-[#FFF6DF] font-semibold text-xs flex items-center gap-1 transition-colors shrink-0">
                   <ArrowLeft size={13} />
                   <span>Back</span>
                 </button>
 
-                <span className="px-2 py-0.5 rounded-full bg-[#E8F2EB] text-[#36594C] text-[10px] font-semibold truncate">
+                <span className="px-2 py-0.5 rounded-full bg-[#123B35] text-[#80EBC1] text-[10px] font-semibold truncate">
                   {currentCampaignMeta.shortLabel}
                 </span>
 
@@ -3917,7 +3923,7 @@ export default function App() {
                   }}
                   aria-label="Collapse course panel"
                   title="Collapse panel"
-                  className="w-7 h-7 rounded-lg border border-transparent hover:border-[#D7E1D7] hover:bg-[#EDF3ED] text-[#66716A] flex items-center justify-center shrink-0">
+                  className="w-7 h-7 rounded-lg border border-transparent hover:border-[#31555A] hover:bg-[#0D292E] text-[#B4D3CE] flex items-center justify-center shrink-0">
                   {isNarrowBuildViewport ? <X size={14} /> : '‹'}
                 </button>
               </div>
@@ -3926,23 +3932,23 @@ export default function App() {
               <div className="flex-1 min-h-0 overflow-y-auto touch-auto p-3.5 flex flex-col gap-3.5">
                 {/* Course Title & Concise Objective */}
                 <div className="flex flex-col gap-1">
-                  <h1 className="text-base sm:text-lg font-semibold tracking-tight text-[#334D43] leading-tight">
+                  <h1 className="text-base sm:text-lg font-semibold tracking-tight text-[#FFF6DF] leading-tight">
                     {currentLevel.isSandbox
                       ? 'Free Play'
                       : `${currentLevel.campaignIndex}. ${currentLevel.name}`}
                   </h1>
-                  <p className="text-xs text-[#66716A] leading-snug">
+                  <p className="text-xs text-[#B4D3CE] leading-snug">
                     {currentLevel.goalSummary}
                   </p>
                   {isExpandableLevel(currentLevel) && (
                     <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
-                      <span className="text-[10px] font-mono font-semibold text-[#36594C]">
+                      <span className="text-[10px] font-mono font-semibold text-[#80EBC1]">
                         Grid: {sandboxBounds.maxCol - sandboxBounds.minCol}×
                         {sandboxBounds.maxRow - sandboxBounds.minRow}
                       </span>
                       {currentLevel.unlimitedInventory &&
                         !currentLevel.isSandbox && (
-                          <span className="px-1.5 py-0.5 rounded-md bg-[#36594C] text-white font-mono text-[9.5px] font-semibold">
+                          <span className="px-1.5 py-0.5 rounded-md bg-[#1A725C] text-white font-mono text-[9.5px] font-semibold">
                             Unlimited Kit · ∞
                           </span>
                         )}
@@ -3953,28 +3959,28 @@ export default function App() {
                 {/* Live Requirements Panel */}
                 <div
                   ref={reqBarRef}
-                  className="rounded-xl border border-[#D7E1D7] bg-[#FFFAF3] p-3 flex flex-col gap-2">
+                  className="rounded-xl border border-[#31555A] bg-[#081E20] p-3 flex flex-col gap-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#66716A]">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#B4D3CE]">
                       {currentLevel.isSandbox ? 'Sandbox Status' : 'Requirements'}
                     </span>
                     {validation.valid && !currentLevel.isSandbox && (
-                      <span className="px-1.5 py-0.5 rounded-md bg-[#EAF7F0] text-[#2F855A] text-[10px] font-semibold">
+                      <span className="px-1.5 py-0.5 rounded-md bg-[#123B35] text-[#80EBC1] text-[10px] font-semibold">
                         Ready
                       </span>
                     )}
                   </div>
 
                   {currentLevel.isSandbox ? (
-                    <div className="flex flex-col gap-1.5 text-xs font-semibold text-[#334D43]">
+                    <div className="flex flex-col gap-1.5 text-xs font-semibold text-[#FFF6DF]">
                       <div className="flex items-center justify-between">
                         <span>Cockpit</span>
                         <span
                           className="font-mono font-semibold tabular-nums"
                           style={{
                             color: validation.hasCockpit
-                              ? '#2F855A'
-                              : '#C44332',
+                              ? '#80EBC1'
+                              : '#FF8497',
                           }}>
                           {blueprint.filter((p) => p.type === 'cockpit').length}
                           /1
@@ -3982,7 +3988,7 @@ export default function App() {
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Parts Placed</span>
-                        <span className="font-mono font-semibold tabular-nums text-[#66716A]">
+                        <span className="font-mono font-semibold tabular-nums text-[#B4D3CE]">
                           {blueprint.length} (∞)
                         </span>
                       </div>
@@ -3993,21 +3999,21 @@ export default function App() {
                         <div
                           key={req.partType}
                           className="flex items-baseline justify-between gap-2 text-xs sm:text-[13px] leading-tight">
-                          <span className="font-semibold text-[#334D43]">
+                          <span className="font-semibold text-[#FFF6DF]">
                             {req.label}
                           </span>
                           <span className="font-mono font-semibold tabular-nums whitespace-nowrap">
                             <span
                               style={{
                                 color: req.met
-                                  ? '#2F855A'
+                                  ? '#80EBC1'
                                   : req.prohibited
-                                    ? '#C44332'
+                                    ? '#FF8497'
                                     : '#8A96A6',
                               }}>
                               {req.have}
                             </span>
-                            <span className="text-[#334D43]">
+                            <span className="text-[#FFF6DF]">
                               {req.prohibited
                                 ? ' (0 max)'
                                 : ` / ${req.minCount}`}
@@ -4022,12 +4028,12 @@ export default function App() {
                     <div
                       role="status"
                       aria-live="polite"
-                      className="pt-1.5 border-t border-[#D7E1D7] text-xs font-semibold text-[#C44332]">
+                      className="pt-1.5 border-t border-[#31555A] text-xs font-semibold text-[#FF8497]">
                       {buildFooterWarning}
                     </div>
                   )}
                   {!buildFooterWarning && validation.advisoryWarning && (
-                    <div className="pt-1.5 border-t border-[#D7E1D7] text-[11px] font-semibold text-[#B45309]">
+                    <div className="pt-1.5 border-t border-[#31555A] text-[11px] font-semibold text-[#B45309]">
                       {validation.advisoryWarning}
                     </div>
                   )}
@@ -4038,8 +4044,8 @@ export default function App() {
                   <button
                     type="button"
                     onClick={handleQuickBuild}
-                    className="w-full min-h-[38px] px-3 py-1.5 rounded-xl border border-[#B95765]/40 bg-[#FBECEF] hover:bg-[#F6DCE1] text-[#C44332] font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
-                    <Sparkles size={14} className="text-[#B95765] shrink-0" />
+                    className="w-full min-h-[38px] px-3 py-1.5 rounded-xl border border-[#D93150]/40 bg-[#48222D] hover:bg-[#5F2939] text-[#FF8497] font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
+                    <Sparkles size={14} className="text-[#FF8497] shrink-0" />
                     <span>Quick Build: Beast Buster</span>
                   </button>
                 )}
@@ -4055,7 +4061,7 @@ export default function App() {
                   }}
                   aria-label="Open Map Preview"
                   title={currentLevel.isSandbox ? 'Zone Map' : 'Map Preview'}
-                  className="w-full min-h-[40px] px-3.5 py-2 rounded-xl border border-[#36594C]/30 bg-[#E8F2EB] hover:bg-[#DCEADD] text-[#36594C] font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors">
+                  className="w-full min-h-[40px] px-3.5 py-2 rounded-xl border border-[#1A725C]/30 bg-[#123B35] hover:bg-[#1B4640] text-[#80EBC1] font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors">
                   <GeometricEyeIcon size={16} />
                   <span>{currentLevel.isSandbox ? 'Zone Map' : 'Map'}</span>
                 </button>
@@ -4073,8 +4079,8 @@ export default function App() {
                   onClick={() => launchMachine()}
                   className={`w-full min-h-[48px] px-4 py-2.5 rounded-xl font-semibold text-sm sm:text-base tracking-wide flex items-center justify-center gap-2 transition-all ${
                     validation.valid
-                      ? 'bg-[#B95765] hover:bg-[#A74755] text-white shadow-sm active:translate-y-0.5 cursor-pointer'
-                      : 'bg-[#EDF3ED] text-[#8A96A6] border border-[#D7E1D7] cursor-not-allowed'
+                      ? 'bg-[#D93150] hover:bg-[#B92543] text-white shadow-sm active:translate-y-0.5 cursor-pointer'
+                      : 'bg-[#0D292E] text-[#8A96A6] border border-[#31555A] cursor-not-allowed'
                   }`}>
                   <Play size={16} />
                   <span>Start Drive</span>
@@ -4085,9 +4091,9 @@ export default function App() {
           )}
 
           {/* 2. BROAD CENTRAL CONSTRUCTION CANVAS & TOP EDITOR TOOLBAR */}
-          <div className="flex-1 min-w-0 flex flex-col min-h-0 bg-[#EDF3ED]">
+          <div className="flex-1 min-w-0 flex flex-col min-h-0 bg-[#0D292E]">
             {/* Top Editor Toolbar */}
-            <div className="w-full px-2 sm:px-3 py-1.5 [@media(max-height:460px)]:py-1 bg-white border-b border-[#D7E1D7] flex flex-nowrap items-center justify-between gap-1.5 shrink-0 z-20 overflow-x-auto">
+            <div className="w-full px-2 sm:px-3 py-1.5 [@media(max-height:460px)]:py-1 bg-[#123337] border-b border-[#31555A] flex flex-nowrap items-center justify-between gap-1.5 shrink-0 z-20 overflow-x-auto">
               <div className="flex items-center gap-1 shrink-0">
                 {!leftRailOpen && (
                   <>
@@ -4096,7 +4102,7 @@ export default function App() {
                       onClick={openLevelSelectScreen}
                       aria-label="Back to Level Select"
                       title="Back to Level Select"
-                      className="min-h-[36px] [@media(max-height:460px)]:min-h-[32px] px-2 py-1 rounded-lg border border-[#D7E1D7] bg-white hover:bg-[#EDF3ED] text-[#334D43] font-semibold text-[11px] flex items-center gap-1 shrink-0">
+                      className="min-h-[36px] [@media(max-height:460px)]:min-h-[32px] px-2 py-1 rounded-lg border border-[#31555A] bg-[#123337] hover:bg-[#0D292E] text-[#FFF6DF] font-semibold text-[11px] flex items-center gap-1 shrink-0">
                       <ArrowLeft size={13} />
                     </button>
                     <button
@@ -4107,10 +4113,10 @@ export default function App() {
                       }}
                       aria-label="Open course details and requirements"
                       title="Course & Requirements"
-                      className="min-h-[36px] [@media(max-height:460px)]:min-h-[32px] px-2.5 py-1 rounded-lg border border-[#D7E1D7] bg-[#E8F2EB] hover:bg-[#DCEADD] text-[#36594C] font-semibold text-[11px] flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                      className="min-h-[36px] [@media(max-height:460px)]:min-h-[32px] px-2.5 py-1 rounded-lg border border-[#31555A] bg-[#123B35] hover:bg-[#1B4640] text-[#80EBC1] font-semibold text-[11px] flex items-center gap-1.5 whitespace-nowrap shrink-0">
                       <span
                         className={`w-2 h-2 rounded-full shrink-0 ${
-                          validation.valid ? 'bg-[#2F855A]' : 'bg-[#B95765]'
+                          validation.valid ? 'bg-[#1A725C]' : 'bg-[#D93150]'
                         }`}
                       />
                       <span className="max-w-[96px] truncate">
@@ -4136,8 +4142,8 @@ export default function App() {
                   aria-pressed={buildMode === 'select'}
                   className={`min-h-[36px] [@media(max-height:460px)]:min-h-[32px] px-2.5 py-1 rounded-lg border text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-colors ${
                     buildMode === 'select'
-                      ? 'border-[#36594C] bg-[#36594C] text-white'
-                      : 'border-[#D7E1D7] bg-white hover:bg-[#EDF3ED] text-[#334D43]'
+                      ? 'border-[#1A725C] bg-[#1A725C] text-white'
+                      : 'border-[#31555A] bg-[#123337] hover:bg-[#0D292E] text-[#FFF6DF]'
                   }`}>
                   Select
                 </button>
@@ -4156,8 +4162,8 @@ export default function App() {
                     aria-pressed={buildMode === 'pan'}
                     className={`min-h-[36px] [@media(max-height:460px)]:min-h-[32px] px-2.5 py-1 rounded-lg border text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-colors ${
                       buildMode === 'pan'
-                        ? 'border-[#36594C] bg-[#36594C] text-white'
-                        : 'border-[#D7E1D7] bg-white hover:bg-[#EDF3ED] text-[#334D43]'
+                        ? 'border-[#1A725C] bg-[#1A725C] text-white'
+                        : 'border-[#31555A] bg-[#123337] hover:bg-[#0D292E] text-[#FFF6DF]'
                     }`}>
                     Pan
                   </button>
@@ -4176,8 +4182,8 @@ export default function App() {
                     (buildMode === 'place' &&
                       !selectedPart &&
                       isPartRotatable(activeTool.type, activeTool.variant))
-                      ? 'border-[#B95765]/50 bg-[#FBECEF] text-[#A74755] hover:bg-[#F6DCE1]'
-                      : 'border-[#D7E1D7] bg-white hover:bg-[#EDF3ED] text-[#334D43]'
+                      ? 'border-[#D93150]/50 bg-[#48222D] text-[#FF8497] hover:bg-[#5F2939]'
+                      : 'border-[#31555A] bg-[#123337] hover:bg-[#0D292E] text-[#FFF6DF]'
                   }`}>
                   <RotateCw size={12} />
                   <span className="max-[520px]:hidden">Rotate</span>
@@ -4190,8 +4196,8 @@ export default function App() {
                   title="Remove Selected Part (Del)"
                   className={`min-h-[36px] [@media(max-height:460px)]:min-h-[32px] px-2.5 py-1 rounded-lg border disabled:opacity-40 text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-colors ${
                     selectedPart
-                      ? 'border-[#A74755] bg-[#A74755] text-white hover:bg-[#903D49]'
-                      : 'border-[#D7E1D7] bg-white text-[#66716A]'
+                      ? 'border-[#B92543] bg-[#B92543] text-white hover:bg-[#9E1D37]'
+                      : 'border-[#31555A] bg-[#123337] text-[#B4D3CE]'
                   }`}>
                   Remove
                 </button>
@@ -4201,7 +4207,7 @@ export default function App() {
                   onClick={handleUndo}
                   disabled={undoStack.length === 0}
                   title="Undo (Ctrl+Z)"
-                  className="min-h-[36px] [@media(max-height:460px)]:min-h-[32px] px-2.5 py-1 rounded-lg border border-[#D7E1D7] bg-white disabled:opacity-40 hover:bg-[#EDF3ED] text-[#334D43] text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-colors">
+                  className="min-h-[36px] [@media(max-height:460px)]:min-h-[32px] px-2.5 py-1 rounded-lg border border-[#31555A] bg-[#123337] disabled:opacity-40 hover:bg-[#0D292E] text-[#FFF6DF] text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-colors">
                   Undo
                 </button>
 
@@ -4228,7 +4234,7 @@ export default function App() {
                       }
                       title="Zoom Out"
                       aria-label="Zoom Out"
-                      className="min-h-[36px] min-w-[28px] [@media(max-height:460px)]:min-h-[32px] px-1.5 rounded-lg border border-[#D7E1D7] bg-white hover:bg-[#EDF3ED] text-[#334D43] text-xs font-semibold">
+                      className="min-h-[36px] min-w-[28px] [@media(max-height:460px)]:min-h-[32px] px-1.5 rounded-lg border border-[#31555A] bg-[#123337] hover:bg-[#0D292E] text-[#FFF6DF] text-xs font-semibold">
                       −
                     </button>
                     <button
@@ -4246,14 +4252,14 @@ export default function App() {
                       }
                       title="Zoom In"
                       aria-label="Zoom In"
-                      className="min-h-[36px] min-w-[28px] [@media(max-height:460px)]:min-h-[32px] px-1.5 rounded-lg border border-[#D7E1D7] bg-white hover:bg-[#EDF3ED] text-[#334D43] text-xs font-semibold">
+                      className="min-h-[36px] min-w-[28px] [@media(max-height:460px)]:min-h-[32px] px-1.5 rounded-lg border border-[#31555A] bg-[#123337] hover:bg-[#0D292E] text-[#FFF6DF] text-xs font-semibold">
                       +
                     </button>
                     <button
                       type="button"
                       onClick={handleFitSandboxView}
                       title="Fit Contraption & Reset View"
-                      className="min-h-[36px] [@media(max-height:460px)]:min-h-[32px] px-2 rounded-lg border border-[#D7E1D7] bg-white hover:bg-[#EDF3ED] text-[#334D43] text-[11px] font-semibold">
+                      className="min-h-[36px] [@media(max-height:460px)]:min-h-[32px] px-2 rounded-lg border border-[#31555A] bg-[#123337] hover:bg-[#0D292E] text-[#FFF6DF] text-[11px] font-semibold">
                       Fit
                     </button>
                   </div>
@@ -4270,8 +4276,8 @@ export default function App() {
                     }}
                     className={`min-h-[36px] [@media(max-height:460px)]:min-h-[32px] px-2.5 py-1 rounded-lg border text-[11px] sm:text-xs font-semibold whitespace-nowrap flex items-center gap-1 transition-colors ${
                       isMoreMenuOpen
-                        ? 'border-[#36594C] bg-[#36594C] text-white'
-                        : 'border-[#D7E1D7] bg-white hover:bg-[#EDF3ED] text-[#334D43]'
+                        ? 'border-[#1A725C] bg-[#1A725C] text-white'
+                        : 'border-[#31555A] bg-[#123337] hover:bg-[#0D292E] text-[#FFF6DF]'
                     }`}>
                     <span>More</span>
                     <span
@@ -4285,10 +4291,10 @@ export default function App() {
                     <div
                       role="menu"
                       aria-label="More build tools"
-                      className="absolute left-0 top-full mt-1.5 z-30 w-56 max-h-[calc(100dvh-64px)] overflow-y-auto touch-auto rounded-xl border border-[#D7E1D7] bg-white shadow-lg p-1.5 flex flex-col gap-0.5">
+                      className="absolute left-0 top-full mt-1.5 z-30 w-56 max-h-[calc(100dvh-64px)] overflow-y-auto touch-auto rounded-xl border border-[#31555A] bg-[#123337] shadow-lg p-1.5 flex flex-col gap-0.5">
                       {currentLevel.isSandbox ? (
                         <>
-                          <div className="px-2.5 pt-1 pb-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#66716A]">
+                          <div className="px-2.5 pt-1 pb-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#B4D3CE]">
                             Sandbox Templates
                           </div>
                           {SANDBOX_TEMPLATES.map((tpl) => (
@@ -4300,10 +4306,10 @@ export default function App() {
                                 setIsMoreMenuOpen(false);
                                 handleLoadSandboxTemplate(tpl.id);
                               }}
-                              className="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg hover:bg-[#E8F2EB] text-left text-xs font-semibold text-[#334D43] flex items-center gap-2">
+                              className="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg hover:bg-[#123B35] text-left text-xs font-semibold text-[#FFF6DF] flex items-center gap-2">
                               <Sparkles
                                 size={13}
-                                className="text-[#36594C] shrink-0"
+                                className="text-[#80EBC1] shrink-0"
                               />
                               <span>{tpl.label}</span>
                             </button>
@@ -4317,8 +4323,8 @@ export default function App() {
                             setIsMoreMenuOpen(false);
                             handleQuickBuild();
                           }}
-                          className="w-full min-h-[40px] px-2.5 py-1.5 rounded-lg hover:bg-[#E8F2EB] text-left text-xs font-semibold text-[#334D43] flex items-center gap-2">
-                          <Sparkles size={14} className="text-[#B95765]" />
+                          className="w-full min-h-[40px] px-2.5 py-1.5 rounded-lg hover:bg-[#123B35] text-left text-xs font-semibold text-[#FFF6DF] flex items-center gap-2">
+                          <Sparkles size={14} className="text-[#FF8497]" />
                           <span>
                             {currentLevel.id === 6
                               ? 'Quick Build: Beast Buster'
@@ -4335,7 +4341,7 @@ export default function App() {
                           setIsMoreMenuOpen(false);
                           handleClearToCockpit();
                         }}
-                        className="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg hover:bg-[#FBECEF] disabled:opacity-40 text-left text-xs font-semibold text-[#334D43] flex items-center justify-between gap-2">
+                        className="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg hover:bg-[#48222D] disabled:opacity-40 text-left text-xs font-semibold text-[#FFF6DF] flex items-center justify-between gap-2">
                         <span>Clear</span>
                       </button>
 
@@ -4347,9 +4353,9 @@ export default function App() {
                           setIsMoreMenuOpen(false);
                           handleRedo();
                         }}
-                        className="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg hover:bg-[#EDF3ED] disabled:opacity-40 text-left text-xs font-semibold text-[#334D43] flex items-center justify-between gap-2">
+                        className="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg hover:bg-[#0D292E] disabled:opacity-40 text-left text-xs font-semibold text-[#FFF6DF] flex items-center justify-between gap-2">
                         <span>Redo</span>
-                        <span className="text-[10px] font-mono text-[#66716A]">
+                        <span className="text-[10px] font-mono text-[#B4D3CE]">
                           Ctrl+Y
                         </span>
                       </button>
@@ -4358,17 +4364,17 @@ export default function App() {
                         type="button"
                         role="menuitem"
                         onClick={() => openBlueprintModal('export')}
-                        className="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg hover:bg-[#EDF3ED] text-left text-xs font-semibold text-[#334D43] flex items-center justify-between gap-2">
+                        className="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg hover:bg-[#0D292E] text-left text-xs font-semibold text-[#FFF6DF] flex items-center justify-between gap-2">
                         <span className="flex items-center gap-2">
-                          <Package size={14} className="text-[#36594C]" />
+                          <Package size={14} className="text-[#80EBC1]" />
                           <span>Blueprint</span>
                         </span>
-                        <span className="text-[10px] font-mono text-[#66716A]">
+                        <span className="text-[10px] font-mono text-[#B4D3CE]">
                           JSON
                         </span>
                       </button>
 
-                      <div className="my-1 border-t border-[#EDF3ED]" />
+                      <div className="my-1 border-t border-[#0D292E]" />
 
                       <button
                         type="button"
@@ -4378,16 +4384,16 @@ export default function App() {
                           gameAudio.playCrispClick();
                           setShowCoM((prev) => !prev);
                         }}
-                        className="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg hover:bg-[#EDF3ED] text-left text-xs font-semibold text-[#334D43] flex items-center justify-between gap-2">
+                        className="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg hover:bg-[#0D292E] text-left text-xs font-semibold text-[#FFF6DF] flex items-center justify-between gap-2">
                         <span>Center of Mass (CoM)</span>
                         <span
                           aria-hidden="true"
                           className={`w-9 h-5 rounded-full p-0.5 flex items-center transition-colors shrink-0 ${
                             showCoM
-                              ? 'bg-[#2F855A] justify-end'
-                              : 'bg-[#BDCEC1] justify-start'
+                              ? 'bg-[#1A725C] justify-end'
+                              : 'bg-[#4C7276] justify-start'
                           }`}>
-                          <span className="w-4 h-4 rounded-full bg-white shadow-sm" />
+                          <span className="w-4 h-4 rounded-full bg-[#123337] shadow-sm" />
                         </span>
                       </button>
                     </div>
@@ -4403,7 +4409,7 @@ export default function App() {
                   }}
                   aria-label="Show Build Guide"
                   title="Build Guide (?)"
-                  className="min-h-[36px] min-w-[34px] [@media(max-height:460px)]:min-h-[32px] [@media(max-height:460px)]:min-w-[30px] px-2 py-1 rounded-lg border border-[#D7E1D7] bg-white hover:bg-[#EDF3ED] text-[#66716A] hover:text-[#334D43] font-semibold text-xs flex items-center justify-center shrink-0">
+                  className="min-h-[36px] min-w-[34px] [@media(max-height:460px)]:min-h-[32px] [@media(max-height:460px)]:min-w-[30px] px-2 py-1 rounded-lg border border-[#31555A] bg-[#123337] hover:bg-[#0D292E] text-[#B4D3CE] hover:text-[#FFF6DF] font-semibold text-xs flex items-center justify-center shrink-0">
                   ?
                 </button>
               </div>
@@ -4422,7 +4428,7 @@ export default function App() {
                       }}
                       aria-label="Open Map Preview"
                       title={currentLevel.isSandbox ? 'Zone Map' : 'Map Preview'}
-                      className="min-h-[36px] [@media(max-height:460px)]:min-h-[32px] px-2.5 py-1 rounded-lg border border-[#36594C]/30 bg-[#E8F2EB] hover:bg-[#DCEADD] text-[#36594C] font-semibold text-[11px] flex items-center gap-1 shrink-0">
+                      className="min-h-[36px] [@media(max-height:460px)]:min-h-[32px] px-2.5 py-1 rounded-lg border border-[#1A725C]/30 bg-[#123B35] hover:bg-[#1B4640] text-[#80EBC1] font-semibold text-[11px] flex items-center gap-1 shrink-0">
                       <GeometricEyeIcon size={14} />
                       <span>Map</span>
                     </button>
@@ -4439,8 +4445,8 @@ export default function App() {
                       onClick={() => launchMachine()}
                       className={`min-h-[36px] [@media(max-height:460px)]:min-h-[32px] px-3 py-1 rounded-lg font-semibold text-[11px] sm:text-xs flex items-center gap-1 shrink-0 transition-colors ${
                         validation.valid
-                          ? 'bg-[#B95765] hover:bg-[#A74755] text-white shadow-sm'
-                          : 'bg-[#EDF3ED] text-[#8A96A6] border border-[#D7E1D7] cursor-not-allowed'
+                          ? 'bg-[#D93150] hover:bg-[#B92543] text-white shadow-sm'
+                          : 'bg-[#0D292E] text-[#8A96A6] border border-[#31555A] cursor-not-allowed'
                       }`}>
                       <Play size={12} />
                       <span>Start</span>
@@ -4460,8 +4466,8 @@ export default function App() {
                     }
                     className={`min-h-[36px] [@media(max-height:460px)]:min-h-[32px] px-2.5 py-1 rounded-lg border text-[11px] font-semibold whitespace-nowrap shrink-0 transition-colors ${
                       rightRailOpen
-                        ? 'border-[#36594C] bg-[#E8F2EB] text-[#36594C]'
-                        : 'border-[#36594C] bg-[#36594C] text-white'
+                        ? 'border-[#1A725C] bg-[#123B35] text-[#80EBC1]'
+                        : 'border-[#1A725C] bg-[#1A725C] text-white'
                     }`}>
                     {rightRailOpen ? 'Parts ›' : '‹ Parts'}
                   </button>
@@ -4496,7 +4502,7 @@ export default function App() {
               />
 
               {validationToast && (
-                <div className="absolute top-2.5 left-1/2 -translate-x-1/2 z-20 pointer-events-auto flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#A74755] text-white text-xs font-semibold shadow-md max-w-[92%]">
+                <div className="absolute top-2.5 left-1/2 -translate-x-1/2 z-20 pointer-events-auto flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#B92543] text-white text-xs font-semibold shadow-md max-w-[92%]">
                   <span>{validationToast}</span>
                   <button
                     type="button"
@@ -4513,17 +4519,17 @@ export default function App() {
             {!leftRailOpen && (
               <div
                 ref={reqBarRef}
-                className="w-full px-3 py-1.5 bg-white border-t border-[#D7E1D7] flex flex-wrap items-center justify-between gap-x-3 gap-y-1 shrink-0 text-[11px]">
+                className="w-full px-3 py-1.5 bg-[#123337] border-t border-[#31555A] flex flex-wrap items-center justify-between gap-x-3 gap-y-1 shrink-0 text-[11px]">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
-                  <span className="font-semibold uppercase tracking-wider text-[#66716A] text-[10px]">
+                  <span className="font-semibold uppercase tracking-wider text-[#B4D3CE] text-[10px]">
                     {currentLevel.isSandbox ? 'Sandbox' : 'Req'}
                   </span>
                   {currentLevel.isSandbox ? (
-                    <span className="font-mono font-semibold text-[#334D43]">
+                    <span className="font-mono font-semibold text-[#FFF6DF]">
                       Cockpit{' '}
                       <span
                         style={{
-                          color: validation.hasCockpit ? '#2F855A' : '#C44332',
+                          color: validation.hasCockpit ? '#80EBC1' : '#FF8497',
                         }}>
                         {blueprint.filter((p) => p.type === 'cockpit').length}/1
                       </span>{' '}
@@ -4533,15 +4539,15 @@ export default function App() {
                     requirementItems.map((req) => (
                       <span
                         key={req.partType}
-                        className="font-semibold text-[#334D43] whitespace-nowrap">
+                        className="font-semibold text-[#FFF6DF] whitespace-nowrap">
                         {req.label}{' '}
                         <span className="font-mono font-semibold tabular-nums">
                           <span
                             style={{
                               color: req.met
-                                ? '#2F855A'
+                                ? '#80EBC1'
                                 : req.prohibited
-                                  ? '#C44332'
+                                  ? '#FF8497'
                                   : '#8A96A6',
                             }}>
                             {req.have}
@@ -4558,7 +4564,7 @@ export default function App() {
                   <span
                     role="status"
                     aria-live="polite"
-                    className="font-semibold text-[#C44332] whitespace-nowrap">
+                    className="font-semibold text-[#FF8497] whitespace-nowrap">
                     {buildFooterWarning}
                   </span>
                 )}
@@ -4575,22 +4581,22 @@ export default function App() {
                 isNarrowBuildViewport
                   ? 'w-[214px] sm:w-[248px]'
                   : 'w-[278px] lg:w-[316px] xl:w-[356px]'
-              } shrink-0 bg-white border-l border-[#D7E1D7] flex flex-col min-h-0 z-10`}>
+              } shrink-0 bg-[#123337] border-l border-[#31555A] flex flex-col min-h-0 z-10`}>
               {/* Palette Header */}
-              <div className="px-3 py-2 [@media(max-height:460px)]:py-1.5 border-b border-[#EDF3ED] flex items-center justify-between gap-1.5 shrink-0">
+              <div className="px-3 py-2 [@media(max-height:460px)]:py-1.5 border-b border-[#0D292E] flex items-center justify-between gap-1.5 shrink-0">
                 <div className="flex items-center gap-1.5 min-w-0">
-                  <h2 className="text-xs sm:text-sm font-semibold tracking-tight text-[#334D43] uppercase shrink-0">
+                  <h2 className="text-xs sm:text-sm font-semibold tracking-tight text-[#FFF6DF] uppercase shrink-0">
                     Parts
                   </h2>
                   <span
                     className={`px-2 py-0.5 rounded-full text-[10px] [@media(max-height:460px)]:text-[9px] font-mono font-semibold whitespace-nowrap truncate ${
                       activeFamilyStock.over
-                        ? 'bg-[#FBECEF] text-[#C44332] border border-[#A74755]/40'
+                        ? 'bg-[#48222D] text-[#FF8497] border border-[#B92543]/40'
                         : currentLevel.unlimitedInventory
-                          ? 'bg-[#36594C] text-white'
+                          ? 'bg-[#1A725C] text-white'
                           : !activeFamilyStock.empty
-                            ? 'bg-[#E8F2EB] text-[#36594C]'
-                            : 'bg-[#EDF3ED] text-[#66716A]'
+                            ? 'bg-[#123B35] text-[#80EBC1]'
+                            : 'bg-[#0D292E] text-[#B4D3CE]'
                     }`}>
                     {activeFamilyStock.text}
                   </span>
@@ -4601,14 +4607,14 @@ export default function App() {
                     type="button"
                     onClick={() => cycleBuildTab(-1)}
                     aria-label="Previous part category"
-                    className="w-6 h-6 rounded-md border border-[#D7E1D7] bg-[#FFFAF3] hover:bg-[#EDF3ED] text-[#334D43] text-xs font-semibold flex items-center justify-center">
+                    className="w-6 h-6 rounded-md border border-[#31555A] bg-[#081E20] hover:bg-[#0D292E] text-[#FFF6DF] text-xs font-semibold flex items-center justify-center">
                     ‹
                   </button>
                   <button
                     type="button"
                     onClick={() => cycleBuildTab(1)}
                     aria-label="Next part category"
-                    className="w-6 h-6 rounded-md border border-[#D7E1D7] bg-[#FFFAF3] hover:bg-[#EDF3ED] text-[#334D43] text-xs font-semibold flex items-center justify-center">
+                    className="w-6 h-6 rounded-md border border-[#31555A] bg-[#081E20] hover:bg-[#0D292E] text-[#FFF6DF] text-xs font-semibold flex items-center justify-center">
                     ›
                   </button>
                   <button
@@ -4619,7 +4625,7 @@ export default function App() {
                     }}
                     aria-label="Collapse parts palette"
                     title="Collapse palette"
-                    className="w-6 h-6 rounded-md border border-transparent hover:border-[#D7E1D7] hover:bg-[#EDF3ED] text-[#66716A] text-xs font-semibold flex items-center justify-center">
+                    className="w-6 h-6 rounded-md border border-transparent hover:border-[#31555A] hover:bg-[#0D292E] text-[#B4D3CE] text-xs font-semibold flex items-center justify-center">
                     »
                   </button>
                 </div>
@@ -4629,7 +4635,7 @@ export default function App() {
               <div
                 role="tablist"
                 aria-label="Part Categories"
-                className={`grid ${visibleBuildTabs.length === 4 ? 'grid-cols-4' : 'grid-cols-3'} gap-1 p-1.5 border-b border-[#EDF3ED] bg-[#FFFAF3] shrink-0`}>
+                className={`grid ${visibleBuildTabs.length === 4 ? 'grid-cols-4' : 'grid-cols-3'} gap-1 p-1.5 border-b border-[#0D292E] bg-[#081E20] shrink-0`}>
                 {visibleBuildTabs.map((tab) => {
                   const isActive = activeBuildTab === tab.id;
                   const disabled = isBuildTabDisabled(tab.id);
@@ -4654,8 +4660,8 @@ export default function App() {
                         disabled
                           ? 'bg-transparent text-[#94A3B8] line-through cursor-not-allowed'
                           : isActive
-                            ? 'bg-[#36594C] text-white shadow-sm'
-                            : 'bg-transparent text-[#66716A] hover:bg-white hover:text-[#334D43]'
+                            ? 'bg-[#1A725C] text-white shadow-sm'
+                            : 'bg-transparent text-[#B4D3CE] hover:bg-[#123337] hover:text-[#FFF6DF]'
                       }`}>
                       {tab.label}
                     </button>
@@ -4664,7 +4670,7 @@ export default function App() {
               </div>
 
               {/* Scrollable Part Grid */}
-              <div className="flex-1 min-h-0 overflow-y-auto touch-auto p-2 [@media(max-height:460px)]:p-1.5 bg-white">
+              <div className="flex-1 min-h-0 overflow-y-auto touch-auto p-2 [@media(max-height:460px)]:p-1.5 bg-[#123337]">
                 {activeBuildTab === 'engines' ? (
                   <div className="flex flex-col gap-3">
                     {activeTabEntries.some(
@@ -4672,10 +4678,10 @@ export default function App() {
                     ) && (
                       <div>
                         <div className="flex items-baseline justify-between px-1 mb-1">
-                          <span className="text-[10px] font-semibold uppercase tracking-wider text-[#36594C]">
+                          <span className="text-[10px] font-semibold uppercase tracking-wider text-[#80EBC1]">
                             Motor
                           </span>
-                          <span className="text-[9.5px] font-medium text-[#66716A]">
+                          <span className="text-[9.5px] font-medium text-[#B4D3CE]">
                             Powers wheel axles
                           </span>
                         </div>
@@ -4692,10 +4698,10 @@ export default function App() {
                     ) && (
                       <div>
                         <div className="flex items-baseline justify-between px-1 mb-1">
-                          <span className="text-[10px] font-semibold uppercase tracking-wider text-[#A74755]">
+                          <span className="text-[10px] font-semibold uppercase tracking-wider text-[#FF8497]">
                             Boosters
                           </span>
-                          <span className="text-[9.5px] font-medium text-[#66716A]">
+                          <span className="text-[9.5px] font-medium text-[#B4D3CE]">
                             Fires directional thrust
                           </span>
                         </div>
@@ -4715,7 +4721,7 @@ export default function App() {
                           <span className="text-[10px] font-semibold uppercase tracking-wider text-[#1C8A8A]">
                             Sandbox Gadgets
                           </span>
-                          <span className="text-[9.5px] font-medium text-[#66716A]">
+                          <span className="text-[9.5px] font-medium text-[#B4D3CE]">
                             Space / H / F
                           </span>
                         </div>
@@ -4758,7 +4764,7 @@ export default function App() {
                 fineCellSize={paletteDragVisual.cellSize}
                 assets={assets}
               />
-              <span className="px-2 py-0.5 rounded-md border border-[#D7E1D7] bg-white/95 text-[10px] font-semibold text-[#334D43] shadow-sm">
+              <span className="px-2 py-0.5 rounded-md border border-[#31555A] bg-[#123337]/95 text-[10px] font-semibold text-[#FFF6DF] shadow-sm">
                 {
                   getPaletteEntry(
                     paletteDragVisual.type,
@@ -4780,15 +4786,15 @@ export default function App() {
                 e.stopPropagation();
                 dismissBuildGuide();
               }}
-              className="fixed inset-0 z-40 bg-[#334D43]/35 backdrop-blur-[1px] cursor-pointer">
-              <div className="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full border border-[#D7E1D7] bg-white text-[#334D43] text-xs font-semibold shadow-md whitespace-nowrap">
+              className="fixed inset-0 z-40 bg-[#020E16]/70 backdrop-blur-[1px] cursor-pointer">
+              <div className="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full border border-[#31555A] bg-[#123337] text-[#FFF6DF] text-xs font-semibold shadow-md whitespace-nowrap">
                 Tap or click anywhere to start building
               </div>
 
               <div
                 className="absolute -translate-x-1/2 -translate-y-1/2 pointer-events-none flex flex-col items-center"
                 style={{left: guideAnchors.parts.x, top: guideAnchors.parts.y}}>
-                <div className="px-3 py-1.5 rounded-xl bg-[#36594C] text-white font-semibold text-xs sm:text-sm shadow-md whitespace-nowrap">
+                <div className="px-3 py-1.5 rounded-xl bg-[#1A725C] text-white font-semibold text-xs sm:text-sm shadow-md whitespace-nowrap">
                   Choose a part →
                 </div>
               </div>
@@ -4796,7 +4802,7 @@ export default function App() {
               <div
                 className="absolute -translate-x-1/2 -translate-y-1/2 pointer-events-none flex flex-col items-center"
                 style={{left: guideAnchors.grid.x, top: guideAnchors.grid.y}}>
-                <div className="px-3 py-1.5 rounded-xl bg-[#36594C] text-white font-semibold text-xs sm:text-sm shadow-md whitespace-nowrap">
+                <div className="px-3 py-1.5 rounded-xl bg-[#1A725C] text-white font-semibold text-xs sm:text-sm shadow-md whitespace-nowrap">
                   Snap parts &amp; click beams for wheels ↓
                 </div>
               </div>
@@ -4804,7 +4810,7 @@ export default function App() {
               <div
                 className="absolute -translate-x-1/2 pointer-events-none flex flex-col items-center"
                 style={{left: guideAnchors.eye.x, top: guideAnchors.eye.y}}>
-                <div className="px-3 py-1.5 rounded-xl bg-[#B95765] text-white font-semibold text-xs sm:text-sm shadow-md whitespace-nowrap">
+                <div className="px-3 py-1.5 rounded-xl bg-[#D93150] text-white font-semibold text-xs sm:text-sm shadow-md whitespace-nowrap">
                   ↑ Peek at the map
                 </div>
               </div>
@@ -4812,7 +4818,7 @@ export default function App() {
               <div
                 className="absolute -translate-x-1/2 -translate-y-full pointer-events-none flex flex-col items-center"
                 style={{left: guideAnchors.req.x, top: guideAnchors.req.y}}>
-                <div className="px-3 py-1.5 rounded-xl bg-[#36594C] text-white font-semibold text-xs sm:text-sm shadow-md whitespace-nowrap">
+                <div className="px-3 py-1.5 rounded-xl bg-[#1A725C] text-white font-semibold text-xs sm:text-sm shadow-md whitespace-nowrap">
                   Check requirements ↓
                 </div>
               </div>
@@ -4820,7 +4826,7 @@ export default function App() {
               <div
                 className="absolute -translate-x-1/2 -translate-y-full pointer-events-none flex flex-col items-center"
                 style={{left: guideAnchors.drive.x, top: guideAnchors.drive.y}}>
-                <div className="px-3 py-1.5 rounded-xl bg-[#B95765] text-white font-semibold text-xs sm:text-sm shadow-md whitespace-nowrap">
+                <div className="px-3 py-1.5 rounded-xl bg-[#D93150] text-white font-semibold text-xs sm:text-sm shadow-md whitespace-nowrap">
                   Start driving ↓
                 </div>
               </div>
@@ -4834,19 +4840,19 @@ export default function App() {
       {/* ================================================================= */}
       {isDriveScreen && (
         <>
-          <header className="w-full max-w-full overflow-x-hidden flex flex-wrap items-center justify-between gap-x-1.5 gap-y-1 px-2 sm:px-3 py-1.5 bg-white/95 backdrop-blur-sm border-b border-[#D7E1D7] z-20 shrink-0">
+          <header className="w-full max-w-full overflow-x-hidden flex flex-wrap items-center justify-between gap-x-1.5 gap-y-1 px-2 sm:px-3 py-1.5 bg-[#123337]/95 backdrop-blur-sm border-b border-[#31555A] z-20 shrink-0">
             <div className="flex flex-wrap items-center gap-1.5 min-w-0 flex-1">
               {playObjectivePills.map((item) => (
                 <span
                   key={item.id}
                   className={`px-2 py-0.5 rounded-lg border text-[10px] sm:text-xs font-semibold whitespace-nowrap flex items-center gap-1 ${
                     item.done
-                      ? 'border-[#2F855A]/30 bg-[#EAF7F0] text-[#2F855A]'
+                      ? 'border-[#2F855A]/30 bg-[#123B35] text-[#80EBC1]'
                       : item.id === 'boss'
-                        ? 'border-[#A74755]/40 bg-[#FBECEF] text-[#C44332]'
+                        ? 'border-[#B92543]/40 bg-[#48222D] text-[#FF8497]'
                         : item.id === 'sandbox_zone'
-                          ? 'border-[#36594C] bg-[#36594C] text-white'
-                          : 'border-[#D7E1D7] bg-[#E8F2EB] text-[#36594C]'
+                          ? 'border-[#1A725C] bg-[#1A725C] text-white'
+                          : 'border-[#31555A] bg-[#123B35] text-[#80EBC1]'
                   }`}>
                   {item.done && <span aria-hidden="true">✓</span>}
                   {item.id === 'survive' && !item.done && (
@@ -4857,8 +4863,8 @@ export default function App() {
               ))}
 
               {showCockpitHpMeter && (
-                <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-lg border border-[#D7E1D7] bg-[#FFFAF3] text-[10px] sm:text-xs font-semibold text-[#334D43] whitespace-nowrap">
-                  <Shield size={12} className="text-[#36594C] shrink-0" />
+                <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-lg border border-[#31555A] bg-[#081E20] text-[10px] sm:text-xs font-semibold text-[#FFF6DF] whitespace-nowrap">
+                  <Shield size={12} className="text-[#80EBC1] shrink-0" />
                   <span className="max-[400px]:hidden">HP</span>
                   <span className="font-mono font-semibold tabular-nums">
                     {hudTelemetry.cockpitHpPercent}%
@@ -4881,7 +4887,7 @@ export default function App() {
               )}
 
               {hudTelemetry.hasCargo && (
-                <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-lg border border-[#D7E1D7] bg-[#FFFAF3] text-[10px] sm:text-xs font-semibold text-[#334D43] whitespace-nowrap">
+                <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-lg border border-[#31555A] bg-[#081E20] text-[10px] sm:text-xs font-semibold text-[#FFF6DF] whitespace-nowrap">
                   <Package size={12} className="text-[#1C8A8A] shrink-0" />
                   <span className="max-[400px]:hidden">Cargo</span>
                   <span className="font-mono font-semibold tabular-nums">
@@ -4907,8 +4913,8 @@ export default function App() {
               {(hudTelemetry.hasBooster ||
                 hudTelemetry.hasHoverFan ||
                 currentLevel.isSandbox) && (
-                <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-lg border border-[#D7E1D7] bg-[#FFFAF3] text-[10px] sm:text-xs font-semibold text-[#334D43] whitespace-nowrap">
-                  <Zap size={12} className="text-[#B95765] shrink-0" />
+                <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-lg border border-[#31555A] bg-[#081E20] text-[10px] sm:text-xs font-semibold text-[#FFF6DF] whitespace-nowrap">
+                  <Zap size={12} className="text-[#FF8497] shrink-0" />
                   <span className="max-[400px]:hidden">Fuel</span>
                   <span className="font-mono font-semibold tabular-nums">
                     {hudTelemetry.infiniteFuel
@@ -4918,7 +4924,7 @@ export default function App() {
                   {!hudTelemetry.infiniteFuel && (
                     <div className="w-9 sm:w-12 h-2 bg-[#E2E8F0] rounded-full overflow-hidden max-[480px]:hidden">
                       <div
-                        className="h-full bg-[#B95765] rounded-full"
+                        className="h-full bg-[#D93150] rounded-full"
                         style={{width: `${hudTelemetry.fuelPercent}%`}}
                       />
                     </div>
@@ -4938,7 +4944,7 @@ export default function App() {
                       }
                     }}
                     title="Flip Upright & Repair"
-                    className="px-2 py-1 rounded-lg border border-[#2F855A]/30 bg-[#EAF7F0] text-[#2F855A] text-[10px] sm:text-xs font-semibold whitespace-nowrap hover:bg-[#d8f1e4] transition-colors">
+                    className="px-2 py-1 rounded-lg border border-[#2F855A]/30 bg-[#123B35] text-[#80EBC1] text-[10px] sm:text-xs font-semibold whitespace-nowrap hover:bg-[#d8f1e4] transition-colors">
                     Flip
                   </button>
                   <button
@@ -4949,7 +4955,7 @@ export default function App() {
                     }}
                     aria-label="Open Zone Map"
                     title="Zone Map"
-                    className="px-2 py-1 rounded-lg border border-[#36594C]/30 bg-[#E8F2EB] text-[#36594C] text-[10px] sm:text-xs font-semibold whitespace-nowrap hover:bg-[#DCEADD] flex items-center gap-1 transition-colors">
+                    className="px-2 py-1 rounded-lg border border-[#1A725C]/30 bg-[#123B35] text-[#80EBC1] text-[10px] sm:text-xs font-semibold whitespace-nowrap hover:bg-[#1B4640] flex items-center gap-1 transition-colors">
                     <GeometricEyeIcon size={13} />
                     <span className="max-[400px]:hidden">Map</span>
                   </button>
@@ -4965,7 +4971,7 @@ export default function App() {
                 title={
                   currentLevel.isSandbox ? 'Reset to Runway (R)' : 'Retry (R)'
                 }
-                className="px-2.5 py-1 rounded-lg bg-[#B95765] hover:bg-[#A74755] text-white text-[10px] sm:text-xs font-semibold whitespace-nowrap flex items-center gap-1 transition-colors">
+                className="px-2.5 py-1 rounded-lg bg-[#D93150] hover:bg-[#B92543] text-white text-[10px] sm:text-xs font-semibold whitespace-nowrap flex items-center gap-1 transition-colors">
                 <RotateCw size={12} />
                 <span className="max-[400px]:hidden">
                   {currentLevel.isSandbox ? 'Reset' : 'Retry'}
@@ -4975,7 +4981,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={returnToEditMachine}
-                className="px-2.5 py-1 rounded-lg border border-[#36594C]/30 bg-[#E8F2EB] hover:bg-[#DCEADD] text-[#36594C] text-[10px] sm:text-xs font-semibold whitespace-nowrap transition-colors">
+                className="px-2.5 py-1 rounded-lg border border-[#1A725C]/30 bg-[#123B35] hover:bg-[#1B4640] text-[#80EBC1] text-[10px] sm:text-xs font-semibold whitespace-nowrap transition-colors">
                 Edit
               </button>
 
@@ -4986,14 +4992,14 @@ export default function App() {
                   setIsGameMenuOpen((prev) => !prev);
                 }}
                 aria-label="Open Game Menu"
-                className="shrink-0 px-2.5 py-1 rounded-lg border border-[#D7E1D7] bg-white hover:bg-[#EDF3ED] text-[#334D43] text-[10px] sm:text-xs font-semibold flex items-center gap-1 transition-colors">
+                className="shrink-0 px-2.5 py-1 rounded-lg border border-[#31555A] bg-[#123337] hover:bg-[#0D292E] text-[#FFF6DF] text-[10px] sm:text-xs font-semibold flex items-center gap-1 transition-colors">
                 <Menu size={14} />
                 <span>Menu</span>
               </button>
             </div>
           </header>
 
-          <div className="flex-1 w-full min-h-0 relative flex items-center justify-center bg-[#EDF3ED]">
+          <div className="flex-1 w-full min-h-0 relative flex items-center justify-center bg-[#0D292E]">
             {assetsReady && (
               <canvas
                 ref={canvasRef}
@@ -5013,21 +5019,21 @@ export default function App() {
               hudTelemetry.beastActive &&
               !hudTelemetry.beastDefeated && (
                 <div className="absolute top-2 left-1/2 -translate-x-1/2 z-20 pointer-events-none w-[260px] sm:w-[340px] max-w-[92%]">
-                  <div className="bg-white/95 backdrop-blur-sm border-2 border-[#36594C] rounded-xl px-3 py-1.5 shadow-md flex flex-col gap-1">
+                  <div className="bg-[#123337]/95 backdrop-blur-sm border-2 border-[#1A725C] rounded-xl px-3 py-1.5 shadow-md flex flex-col gap-1">
                     <div className="flex items-center justify-between gap-2 text-[10px] sm:text-xs font-semibold tracking-wide">
                       <div className="flex items-center gap-1.5 min-w-0">
-                        <span className="text-[#36594C] truncate">
+                        <span className="text-[#80EBC1] truncate">
                           THE BEAST
                         </span>
-                        <span className="px-1.5 py-0.5 rounded-md bg-[#FBECEF] border border-[#B95765]/40 text-[#C44332] font-mono text-[9.5px] sm:text-[10px] shrink-0">
+                        <span className="px-1.5 py-0.5 rounded-md bg-[#48222D] border border-[#D93150]/40 text-[#FF8497] font-mono text-[9.5px] sm:text-[10px] shrink-0">
                           Phase {hudTelemetry.beastPhase}/3
                         </span>
                       </div>
-                      <span className="font-mono font-semibold text-[#334D43] tabular-nums shrink-0">
+                      <span className="font-mono font-semibold text-[#FFF6DF] tabular-nums shrink-0">
                         {hudTelemetry.beastHpPercent}%
                       </span>
                     </div>
-                    <div className="relative w-full h-2.5 bg-[#E2E8F0] rounded-full overflow-hidden border border-[#BDCEC1]">
+                    <div className="relative w-full h-2.5 bg-[#E2E8F0] rounded-full overflow-hidden border border-[#4C7276]">
                       <div
                         className="h-full transition-all duration-100 rounded-full"
                         style={{
@@ -5036,19 +5042,19 @@ export default function App() {
                             hudTelemetry.beastPhase === 3
                               ? '#E45B49'
                               : hudTelemetry.beastPhase === 2
-                                ? '#B95765'
-                                : '#36594C',
+                                ? '#D93150'
+                                : '#1A725C',
                         }}
                       />
-                      <div className="absolute inset-y-0 left-1/3 w-[1.5px] bg-white/80" />
-                      <div className="absolute inset-y-0 left-2/3 w-[1.5px] bg-white/80" />
+                      <div className="absolute inset-y-0 left-1/3 w-[1.5px] bg-[#123337]/80" />
+                      <div className="absolute inset-y-0 left-2/3 w-[1.5px] bg-[#123337]/80" />
                     </div>
                     {hudTelemetry.beastStateLabel && (
                       <div
                         className={`text-center font-mono font-semibold text-[9.5px] tracking-wider ${
                           hudTelemetry.beastStateLabel === 'CORE OPEN!'
-                            ? 'text-[#2F855A]'
-                            : 'text-[#C44332]'
+                            ? 'text-[#80EBC1]'
+                            : 'text-[#FF8497]'
                         }`}>
                         {hudTelemetry.beastStateLabel}
                       </div>
@@ -5061,8 +5067,8 @@ export default function App() {
               currentLevel.goalZone &&
               hudTelemetry.zoneHoldProgress > 0.005 && (
                 <div className="absolute top-2.5 left-1/2 -translate-x-1/2 z-20 pointer-events-none w-[200px] sm:w-[230px]">
-                  <div className="bg-white/95 border border-[#D7E1D7] rounded-xl px-3 py-2 shadow-md">
-                    <div className="flex items-center justify-between text-[10px] font-mono font-semibold text-[#2F855A]">
+                  <div className="bg-[#123337]/95 border border-[#31555A] rounded-xl px-3 py-2 shadow-md">
+                    <div className="flex items-center justify-between text-[10px] font-mono font-semibold text-[#80EBC1]">
                       <span>{currentLevel.goalZone.label}</span>
                       <span>
                         {hudTelemetry.zoneHoldTimer.toFixed(1)}s /{' '}
@@ -5071,7 +5077,7 @@ export default function App() {
                     </div>
                     <div className="w-full h-2 mt-1.5 bg-[#E2E8F0] rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-[#2F855A] rounded-full"
+                        className="h-full bg-[#1A725C] rounded-full"
                         style={{
                           width: `${Math.round(hudTelemetry.zoneHoldProgress * 100)}%`,
                         }}
@@ -5083,8 +5089,8 @@ export default function App() {
 
             {isPlayingDriveLive && hudTelemetry.upsideDownStuck && (
               <div className="absolute top-3 left-1/2 -translate-x-1/2 z-20 pointer-events-none max-w-[92%]">
-                <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-2 px-3.5 py-2 rounded-xl border border-[#D7E1D7] bg-white/95 shadow-lg">
-                  <span className="text-xs font-semibold text-[#334D43]">
+                <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-2 px-3.5 py-2 rounded-xl border border-[#31555A] bg-[#123337]/95 shadow-lg">
+                  <span className="text-xs font-semibold text-[#FFF6DF]">
                     Machine flipped!
                   </span>
                   {currentLevel.isSandbox ? (
@@ -5095,21 +5101,21 @@ export default function App() {
                           flipAndRepairVehicle(worldRef.current);
                         }
                       }}
-                      className="px-3 py-1.5 rounded-lg bg-[#2F855A] hover:bg-[#246a47] text-white text-xs font-semibold">
+                      className="px-3 py-1.5 rounded-lg bg-[#1A725C] hover:bg-[#246a47] text-white text-xs font-semibold">
                       Flip Upright
                     </button>
                   ) : (
                     <button
                       type="button"
                       onClick={restartAttempt}
-                      className="px-3 py-1.5 rounded-lg bg-[#B95765] hover:bg-[#A74755] text-white text-xs font-semibold">
+                      className="px-3 py-1.5 rounded-lg bg-[#D93150] hover:bg-[#B92543] text-white text-xs font-semibold">
                       Restart Attempt
                     </button>
                   )}
                   <button
                     type="button"
                     onClick={returnToEditMachine}
-                    className="px-3 py-1.5 rounded-lg bg-[#36594C] hover:bg-[#29493D] text-white text-xs font-semibold">
+                    className="px-3 py-1.5 rounded-lg bg-[#1A725C] hover:bg-[#165A4A] text-white text-xs font-semibold">
                     Edit Machine
                   </button>
                 </div>
@@ -5143,7 +5149,7 @@ export default function App() {
                       <TapButton
                         touch={touchRef}
                         name="release"
-                        className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-white bg-[#B95765] text-white text-[11px] font-semibold shadow-md flex flex-col items-center justify-center shrink-0">
+                        className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-white bg-[#D93150] text-white text-[11px] font-semibold shadow-md flex flex-col items-center justify-center shrink-0">
                         <span>RELEASE</span>
                       </TapButton>
                     )}
@@ -5152,7 +5158,7 @@ export default function App() {
                       <TapButton
                         touch={touchRef}
                         name="hop"
-                        className="w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-white bg-[#2F855A] text-white text-xs font-semibold shadow-md flex flex-col items-center justify-center shrink-0">
+                        className="w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-white bg-[#1A725C] text-white text-xs font-semibold shadow-md flex flex-col items-center justify-center shrink-0">
                         <span>HOP</span>
                       </TapButton>
                     )}
@@ -5161,7 +5167,7 @@ export default function App() {
                       <TapButton
                         touch={touchRef}
                         name="fire"
-                        className="w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-white bg-[#36594C] text-white text-xs font-semibold shadow-md flex flex-col items-center justify-center shrink-0">
+                        className="w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-white bg-[#1A725C] text-white text-xs font-semibold shadow-md flex flex-col items-center justify-center shrink-0">
                         <span>FIRE</span>
                       </TapButton>
                     )}
@@ -5170,7 +5176,7 @@ export default function App() {
                       <HoldButton
                         touch={touchRef}
                         name="boost"
-                        className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-white bg-[#B95765] text-white text-xs font-semibold shadow-md flex flex-col items-center justify-center shrink-0">
+                        className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-white bg-[#D93150] text-white text-xs font-semibold shadow-md flex flex-col items-center justify-center shrink-0">
                         <Zap size={18} />
                         <span>BOOST</span>
                       </HoldButton>
@@ -5201,22 +5207,22 @@ export default function App() {
               setIsMapPreviewOpen(false);
             }
           }}
-          className="fixed inset-0 z-50 bg-[#334D43]/55 backdrop-blur-[2px] overflow-y-auto touch-auto">
+          className="holiday-map-dialog fixed inset-0 z-50 bg-[#081E20]/80 backdrop-blur-[2px] overflow-y-auto touch-auto">
           <div className="min-h-full flex flex-col items-center p-3 sm:p-5">
-            <div className="m-auto w-full max-w-2xl max-h-[calc(100dvh-20px)] overflow-y-auto bg-white text-[#334D43] border border-[#D7E1D7] rounded-2xl p-4 sm:p-5 [@media(max-height:450px)]:p-3 shadow-xl flex flex-col gap-3 [@media(max-height:450px)]:gap-1.5">
+            <div className="m-auto w-full max-w-2xl max-h-[calc(100dvh-20px)] overflow-y-auto bg-[#123337] text-[#FFF6DF] border border-[#31555A] rounded-2xl p-4 sm:p-5 [@media(max-height:450px)]:p-3 shadow-xl flex flex-col gap-3 [@media(max-height:450px)]:gap-1.5">
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="px-2 py-0.5 rounded-md bg-[#36594C] text-white text-[10px] font-mono font-semibold uppercase tracking-wider">
+                    <span className="px-2 py-0.5 rounded-md bg-[#1A725C] text-white text-[10px] font-mono font-semibold uppercase tracking-wider">
                       {currentLevel.isSandbox ? 'Zone Map' : 'Map Preview'}
                     </span>
-                    <h2 className="text-base sm:text-xl font-semibold tracking-tight text-[#334D43] truncate">
+                    <h2 className="text-base sm:text-xl font-semibold tracking-tight text-[#FFF6DF] truncate">
                       {currentLevel.isSandbox
                         ? 'Free Play Playground'
                         : `${currentLevel.campaignIndex}. ${currentLevel.name}`}
                     </h2>
                   </div>
-                  <p className="text-xs sm:text-sm text-[#66716A] mt-1">
+                  <p className="text-xs sm:text-sm text-[#B4D3CE] mt-1">
                     {currentLevel.goalSummary}
                   </p>
                 </div>
@@ -5229,7 +5235,7 @@ export default function App() {
                     setIsMapPreviewOpen(false);
                   }}
                   aria-label="Close Map Preview"
-                  className="shrink-0 min-h-[38px] px-3 py-1.5 rounded-xl border border-[#D7E1D7] bg-[#FFFAF3] hover:bg-[#EDF3ED] text-[#334D43] font-semibold text-xs sm:text-sm flex items-center gap-1 transition-colors">
+                  className="shrink-0 min-h-[38px] px-3 py-1.5 rounded-xl border border-[#31555A] bg-[#081E20] hover:bg-[#0D292E] text-[#FFF6DF] font-semibold text-xs sm:text-sm flex items-center gap-1 transition-colors">
                   <X size={15} />
                   <span>Close</span>
                 </button>
@@ -5247,43 +5253,43 @@ export default function App() {
                     ).map((z) => (
                       <div
                         key={z.id}
-                        className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-[#D7E1D7] bg-[#FFFAF3]">
+                        className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-[#31555A] bg-[#081E20]">
                         <span
                           className="w-2.5 h-2.5 rounded-full shrink-0"
                           style={{backgroundColor: z.color}}
                         />
-                        <span className="font-semibold text-[#334D43] shrink-0">
+                        <span className="font-semibold text-[#FFF6DF] shrink-0">
                           {z.name}:
                         </span>
-                        <span className="text-[#66716A] truncate">
+                        <span className="text-[#B4D3CE] truncate">
                           {z.description}
                         </span>
                       </div>
                     ))}
                   </div>
                   {currentLevel.beastBoss && (
-                    <div className="flex flex-wrap items-center gap-1.5 text-[10px] sm:text-xs font-semibold text-[#66716A]">
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#36594C] text-white">
+                    <div className="flex flex-wrap items-center gap-1.5 text-[10px] sm:text-xs font-semibold text-[#B4D3CE]">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#1A725C] text-white">
                         Start →
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#B95765] text-white">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#D93150] text-white">
                         3 Hostile Car Waves
                       </span>
                       <span className="px-2.5 py-0.5 rounded-full bg-[#C44332] text-white">
                         The Beast (3 Phases)
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#36594C] text-white">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#1A725C] text-white">
                         Boss Gate
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#2F855A] text-white">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#1A725C] text-white">
                         Princess Pavilion ★
                       </span>
                     </div>
                   )}
                 </div>
               ) : (
-                <div className="flex flex-wrap items-center gap-1.5 text-[10px] sm:text-xs font-semibold text-[#66716A]">
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#36594C] text-white">
+                <div className="flex flex-wrap items-center gap-1.5 text-[10px] sm:text-xs font-semibold text-[#B4D3CE]">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#1A725C] text-white">
                     {currentLevel.routeDirection === 'left'
                       ? '← Escape Left'
                       : currentLevel.routeDirection === 'bidirectional'
@@ -5291,19 +5297,19 @@ export default function App() {
                         : 'Start →'}
                   </span>
                   {currentLevel.goalZone && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#2F855A] text-white">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#1A725C] text-white">
                       Finish here
                     </span>
                   )}
                   {currentLevel.gears.length > 0 && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#FBECEF] text-[#A74755] border border-[#B95765]/30">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#48222D] text-[#FF8497] border border-[#D93150]/30">
                       {currentLevel.collectibleStyle === 'coin'
                         ? `Coins (×${currentLevel.gears.length})`
                         : `Golden Gears (×${currentLevel.gears.length})`}
                     </span>
                   )}
                   {(currentLevel.enemies?.length ?? 0) > 0 && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#B95765] text-white">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#D93150] text-white">
                       {currentLevel.enemies?.some(
                         (e) => e.archetype === 'world1Boss',
                       )
@@ -5312,44 +5318,44 @@ export default function App() {
                     </span>
                   )}
                   {(currentLevel.objectives?.surviveSec ?? 0) > 0 && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#334D43] text-white">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#344E5A] text-white">
                       Survive {currentLevel.objectives?.surviveSec}s
                     </span>
                   )}
                   {currentLevel.requiresCargoTray && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#E8F2EB] text-[#36594C] border border-[#BDCEC1]">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#123B35] text-[#80EBC1] border border-[#4C7276]">
                       Energy Cell Delivery
                     </span>
                   )}
                   {currentLevel.barriers.length > 0 && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#FBECEF] text-[#C44332] border border-[#B95765]/30">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#48222D] text-[#FF8497] border border-[#D93150]/30">
                       {currentLevel.id === 5
                         ? 'Breakable Gate'
                         : 'Breakable Barrier'}
                     </span>
                   )}
                   {currentLevel.sweeper && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#FBECEF] text-[#C44332] border border-[#B95765]/30">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#48222D] text-[#FF8497] border border-[#D93150]/30">
                       Mechanical Sweeper
                     </span>
                   )}
                   {currentLevel.targetCore && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#B95765] text-white">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#D93150] text-white">
                       Target Core
                     </span>
                   )}
                   {currentLevel.builderData?.slingshot && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#B95765] text-white">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#D93150] text-white">
                       Elastic Slingshot + Pond
                     </span>
                   )}
                   {currentLevel.builderData?.automaton && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#B95765] text-white">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#D93150] text-white">
                       Sparring Automaton
                     </span>
                   )}
                   {currentLevel.builderData?.button && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#B95765] text-white">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#D93150] text-white">
                       Wall + Floor Push-Button
                     </span>
                   )}
@@ -5359,7 +5365,7 @@ export default function App() {
                     </span>
                   )}
                   {currentLevel.builderData?.end.active && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#2F855A] text-white">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#1A725C] text-white">
                       {currentLevel.builderData.end.goesLeft
                         ? '← Lower Left Finish'
                         : 'Finish Flag →'}
@@ -5375,7 +5381,8 @@ export default function App() {
       {/* SETTINGS MODAL */}
       {isLandingSettingsOpen && (
         <MenuOverlay tone="neutral" zIndex={50}>
-          <div className="w-full max-w-md max-h-[calc(100dvh-16px)] overflow-y-auto flex flex-col items-center bg-white text-[#334D43] border border-[#D7E1D7] rounded-2xl p-5 [@media(max-height:450px)]:p-3 gap-3 [@media(max-height:450px)]:gap-1.5 shadow-xl">
+          <div className="w-full max-w-md max-h-[calc(100dvh-16px)] overflow-y-auto flex flex-col items-center bg-[#123337] text-[#FFF6DF] border border-[#31555A] rounded-2xl p-5 [@media(max-height:450px)]:p-3 gap-3 [@media(max-height:450px)]:gap-1.5 shadow-xl">
+            <HolidaySprig className="holiday-dialog-sprig" />
             <h2 className="text-xl sm:text-2xl font-semibold text-center tracking-tight">
               Workshop Settings
             </h2>
@@ -5387,7 +5394,7 @@ export default function App() {
                   const nextMuted = gameAudio.toggleMute();
                   setIsSfxMuted(nextMuted);
                 }}
-                className="min-h-[48px] px-3 py-2 rounded-xl border border-[#D7E1D7] bg-[#FFFAF3] hover:bg-[#EDF3ED] text-[#334D43] font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+                className="min-h-[48px] px-3 py-2 rounded-xl border border-[#31555A] bg-[#081E20] hover:bg-[#0D292E] text-[#FFF6DF] font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
                 {isSfxMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
                 <span>SFX: {isSfxMuted ? 'Off' : 'On'}</span>
               </button>
@@ -5395,7 +5402,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setIsMusicMuted((prev) => !prev)}
-                className="min-h-[48px] px-3 py-2 rounded-xl border border-[#D7E1D7] bg-[#FFFAF3] hover:bg-[#EDF3ED] text-[#334D43] font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+                className="min-h-[48px] px-3 py-2 rounded-xl border border-[#31555A] bg-[#081E20] hover:bg-[#0D292E] text-[#FFF6DF] font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
                 {isMusicMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
                 <span>Music: {isMusicMuted ? 'Off' : 'On'}</span>
               </button>
@@ -5411,8 +5418,8 @@ export default function App() {
                 }}
                 className={`min-h-[48px] px-3 py-2 rounded-xl border font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors ${
                   progress.reducedMotion
-                    ? 'border-[#36594C] bg-[#36594C] text-white'
-                    : 'border-[#D7E1D7] bg-[#FFFAF3] text-[#334D43] hover:bg-[#EDF3ED]'
+                    ? 'border-[#1A725C] bg-[#1A725C] text-white'
+                    : 'border-[#31555A] bg-[#081E20] text-[#FFF6DF] hover:bg-[#0D292E]'
                 }`}>
                 <Activity size={15} />
                 <span>Motion: {progress.reducedMotion ? 'Low' : 'Full'}</span>
@@ -5426,8 +5433,8 @@ export default function App() {
                 }}
                 className={`min-h-[48px] px-3 py-2 rounded-xl border font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors ${
                   assistOn
-                    ? 'border-[#2F855A] bg-[#2F855A] text-white'
-                    : 'border-[#D7E1D7] bg-[#FFFAF3] text-[#334D43] hover:bg-[#EDF3ED]'
+                    ? 'border-[#2F855A] bg-[#1A725C] text-white'
+                    : 'border-[#31555A] bg-[#081E20] text-[#FFF6DF] hover:bg-[#0D292E]'
                 }`}>
                 <Shield size={15} />
                 <span>Assist: {assistOn ? 'On' : 'Off'}</span>
@@ -5441,7 +5448,7 @@ export default function App() {
                 gameAudio.playCrispClick();
                 setIsLandingSettingsOpen(false);
               }}
-              className="w-full min-h-[48px] px-4 py-2 rounded-xl bg-[#36594C] hover:bg-[#29493D] text-white font-semibold text-sm sm:text-base transition-colors">
+              className="w-full min-h-[48px] px-4 py-2 rounded-xl bg-[#1A725C] hover:bg-[#165A4A] text-white font-semibold text-sm sm:text-base transition-colors">
               Done
             </button>
           </div>
@@ -5451,7 +5458,8 @@ export default function App() {
       {/* GAME MENU (PAUSE OVERLAY) */}
       {isGameMenuOpen && (
         <MenuOverlay tone="neutral" zIndex={40}>
-          <div className="w-full max-w-md max-h-[calc(100dvh-16px)] overflow-y-auto flex flex-col items-center bg-white text-[#334D43] border border-[#D7E1D7] rounded-2xl p-5 [@media(max-height:450px)]:p-3 gap-3 [@media(max-height:450px)]:gap-1.5 shadow-xl">
+          <div className="w-full max-w-md max-h-[calc(100dvh-16px)] overflow-y-auto flex flex-col items-center bg-[#123337] text-[#FFF6DF] border border-[#31555A] rounded-2xl p-5 [@media(max-height:450px)]:p-3 gap-3 [@media(max-height:450px)]:gap-1.5 shadow-xl">
+            <HolidaySprig className="holiday-dialog-sprig" />
             <h2 className="text-2xl sm:text-3xl [@media(max-height:450px)]:text-xl font-semibold text-center tracking-tight leading-tight">
               Game Menu
             </h2>
@@ -5463,7 +5471,7 @@ export default function App() {
                 gameAudio.playCrispClick();
                 setIsGameMenuOpen(false);
               }}
-              className="w-full min-h-[48px] px-4 py-2.5 [@media(max-height:450px)]:py-2 rounded-xl bg-[#B95765] hover:bg-[#A74755] text-white font-semibold text-base [@media(max-height:450px)]:text-sm shadow-sm flex items-center justify-center gap-2 transition-colors">
+              className="w-full min-h-[48px] px-4 py-2.5 [@media(max-height:450px)]:py-2 rounded-xl bg-[#D93150] hover:bg-[#B92543] text-white font-semibold text-base [@media(max-height:450px)]:text-sm shadow-sm flex items-center justify-center gap-2 transition-colors">
               <Play size={18} />
               <span>Resume</span>
             </button>
@@ -5479,7 +5487,7 @@ export default function App() {
                     playPhase === 'DRIVE',
                   );
                 }}
-                className="min-h-[48px] px-2.5 py-2 rounded-xl border border-[#D7E1D7] bg-[#E8F2EB] hover:bg-[#DCEADD] text-[#36594C] font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+                className="min-h-[48px] px-2.5 py-2 rounded-xl border border-[#31555A] bg-[#123B35] hover:bg-[#1B4640] text-[#80EBC1] font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
                 <RotateCw size={15} />
                 <span>{currentLevel.isSandbox ? 'Reset' : 'Try Again'}</span>
               </button>
@@ -5487,7 +5495,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={returnToEditMachine}
-                className="min-h-[48px] px-2.5 py-2 rounded-xl border border-[#D7E1D7] bg-[#FFFAF3] hover:bg-[#EDF3ED] text-[#334D43] font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+                className="min-h-[48px] px-2.5 py-2 rounded-xl border border-[#31555A] bg-[#081E20] hover:bg-[#0D292E] text-[#FFF6DF] font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
                 <Settings size={15} />
                 <span>Edit Machine</span>
               </button>
@@ -5495,8 +5503,8 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => openBlueprintModal('export')}
-                className="min-h-[48px] px-2.5 py-2 rounded-xl border border-[#D7E1D7] bg-[#FFFAF3] hover:bg-[#EDF3ED] text-[#334D43] font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
-                <Package size={15} className="text-[#36594C]" />
+                className="min-h-[48px] px-2.5 py-2 rounded-xl border border-[#31555A] bg-[#081E20] hover:bg-[#0D292E] text-[#FFF6DF] font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+                <Package size={15} className="text-[#80EBC1]" />
                 <span>Blueprint</span>
               </button>
 
@@ -5506,7 +5514,7 @@ export default function App() {
                   const nextMuted = gameAudio.toggleMute();
                   setIsSfxMuted(nextMuted);
                 }}
-                className="min-h-[48px] px-2.5 py-2 rounded-xl border border-[#D7E1D7] bg-[#FFFAF3] hover:bg-[#EDF3ED] text-[#334D43] font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+                className="min-h-[48px] px-2.5 py-2 rounded-xl border border-[#31555A] bg-[#081E20] hover:bg-[#0D292E] text-[#FFF6DF] font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
                 {isSfxMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
                 <span>SFX: {isSfxMuted ? 'Off' : 'On'}</span>
               </button>
@@ -5514,7 +5522,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setIsMusicMuted((prev) => !prev)}
-                className="min-h-[48px] px-2.5 py-2 rounded-xl border border-[#D7E1D7] bg-[#FFFAF3] hover:bg-[#EDF3ED] text-[#334D43] font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+                className="min-h-[48px] px-2.5 py-2 rounded-xl border border-[#31555A] bg-[#081E20] hover:bg-[#0D292E] text-[#FFF6DF] font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
                 {isMusicMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
                 <span>Music: {isMusicMuted ? 'Off' : 'On'}</span>
               </button>
@@ -5527,8 +5535,8 @@ export default function App() {
                 }}
                 className={`min-h-[48px] px-2.5 py-2 rounded-xl border font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors ${
                   assistOn
-                    ? 'border-[#2F855A] bg-[#2F855A] text-white'
-                    : 'border-[#D7E1D7] bg-[#FFFAF3] text-[#334D43] hover:bg-[#EDF3ED]'
+                    ? 'border-[#2F855A] bg-[#1A725C] text-white'
+                    : 'border-[#31555A] bg-[#081E20] text-[#FFF6DF] hover:bg-[#0D292E]'
                 }`}>
                 <Shield size={15} />
                 <span>Assist: {assistOn ? 'On' : 'Off'}</span>
@@ -5545,8 +5553,8 @@ export default function App() {
                 }}
                 className={`min-h-[48px] px-2.5 py-2 rounded-xl border font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors ${
                   progress.reducedMotion
-                    ? 'border-[#36594C] bg-[#36594C] text-white'
-                    : 'border-[#D7E1D7] bg-[#FFFAF3] text-[#334D43] hover:bg-[#EDF3ED]'
+                    ? 'border-[#1A725C] bg-[#1A725C] text-white'
+                    : 'border-[#31555A] bg-[#081E20] text-[#FFF6DF] hover:bg-[#0D292E]'
                 }`}>
                 <Activity size={15} />
                 <span>Motion: {progress.reducedMotion ? 'Low' : 'Full'}</span>
@@ -5558,7 +5566,7 @@ export default function App() {
                   gameAudio.playCrispClick();
                   setIsHowToPlayOpen(true);
                 }}
-                className="min-h-[48px] px-2.5 py-2 rounded-xl border border-[#D7E1D7] bg-[#FFFAF3] hover:bg-[#EDF3ED] text-[#334D43] font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+                className="min-h-[48px] px-2.5 py-2 rounded-xl border border-[#31555A] bg-[#081E20] hover:bg-[#0D292E] text-[#FFF6DF] font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
                 <HelpCircle size={15} />
                 <span>How to Play</span>
               </button>
@@ -5566,13 +5574,13 @@ export default function App() {
               <button
                 type="button"
                 onClick={openLevelSelectScreen}
-                className="min-h-[48px] px-2.5 py-2 rounded-xl bg-[#36594C] hover:bg-[#29493D] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+                className="min-h-[48px] px-2.5 py-2 rounded-xl bg-[#1A725C] hover:bg-[#165A4A] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
                 <Home size={15} />
                 <span>Level Select</span>
               </button>
             </div>
 
-            <div className="w-full px-3 py-1.5 rounded-xl border border-[#D7E1D7] bg-[#FFFAF3] text-[11px] font-medium text-[#66716A] text-center [@media(max-height:450px)]:hidden">
+            <div className="w-full px-3 py-1.5 rounded-xl border border-[#31555A] bg-[#081E20] text-[11px] font-medium text-[#B4D3CE] text-center [@media(max-height:450px)]:hidden">
               Drive: A/D + Motor · Boost/Hover: Space/Up · Hop: H · Toy Rocket:
               F · Retry: R · Edit: B
             </div>
@@ -5583,13 +5591,14 @@ export default function App() {
       {/* EXPORT / IMPORT BLUEPRINT MODAL */}
       {isBlueprintModalOpen && (
         <MenuOverlay tone="neutral" zIndex={50}>
-          <div className="w-full max-w-md max-h-[calc(100dvh-16px)] overflow-y-auto flex flex-col items-stretch bg-white text-[#334D43] border border-[#D7E1D7] rounded-2xl p-4 sm:p-5 [@media(max-height:450px)]:p-3 gap-2.5 [@media(max-height:450px)]:gap-1.5 shadow-xl">
+          <div className="w-full max-w-md max-h-[calc(100dvh-16px)] overflow-y-auto flex flex-col items-stretch bg-[#123337] text-[#FFF6DF] border border-[#31555A] rounded-2xl p-4 sm:p-5 [@media(max-height:450px)]:p-3 gap-2.5 [@media(max-height:450px)]:gap-1.5 shadow-xl">
             <div className="flex items-center justify-between gap-2">
               <div>
+                <HolidaySprig className="holiday-dialog-sprig" />
                 <h2 className="text-lg sm:text-xl font-semibold tracking-tight leading-tight">
                   Blueprint — {currentLevel.name}
                 </h2>
-                <p className="text-[10px] font-mono font-semibold text-[#66716A]">
+                <p className="text-[10px] font-mono font-semibold text-[#B4D3CE]">
                   {getBlueprintFilename(currentLevel.id)} · v2 (
                   {isExpandableLevel(currentLevel)
                     ? `${sandboxBounds.maxCol - sandboxBounds.minCol}×${sandboxBounds.maxRow - sandboxBounds.minRow}+`
@@ -5604,12 +5613,12 @@ export default function App() {
                   setIsBlueprintModalOpen(false);
                 }}
                 aria-label="Close blueprint modal"
-                className="p-1.5 rounded-lg border border-[#D7E1D7] bg-[#FFFAF3] hover:bg-[#EDF3ED]">
+                className="p-1.5 rounded-lg border border-[#31555A] bg-[#081E20] hover:bg-[#0D292E]">
                 <X size={16} />
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#EDF3ED]">
+            <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#0D292E]">
               <button
                 type="button"
                 onClick={() => {
@@ -5619,8 +5628,8 @@ export default function App() {
                 }}
                 className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                   blueprintModalTab === 'export'
-                    ? 'bg-[#36594C] text-white shadow-sm'
-                    : 'bg-transparent text-[#66716A] hover:text-[#334D43]'
+                    ? 'bg-[#1A725C] text-white shadow-sm'
+                    : 'bg-transparent text-[#B4D3CE] hover:text-[#FFF6DF]'
                 }`}>
                 Export Blueprint
               </button>
@@ -5633,8 +5642,8 @@ export default function App() {
                 }}
                 className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                   blueprintModalTab === 'import'
-                    ? 'bg-[#36594C] text-white shadow-sm'
-                    : 'bg-transparent text-[#66716A] hover:text-[#334D43]'
+                    ? 'bg-[#1A725C] text-white shadow-sm'
+                    : 'bg-transparent text-[#B4D3CE] hover:text-[#FFF6DF]'
                 }`}>
                 Import Blueprint
               </button>
@@ -5644,8 +5653,8 @@ export default function App() {
               <div
                 className={`px-3 py-2 rounded-xl border text-[11px] font-semibold ${
                   blueprintFeedback.kind === 'success'
-                    ? 'border-[#2F855A]/30 bg-[#EAF7F0] text-[#2F855A]'
-                    : 'border-[#A74755]/40 bg-[#FBECEF] text-[#C44332]'
+                    ? 'border-[#2F855A]/30 bg-[#123B35] text-[#80EBC1]'
+                    : 'border-[#B92543]/40 bg-[#48222D] text-[#FF8497]'
                 }`}>
                 {blueprintFeedback.message}
               </div>
@@ -5657,13 +5666,13 @@ export default function App() {
                   <button
                     type="button"
                     onClick={handleDownloadBlueprint}
-                    className="min-h-[44px] px-3 py-2 rounded-xl bg-[#36594C] hover:bg-[#29493D] text-white font-semibold text-xs sm:text-sm transition-colors">
+                    className="min-h-[44px] px-3 py-2 rounded-xl bg-[#1A725C] hover:bg-[#165A4A] text-white font-semibold text-xs sm:text-sm transition-colors">
                     Download .json
                   </button>
                   <button
                     type="button"
                     onClick={handleCopyBlueprint}
-                    className="min-h-[44px] px-3 py-2 rounded-xl bg-[#B95765] hover:bg-[#A74755] text-white font-semibold text-xs sm:text-sm transition-colors">
+                    className="min-h-[44px] px-3 py-2 rounded-xl bg-[#D93150] hover:bg-[#B92543] text-white font-semibold text-xs sm:text-sm transition-colors">
                     Copy Blueprint
                   </button>
                 </div>
@@ -5674,7 +5683,7 @@ export default function App() {
                   value={exportedBlueprintJson}
                   onFocus={(e) => e.currentTarget.select()}
                   aria-label="Exported blueprint JSON"
-                  className="w-full h-32 [@media(max-height:450px)]:h-20 p-2.5 rounded-xl border border-[#D7E1D7] bg-[#FFFAF3] font-mono text-[10px] sm:text-[11px] text-[#334D43] select-text resize-none"
+                  className="w-full h-32 [@media(max-height:450px)]:h-20 p-2.5 rounded-xl border border-[#31555A] bg-[#081E20] font-mono text-[10px] sm:text-[11px] text-[#FFF6DF] select-text resize-none"
                 />
               </div>
             ) : (
@@ -5691,13 +5700,13 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="min-h-[44px] px-3 py-2 rounded-xl border border-[#D7E1D7] bg-[#FFFAF3] hover:bg-[#EDF3ED] text-[#334D43] font-semibold text-xs sm:text-sm transition-colors">
+                    className="min-h-[44px] px-3 py-2 rounded-xl border border-[#31555A] bg-[#081E20] hover:bg-[#0D292E] text-[#FFF6DF] font-semibold text-xs sm:text-sm transition-colors">
                     Upload .json File
                   </button>
                   <button
                     type="button"
                     onClick={() => applyImportedJson(importJsonText)}
-                    className="min-h-[44px] px-3 py-2 rounded-xl bg-[#2F855A] hover:bg-[#246a47] text-white font-semibold text-xs sm:text-sm transition-colors">
+                    className="min-h-[44px] px-3 py-2 rounded-xl bg-[#1A725C] hover:bg-[#246a47] text-white font-semibold text-xs sm:text-sm transition-colors">
                     Load Blueprint
                   </button>
                 </div>
@@ -5707,20 +5716,20 @@ export default function App() {
                   onChange={(e) => setImportJsonText(e.target.value)}
                   placeholder={`Paste ${getBlueprintFilename(currentLevel.id)} here (v1 or v2)...`}
                   aria-label="Paste blueprint JSON to import"
-                  className="w-full h-32 [@media(max-height:450px)]:h-20 p-2.5 rounded-xl border border-[#D7E1D7] bg-[#FFFAF3] font-mono text-[10px] sm:text-[11px] text-[#334D43] select-text resize-none"
+                  className="w-full h-32 [@media(max-height:450px)]:h-20 p-2.5 rounded-xl border border-[#31555A] bg-[#081E20] font-mono text-[10px] sm:text-[11px] text-[#FFF6DF] select-text resize-none"
                 />
               </div>
             )}
 
-            <div className="pt-2 border-t border-[#EDF3ED] flex items-center justify-between gap-2">
-              <span className="text-[11px] font-medium text-[#66716A]">
+            <div className="pt-2 border-t border-[#0D292E] flex items-center justify-between gap-2">
+              <span className="text-[11px] font-medium text-[#B4D3CE]">
                 Want a fresh baseline?
               </span>
               <button
                 type="button"
                 onClick={handleQuickBuild}
-                className="min-h-[38px] px-3 py-1.5 rounded-xl border border-[#D7E1D7] bg-[#FFFAF3] hover:bg-[#EDF3ED] text-[#334D43] font-semibold text-xs flex items-center gap-1.5">
-                <Sparkles size={13} className="text-[#B95765]" />
+                className="min-h-[38px] px-3 py-1.5 rounded-xl border border-[#31555A] bg-[#081E20] hover:bg-[#0D292E] text-[#FFF6DF] font-semibold text-xs flex items-center gap-1.5">
+                <Sparkles size={13} className="text-[#FF8497]" />
                 <span>Load Quick Build</span>
               </button>
             </div>
@@ -5731,14 +5740,15 @@ export default function App() {
       {/* HOW TO PLAY MODAL */}
       {isHowToPlayOpen && (
         <MenuOverlay tone="neutral" zIndex={50}>
-          <div className="w-full max-w-md max-h-[calc(100dvh-16px)] overflow-y-auto flex flex-col items-center bg-white text-[#334D43] border border-[#D7E1D7] rounded-2xl p-5 [@media(max-height:450px)]:p-3 gap-3 shadow-xl">
+          <div className="w-full max-w-md max-h-[calc(100dvh-16px)] overflow-y-auto flex flex-col items-center bg-[#123337] text-[#FFF6DF] border border-[#31555A] rounded-2xl p-5 [@media(max-height:450px)]:p-3 gap-3 shadow-xl">
+            <HolidaySprig className="holiday-dialog-sprig" />
             <h2 className="text-xl sm:text-2xl font-semibold text-center tracking-tight">
               Workshop Manual
             </h2>
 
-            <div className="w-full space-y-2.5 text-xs sm:text-sm leading-relaxed bg-[#FFFAF3] border border-[#D7E1D7] rounded-xl p-3.5 text-[#66716A]">
+            <div className="w-full space-y-2.5 text-xs sm:text-sm leading-relaxed bg-[#081E20] border border-[#31555A] rounded-xl p-3.5 text-[#B4D3CE]">
               <p>
-                <strong className="text-[#334D43]">
+                <strong className="text-[#FFF6DF]">
                   1. Build &amp; Mount Wheels:
                 </strong>{' '}
                 Pick a part from the right palette and click or drag onto the
@@ -5748,7 +5758,7 @@ export default function App() {
                 rotate.
               </p>
               <p>
-                <strong className="text-[#334D43]">
+                <strong className="text-[#FFF6DF]">
                   2. Drive (A/D) vs Boost (Space/Up):
                 </strong>{' '}
                 {isMobile
@@ -5756,7 +5766,7 @@ export default function App() {
                   : 'Use A/D or Left/Right to drive wheels (add a Motor in Engines for +35% wheel torque & hill climb). Hold Space/Up to fire Directional Boosters & Hover Fans.'}
               </p>
               <p>
-                <strong className="text-[#334D43]">
+                <strong className="text-[#FFF6DF]">
                   3. Free Play Sandbox:
                 </strong>{' '}
                 Build on an expandable 64×40 grid with unlimited parts. Press{' '}
@@ -5773,7 +5783,7 @@ export default function App() {
                 gameAudio.playCrispClick();
                 setIsHowToPlayOpen(false);
               }}
-              className="w-full min-h-[48px] px-4 py-2 rounded-xl bg-[#36594C] hover:bg-[#29493D] text-white font-semibold text-sm sm:text-base transition-colors">
+              className="w-full min-h-[48px] px-4 py-2 rounded-xl bg-[#1A725C] hover:bg-[#165A4A] text-white font-semibold text-sm sm:text-base transition-colors">
               Close
             </button>
           </div>
@@ -5783,17 +5793,18 @@ export default function App() {
       {/* FAILURE / GAME OVER MODAL */}
       {gameState.status === 'GAME_OVER' && (
         <MenuOverlay tone="danger" zIndex={40}>
-          <div className="w-full max-w-md max-h-[calc(100dvh-16px)] overflow-y-auto flex flex-col items-center bg-white text-[#334D43] border border-[#D7E1D7] rounded-2xl p-5 [@media(max-height:450px)]:p-3 gap-3 [@media(max-height:450px)]:gap-1.5 shadow-xl">
-            <h2 className="text-2xl sm:text-3xl [@media(max-height:450px)]:text-xl font-semibold text-[#C44332] text-center tracking-tight leading-tight">
+          <div className="w-full max-w-md max-h-[calc(100dvh-16px)] overflow-y-auto flex flex-col items-center bg-[#123337] text-[#FFF6DF] border border-[#31555A] rounded-2xl p-5 [@media(max-height:450px)]:p-3 gap-3 [@media(max-height:450px)]:gap-1.5 shadow-xl">
+            <HolidaySprig className="holiday-dialog-sprig" />
+            <h2 className="text-2xl sm:text-3xl [@media(max-height:450px)]:text-xl font-semibold text-[#FF8497] text-center tracking-tight leading-tight">
               Run Interrupted
             </h2>
 
-            <p className="text-xs sm:text-sm font-semibold text-center bg-[#FBECEF] border border-[#B95765]/30 text-[#334D43] rounded-xl px-3.5 py-2.5 w-full">
+            <p className="text-xs sm:text-sm font-semibold text-center bg-[#48222D] border border-[#D93150]/30 text-[#FFF6DF] rounded-xl px-3.5 py-2.5 w-full">
               {runResult?.failureReason ??
                 'Your contraption could not complete the course.'}
             </p>
 
-            <p className="text-xs text-[#66716A] text-center [@media(max-height:450px)]:hidden">
+            <p className="text-xs text-[#B4D3CE] text-center [@media(max-height:450px)]:hidden">
               Your blueprint is safely preserved. Retry immediately or refine
               your design.
             </p>
@@ -5803,7 +5814,7 @@ export default function App() {
               autoFocus
               data-testid="start-button"
               onClick={restartAttempt}
-              className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-[#B95765] hover:bg-[#A74755] text-white font-semibold text-sm sm:text-base shadow-sm flex items-center justify-center gap-2 transition-colors">
+              className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-[#D93150] hover:bg-[#B92543] text-white font-semibold text-sm sm:text-base shadow-sm flex items-center justify-center gap-2 transition-colors">
               <RotateCw size={18} />
               <span>Restart Attempt</span>
             </button>
@@ -5812,7 +5823,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={returnToEditMachine}
-                className="min-h-[48px] px-3 py-2 rounded-xl bg-[#36594C] hover:bg-[#29493D] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+                className="min-h-[48px] px-3 py-2 rounded-xl bg-[#1A725C] hover:bg-[#165A4A] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
                 <Settings size={15} />
                 <span>Edit Machine</span>
               </button>
@@ -5820,7 +5831,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={openLevelSelectScreen}
-                className="min-h-[48px] px-3 py-2 rounded-xl border border-[#D7E1D7] bg-[#FFFAF3] hover:bg-[#EDF3ED] text-[#334D43] font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+                className="min-h-[48px] px-3 py-2 rounded-xl border border-[#31555A] bg-[#081E20] hover:bg-[#0D292E] text-[#FFF6DF] font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
                 <Home size={15} />
                 <span>Level Select</span>
               </button>
@@ -5832,12 +5843,13 @@ export default function App() {
       {/* LEVEL COMPLETE RESULTS MODAL */}
       {gameState.status === 'LEVEL_COMPLETE' && runResult && (
         <MenuOverlay tone="victory" zIndex={40}>
-          <div className="w-full max-w-md max-h-[calc(100dvh-16px)] overflow-y-auto flex flex-col items-center bg-white text-[#334D43] border border-[#D7E1D7] rounded-2xl p-5 [@media(max-height:450px)]:p-3 gap-3 [@media(max-height:450px)]:gap-1.5 shadow-xl">
-            <h2 className="text-2xl sm:text-3xl [@media(max-height:450px)]:text-xl font-semibold text-[#2F855A] text-center tracking-tight leading-tight">
+          <div className="w-full max-w-md max-h-[calc(100dvh-16px)] overflow-y-auto flex flex-col items-center bg-[#123337] text-[#FFF6DF] border border-[#31555A] rounded-2xl p-5 [@media(max-height:450px)]:p-3 gap-3 [@media(max-height:450px)]:gap-1.5 shadow-xl">
+            <HolidaySprig className="holiday-dialog-sprig" />
+            <h2 className="text-2xl sm:text-3xl [@media(max-height:450px)]:text-xl font-semibold text-[#80EBC1] text-center tracking-tight leading-tight">
               Course Complete!
             </h2>
 
-            <div className="w-full flex flex-col gap-1.5 [@media(max-height:450px)]:gap-1 bg-[#FFFAF3] border border-[#D7E1D7] rounded-xl p-3 [@media(max-height:450px)]:p-2 text-xs">
+            <div className="w-full flex flex-col gap-1.5 [@media(max-height:450px)]:gap-1 bg-[#081E20] border border-[#31555A] rounded-xl p-3 [@media(max-height:450px)]:p-2 text-xs">
               {[
                 {
                   title: 'Completion',
@@ -5859,14 +5871,14 @@ export default function App() {
                   key={b.title}
                   className="flex items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <span className="font-semibold text-[#334D43]">{b.title}: </span>
-                    <span className="text-[#66716A]">{b.desc}</span>
+                    <span className="font-semibold text-[#FFF6DF]">{b.title}: </span>
+                    <span className="text-[#B4D3CE]">{b.desc}</span>
                   </div>
                   <span
                     className={`shrink-0 w-6 h-6 rounded-full border flex items-center justify-center ${
                       b.ok
-                        ? 'bg-[#FBECEF] border-[#B95765] text-[#B95765]'
-                        : 'bg-white border-[#D7E1D7] text-[#B8C4D0]'
+                        ? 'bg-[#48222D] border-[#D93150] text-[#FF8497]'
+                        : 'bg-[#123337] border-[#31555A] text-[#B8C4D0]'
                     }`}>
                     <Star size={12} fill={b.ok ? 'currentColor' : 'none'} />
                   </span>
@@ -5874,12 +5886,12 @@ export default function App() {
               ))}
             </div>
 
-            <div className="flex items-center gap-3 text-xs font-mono font-semibold text-[#66716A] tabular-nums [@media(max-height:450px)]:hidden">
+            <div className="flex items-center gap-3 text-xs font-mono font-semibold text-[#B4D3CE] tabular-nums [@media(max-height:450px)]:hidden">
               <span>Time: {runResult.elapsedSec.toFixed(1)}s</span>
               <span>•</span>
               <span>Parts: {runResult.partCount}</span>
               <span>•</span>
-              <span className="text-[#36594C] font-semibold">
+              <span className="text-[#80EBC1] font-semibold">
                 +{runResult.pointsAwarded} pts
               </span>
             </div>
@@ -5894,7 +5906,7 @@ export default function App() {
                   persistActiveBlueprint();
                   startRun(nextCampaignLevel.id, gameState.score, false);
                 }}
-                className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-[#B95765] hover:bg-[#A74755] text-white font-semibold text-base shadow-sm flex items-center justify-center gap-2 transition-colors">
+                className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-[#D93150] hover:bg-[#B92543] text-white font-semibold text-base shadow-sm flex items-center justify-center gap-2 transition-colors">
                 <Play size={18} />
                 <span>Next Course</span>
               </button>
@@ -5904,19 +5916,19 @@ export default function App() {
               <button
                 type="button"
                 onClick={restartAttempt}
-                className="min-h-[48px] px-2 py-2 rounded-xl border border-[#D7E1D7] bg-[#E8F2EB] hover:bg-[#DCEADD] text-[#36594C] font-semibold text-xs sm:text-sm transition-colors">
+                className="min-h-[48px] px-2 py-2 rounded-xl border border-[#31555A] bg-[#123B35] hover:bg-[#1B4640] text-[#80EBC1] font-semibold text-xs sm:text-sm transition-colors">
                 Replay
               </button>
               <button
                 type="button"
                 onClick={returnToEditMachine}
-                className="min-h-[48px] px-2 py-2 rounded-xl border border-[#D7E1D7] bg-[#FFFAF3] hover:bg-[#EDF3ED] text-[#334D43] font-semibold text-xs sm:text-sm transition-colors">
+                className="min-h-[48px] px-2 py-2 rounded-xl border border-[#31555A] bg-[#081E20] hover:bg-[#0D292E] text-[#FFF6DF] font-semibold text-xs sm:text-sm transition-colors">
                 Edit Machine
               </button>
               <button
                 type="button"
                 onClick={openLevelSelectScreen}
-                className="min-h-[48px] px-2 py-2 rounded-xl bg-[#36594C] hover:bg-[#29493D] text-white font-semibold text-xs sm:text-sm transition-colors">
+                className="min-h-[48px] px-2 py-2 rounded-xl bg-[#1A725C] hover:bg-[#165A4A] text-white font-semibold text-xs sm:text-sm transition-colors">
                 Level Select
               </button>
             </div>
@@ -5927,12 +5939,13 @@ export default function App() {
       {/* GRAND VICTORY MODAL */}
       {gameState.status === 'VICTORY' && (
         <MenuOverlay tone="victory" zIndex={40}>
-          <div className="w-full max-w-md max-h-[calc(100dvh-16px)] overflow-y-auto flex flex-col items-center bg-white text-[#334D43] border border-[#D7E1D7] rounded-2xl p-5 [@media(max-height:450px)]:p-3 gap-3 [@media(max-height:450px)]:gap-1.5 shadow-xl">
-            <div className="w-12 h-12 rounded-full bg-[#FBECEF] border border-[#B95765]/30 text-[#B95765] flex items-center justify-center [@media(max-height:450px)]:hidden">
+          <div className="w-full max-w-md max-h-[calc(100dvh-16px)] overflow-y-auto flex flex-col items-center bg-[#123337] text-[#FFF6DF] border border-[#31555A] rounded-2xl p-5 [@media(max-height:450px)]:p-3 gap-3 [@media(max-height:450px)]:gap-1.5 shadow-xl">
+            <div className="w-12 h-12 rounded-full bg-[#48222D] border border-[#D93150]/30 text-[#FF8497] flex items-center justify-center [@media(max-height:450px)]:hidden">
               <Trophy size={24} />
             </div>
 
-            <h2 className="text-2xl sm:text-3xl [@media(max-height:450px)]:text-xl font-semibold text-[#36594C] text-center tracking-tight leading-tight">
+            <HolidaySprig className="holiday-dialog-sprig" />
+            <h2 className="text-2xl sm:text-3xl [@media(max-height:450px)]:text-xl font-semibold text-[#80EBC1] text-center tracking-tight leading-tight">
               {currentLevel.id === 6
                 ? 'Princess Rescued!'
                 : currentLevel.campaignId === 'contraption_trials_w1'
@@ -5942,7 +5955,7 @@ export default function App() {
                     : 'Grand Engineer!'}
             </h2>
 
-            <p className="text-xs sm:text-sm font-semibold text-center text-[#66716A]">
+            <p className="text-xs sm:text-sm font-semibold text-center text-[#B4D3CE]">
               {currentLevel.id === 6
                 ? 'The Beast is defeated and the Princess is safe! All 6 Odd Machines courses conquered!'
                 : currentLevel.campaignId === 'contraption_trials_w1'
@@ -5951,7 +5964,7 @@ export default function App() {
                     ? 'All 8 Builder Challenges conquered!'
                     : 'All 6 Odd Machines courses conquered!'}{' '}
               Score:{' '}
-              <span className="font-mono font-semibold text-[#334D43]">
+              <span className="font-mono font-semibold text-[#FFF6DF]">
                 {gameState.score}
               </span>{' '}
               • Badges: {currentCampaignBadgesEarned}/
@@ -5959,25 +5972,25 @@ export default function App() {
             </p>
 
             {runResult && (
-              <div className="w-full flex flex-col gap-1 bg-[#FFFAF3] border border-[#D7E1D7] rounded-xl p-3 text-xs [@media(max-height:450px)]:hidden">
-                <div className="font-semibold text-[#36594C]">
+              <div className="w-full flex flex-col gap-1 bg-[#081E20] border border-[#31555A] rounded-xl p-3 text-xs [@media(max-height:450px)]:hidden">
+                <div className="font-semibold text-[#80EBC1]">
                   {currentLevel.campaignIndex}. {currentLevel.name} Badges:
                 </div>
                 <div className="flex items-center justify-between">
                   <span>Completion</span>
-                  <span className="text-[#B95765]">
+                  <span className="text-[#FF8497]">
                     {runResult.achievements.completion ? '★' : '☆'}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span>{currentLevel.achievements.efficiencyText}</span>
-                  <span className="text-[#B95765]">
+                  <span className="text-[#FF8497]">
                     {runResult.achievements.efficiency ? '★' : '☆'}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span>{currentLevel.achievements.masteryText}</span>
-                  <span className="text-[#B95765]">
+                  <span className="text-[#FF8497]">
                     {runResult.achievements.mastery ? '★' : '☆'}
                   </span>
                 </div>
@@ -5989,7 +6002,7 @@ export default function App() {
               autoFocus
               data-testid="start-button"
               onClick={resetGame}
-              className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-[#B95765] hover:bg-[#A74755] text-white font-semibold text-base shadow-sm flex items-center justify-center gap-2 transition-colors">
+              className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-[#D93150] hover:bg-[#B92543] text-white font-semibold text-base shadow-sm flex items-center justify-center gap-2 transition-colors">
               <RotateCw size={18} />
               <span>PLAY AGAIN</span>
             </button>
@@ -5998,21 +6011,21 @@ export default function App() {
               <button
                 type="button"
                 onClick={restartAttempt}
-                className="min-h-[48px] px-2 py-2 rounded-xl border border-[#D7E1D7] bg-[#E8F2EB] hover:bg-[#DCEADD] text-[#36594C] font-semibold text-xs sm:text-sm transition-colors">
+                className="min-h-[48px] px-2 py-2 rounded-xl border border-[#31555A] bg-[#123B35] hover:bg-[#1B4640] text-[#80EBC1] font-semibold text-xs sm:text-sm transition-colors">
                 Replay
               </button>
 
               <button
                 type="button"
                 onClick={returnToEditMachine}
-                className="min-h-[48px] px-2 py-2 rounded-xl border border-[#D7E1D7] bg-[#FFFAF3] hover:bg-[#EDF3ED] text-[#334D43] font-semibold text-xs sm:text-sm transition-colors">
+                className="min-h-[48px] px-2 py-2 rounded-xl border border-[#31555A] bg-[#081E20] hover:bg-[#0D292E] text-[#FFF6DF] font-semibold text-xs sm:text-sm transition-colors">
                 Edit Machine
               </button>
 
               <button
                 type="button"
                 onClick={openLevelSelectScreen}
-                className="min-h-[48px] px-2 py-2 rounded-xl bg-[#36594C] hover:bg-[#29493D] text-white font-semibold text-xs sm:text-sm transition-colors">
+                className="min-h-[48px] px-2 py-2 rounded-xl bg-[#1A725C] hover:bg-[#165A4A] text-white font-semibold text-xs sm:text-sm transition-colors">
                 Level Select
               </button>
             </div>
