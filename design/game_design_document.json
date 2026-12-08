@@ -1,0 +1,135 @@
+{
+  "title": "Odd Machines",
+  "language": [
+    "en"
+  ],
+  "hook": "Build quirky contraptions conquer obstacles",
+  "game_overview": "Assemble quirky geometric vehicles on a snap-to-grid workbench, then drive and boost through five handcrafted 2D physics challenges.",
+  "artstyle": "modern-vector",
+  "genre": "puzzle",
+  "winning_condition": "Complete all five handcrafted physics courses by building a connected vehicle that fulfills each level's collection, delivery, jump, or demolition objectives.",
+  "losing_condition": "A run fails when the cockpit is destroyed, the machine or required cargo falls below the course, or required fragile cargo breaks. An empty fuel tank alone or a temporary flip must not cause failure while the player can still recover. If upside down and stationary for several seconds, offer Restart Attempt and Edit Machine without deleting the blueprint. Always allow instant retry with blueprint preserved.",
+  "player_mode": "single_player",
+  "supported_orientations": [
+    "landscape"
+  ],
+  "input_methods": [
+    "mouse",
+    "keyboard",
+    "touch"
+  ],
+  "score_options": {
+    "score_type": "points",
+    "score_order": "higher_is_better"
+  },
+  "low_end_device_support": true,
+  "mobile_playable": true,
+  "tv_playable": false,
+  "content_descriptors": [],
+  "controls": [
+    {
+      "input": "A / D or Left / Right Arrows / Touch: Left-thumb floating stick (analog X)",
+      "action": "Drive powered wheels backward or forward and stabilize vehicle pitch."
+    },
+    {
+      "input": "Space / Up Arrow / Touch: Right-thumb Boost (hold)",
+      "action": "Fire all directional boosters while limited fuel remains."
+    },
+    {
+      "input": "Mouse Drag / Touch: Tap & Drag on Grid",
+      "action": "Place, select, and reposition vehicle parts on the snap-to-grid workbench."
+    },
+    {
+      "input": "R / Editor Rotate Button",
+      "action": "Rotate the selected or ghost part in 90-degree increments."
+    },
+    {
+      "input": "Delete / Backspace / Editor Remove Button",
+      "action": "Remove the selected part from the workbench."
+    },
+    {
+      "input": "Ctrl+Z / Ctrl+Y / Editor Undo & Redo Buttons",
+      "action": "Undo or redo construction steps on the workbench."
+    },
+    {
+      "input": "B / Launch & Edit Machine Buttons",
+      "action": "Launch the assembled vehicle into the course or return to editing with the blueprint preserved."
+    },
+    {
+      "input": "Escape / Pause Button",
+      "action": "Pause the game and open volume, reduced-motion, and navigation settings."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Touch Controls Plan",
+      "content": "In the workbench editor, players use direct tap and drag on the grid plus compact toolbar buttons for Rotate, Delete, Undo/Redo, Starter Blueprint, Center of Mass, Preview, and Launch. During driving, the left thumb operates an analog floating stick (X-axis for reverse/forward wheel drive) and the right thumb holds a single Boost button (with top-bar tap buttons for Restart Attempt, Edit Machine, and Pause). Keyboard and mouse remain active simultaneously on all devices.",
+      "summary": "Direct tap-and-drag editing on the workbench; floating left-thumb drive stick and right-thumb boost hold during driving."
+    },
+    {
+      "title": "Design Pillars",
+      "content": "1. Expressive Engineering: Six distinct, snap-together parts create surprising vehicles whose shape directly dictates performance. 2. Honest Readable Physics: Real weight distribution, wheel traction, gravity, off-center booster torque, and collision impulses make every failure immediately instructive. 3. Frictionless Iteration: One-tap separation between Restart Attempt and Edit Machine keeps retries instant and preserves blueprints automatically. 4. Geometric Craft: Warm drafting-paper backgrounds, crisp charcoal outlines, teal machinery, coral accents, and yellow boosters make the playground crisp and joyful.",
+      "summary": "Tactile contraption engineering, honest readable physics, and geometric Bauhaus clarity."
+    },
+    {
+      "title": "Core Loop",
+      "content": "Players select one of five levels, optionally inspect the terrain via Course Preview, and assemble a connected vehicle on the snap-to-grid workbench using the level's part inventory. Launching drops the rigid composite vehicle into the 2D physics world. Players drive, balance, boost, protect cargo, or smash barriers to satisfy all live objectives. Victory triggers the Results screen awarding three independent achievements (Completion, Efficiency for part budget, and Mastery for skill/speed/integrity). Failure shows a concise, specific reason (e.g., 'Energy Cell cracked on impact', 'Machine tumbled into the canyon', 'Booster fuel depleted mid-gap') with separate Restart Attempt (full instant reset of fuel, cargo, damage, hazards, gears, and debris) and Edit Machine (returns to workbench with blueprint intact).",
+      "summary": "Preview course -> Assemble connected machine -> Launch & drive -> Instant retry or refine blueprint -> Earn independent achievements."
+    },
+    {
+      "title": "Vehicle Construction & Six Parts",
+      "content": "Workbench Editor supports place, select, move, 90-degree rotate (R), delete (Del), undo/redo (Ctrl+Z/Ctrl+Y), translucent ghost placement preview, remaining per-level part inventory badges, directional thrust arrows on boosters, an optional Center of Mass (CoM) marker toggle, and an optional Starter Blueprint button. Validation runs live: every machine requires 1 Cockpit, all parts must form an orthogonally connected graph to the Cockpit, and overlaps or disconnected pieces highlight in coral red with clear warnings before launch. Returning from driving preserves the exact blueprint.\n\nSix Mechanical Parts:\n1. Cockpit (Required, 1 per machine): Teal armored capsule with an expressive reactive pilot gauge/eyes; anchors the vehicle connectivity graph and holds core mass.\n2. Frame Beam: Lightweight structural strut linking components and shaping wheelbase or protective roll cages.\n3. Powered Wheel: Rubber-rimmed geometric wheel with spring suspension, motor torque (A/D), and ground traction.\n4. Cargo Tray: Recessed coral-trimmed cradle that automatically loads and cradles the fragile Energy Cell at launch.\n5. Directional Booster: Golden-yellow thruster firing along its rotated arrow when holding Space/Up; consumes shared limited fuel and applies real force + rotational torque relative to the vehicle's Center of Mass.\n6. Heavy Ram: Dense charcoal-and-coral reinforced nose wedge that shifts weight forward, shields the chassis, and deals high kinetic smash damage to barriers and targets.",
+      "summary": "Snap-to-grid workbench with validation, undo/redo, center of mass, starter blueprints, and six mechanical parts."
+    },
+    {
+      "title": "Five Handcrafted Levels",
+      "content": "Level 1 — FIRST GEAR: Parts: Cockpit (1), Frame Beam (4), Powered Wheel (3). Gentle rolling slopes and three spinning golden gears leading to a checkered finish pad. Includes a brief, non-intrusive contextual tutorial covering place, connect, launch, and drive. Achievements: Completion (collect 3 gears & finish), Efficiency (<= 5 parts), Mastery (finish under 18s).\n\nLevel 2 — PRECIOUS DELIVERY: Introduces Cargo Tray. Parts: Cockpit (1), Frame Beam (5), Powered Wheel (4), Cargo Tray (1). Carry a fragile Energy Cell loaded into the Cargo Tray at launch across rhythmic bumps and a steady incline into a marked Delivery Bay. Live cargo condition bar reacts to hard jolts; requires intact cargo resting steadily inside the bay for 1.5s. Achievements: Completion (deliver intact cell), Efficiency (<= 7 parts), Mastery (cell condition >= 85%).\n\nLevel 3 — ACROSS THE DIVIDE: Introduces Directional Booster with limited fuel. Parts: Cockpit (1), Frame Beam (5), Powered Wheel (4), Directional Booster (2). Features a Course Preview view before building, an angled launch ramp spanning a deep canyon gap, and a bounded landing zone with a backstop. Requires balanced booster placement and controlled braking to settle inside the zone. Achievements: Completion (land safely in zone), Efficiency (<= 7 parts), Mastery (at least 25% fuel remaining).\n\nLevel 4 — BREAKTHROUGH: Introduces Heavy Ram. Parts: Cockpit (1), Frame Beam (6), Powered Wheel (4), Directional Booster (2), Heavy Ram (2). Smash through a breakable timber-and-steel barrier, time an approach past a slow, clearly telegraphed oscillating mechanical sweeper arm, destroy the fortified mechanical Target Core, and roll into the Exit Zone. Satisfying geometric debris and cracked damage states. Achievements: Completion (disable target & exit), Efficiency (<= 9 parts), Mastery (cockpit takes zero sweeper hits).\n\nLevel 5 — THE GRAND MACHINE: Full 6-part toolkit. Parts: Cockpit (1), Frame Beam (7), Powered Wheel (4), Cargo Tray (1), Directional Booster (2), Heavy Ram (2). Deliver an intact fragile Energy Cell across rough undulating terrain, clear a manageable canyon gap using balanced thrust, smash a breakable gate with a ram, and settle safely in the Grand Delivery Bay. Achievements: Completion (deliver intact cargo), Efficiency (<= 11 parts), Mastery (cargo >= 80% condition & finish under 35s).",
+      "summary": "Exactly five escalating challenges introducing parts progressively with per-level inventories and three independent badges."
+    },
+    {
+      "title": "Core Mechanics",
+      "content": "Physics Engine: Custom deterministic fixed-timestep (60 Hz) 2D rigid-body simulation. Assembled parts form a composite rigid body whose total mass, Center of Mass (CoM), and moment of inertia are computed from exact grid coordinates and per-part densities (Heavy Ram > Cockpit > Wheel > Booster > Cargo Tray > Beam). Wheels cast suspension rays against piecewise terrain segments, applying normal spring-damper forces and Coulomb traction torque along terrain tangents. Boosters exert directional thrust at their mount offset, producing real pitch torque if mounted above or below the CoM. Cargo Physics: The fragile Energy Cell simulates as a coupled dynamic body resting inside the Cargo Tray; excessive collision impulses or tipping out reduce its integrity (0-100%) and shatter it at 0%. Destruction & Hazards: Breakable barriers and the mechanical target track structural HP, fracture into tumbling geometric debris pieces on break, and respond strongly to Heavy Ram momentum. The Level 4 sweeper oscillates on a clear visual arc with a pulsing coral telegraph before each downward pass. Persistence: Saves per-level blueprints, level unlocks, independent Completion/Efficiency/Mastery awards, and volume/reduced-motion preferences in localStorage.",
+      "summary": "Composite rigid-body physics, spring-damper wheels, CoM torque, cargo fragility, destructibles, and independent achievements."
+    },
+    {
+      "title": "Movement & Scrolling Alignment",
+      "content": "Scrolling Axis: Horizontal left-to-right side-scrolling. Asset Orientation Baseline: All vehicle parts, cockpit, directional boosters (default orientation), heavy rams, and hazards are drawn in crisp side-profile facing right (3 o'clock). Movement Physics Dynamics: Continuous 2D rigid-body kinetics with gravity, rotational inertia, wheel suspension damping, slope traction, aerodynamic drag, and booster thrust vectors. Camera Behavior: Workbench mode frames the grid beside the starting pad; Course Preview smoothly pans across the full level terrain and objectives; Driving mode tracks the vehicle with a smooth velocity-based forward look-ahead offset and subtle dynamic zoom.",
+      "summary": "Horizontal left-to-right side-scrolling physics world with forward-looking camera and course preview."
+    },
+    {
+      "title": "Visual Hierarchy & Layering",
+      "content": "Layer Separation: Background uses quiet, warm cream/parchment drafting paper (#F5EFE0) with faint architectural grid lines, subtle parallax geometric arches, and low-contrast muted sandstone hills (#E6DCC8, #D9CEB8) with zero collision. Playfield terrain uses solid slate-sand blocks with crisp charcoal (#1F242B) 3px outlines and subtle hatching. Vehicle machinery pops in Bauhaus teal (#1C8A8A), coral red (#E85D4A) accents, and golden yellow (#F2B705) boosters and gears. Hazard Affordance: Sweeper arms, breakable weak seams, canyon danger markers, and editor overlap warnings share unmistakable coral-red chevron stripes and telegraph glows. HUD Overlay Integration: Compact translucent parchment top bar shows level title, live objectives, fuel/cargo meters, and quick controls without obstructing the center playfield. Full Canvas Utilization: The side-scrolling world spans 100% of the viewport width and height.",
+      "summary": "Bauhaus warm-paper drafting backgrounds with high-contrast charcoal-outlined teal, coral, and yellow playfield."
+    },
+    {
+      "title": "Characters & Enemies",
+      "content": "Expressive Cockpit: The player's teal geometric cockpit features a circular brass-rimmed viewport with animated minimalist eyes/dial that squint during boost, widen during big jumps, wobble on bumps, and celebrate at the finish. Mechanical Sweeper (Level 4): A pivoting charcoal-and-coral geometric pendulum crane mounted above the target arena; displays a circular timing dial and yellow-to-coral telegraph flash before swinging across the lane. Fortified Target Core (Level 4): A humming coral-and-teal turbine generator shielded behind a breakable barrier that sparks, cracks, and bursts into tumbling geometric plates when rammed.",
+      "summary": "Expressive geometric cockpit pilot plus mechanical sweeper hazard and fortified target core."
+    },
+    {
+      "title": "Fairness Tools",
+      "content": "1. Course Preview: Players can pan across the entire course before launching (and Level 3 opens with a helpful quick preview). 2. Starter Blueprint Toggle: Every level offers an optional working-baseline starter blueprint so stuck players can inspect valid builds and tweak from there. 3. Center of Mass Toggle: Displays a live CoM crosshair on the workbench to teach balance and booster torque alignment. 4. Live Validation Highlights: Disconnected or overlapping parts pulse in coral with clear inline hints. 5. Concise Failure Diagnostics: Every failed attempt states the exact cause (e.g., 'Cargo tray tipped—try a wider wheelbase' or 'Booster angled too steeply') alongside instant Retry and Edit Machine buttons.",
+      "summary": "Course preview, starter blueprints, Center of Mass indicator, ghost previews, and specific failure reasons."
+    },
+    {
+      "title": "Juice & Game Feel",
+      "content": "Anticipation/Input Juice: Crisp mechanical ratchet clicks and subtle scale pop when snapping or rotating grid parts; ghost silhouette preview; sweeper charge-up beep and arc indicator. State Change Juice: Spoked wheels rotate proportionally to angular velocity with spring compression; boosters emit geometric yellow/coral exhaust puffs and warm glow; cargo integrity meter pulses gently on jolts; expressive cockpit eyes react to speed and airtime. Impact/Resolution Juice: Restrained geometric impact sparks, clean tumbling debris polygons on barrier/target destruction, brief micro screen shake (disabled under Reduced Motion), and synthesized Web Audio mechanical ratchets, wheel hum, thruster roar, wood/steel crunches, and triumphant fanfare chimes.",
+      "summary": "Tactile snap feedback, spinning wheels, exhaust trails, restrained Bauhaus debris, and procedural mechanical audio."
+    },
+    {
+      "title": "Social Mechanics & Audience",
+      "content": "Designed for single-player creative puzzle enthusiasts and casual physics tinkerers. Replayability is driven by three independent per-level achievements—Completion, Efficiency (minimal part count), and Mastery (speed, fuel conservation, or pristine cargo)—encouraging players to revisit levels with smarter, leaner contraptions.",
+      "summary": "Single-player engineering puzzle designed for creative tinkerers and mastery chasers."
+    },
+    {
+      "title": "Accessibility",
+      "content": "Includes a persistent Reduced Motion toggle (eliminates screen shake, flashes, and intense particle bursts), separate Music and SFX volume sliders plus quick mute, distinct geometric silhouettes and directional icons paired with color cues (colorblind-friendly), concise readable typography, and full parity across keyboard, mouse, and touch inputs.",
+      "summary": "Reduced-motion toggle, independent volume sliders, clear color-plus-shape cues, and full keyboard/mouse/touch support."
+    },
+    {
+      "title": "Structural Integrity",
+      "content": "Complete polished flow: Title Screen (with Bauhaus geometric animated backdrop, Play, Continue, Settings) -> Five-Level Selector (displaying all 5 levels, part unlocks, and independent Completion/Efficiency/Mastery stars) -> Workbench Build Screen (snap grid, part palette, undo/redo, rotate, delete, CoM toggle, Starter Blueprint, Course Preview, Launch) -> Live Gameplay HUD (objectives checklist, fuel bar, cargo condition bar, Restart Attempt, Edit Machine, Pause) -> Pause Modal (Resume, Restart, Edit Machine, Music/SFX volume, Reduced Motion, Level Select) -> Results Modal (award summary, stats, Next Level, Replay, Edit Machine). All blueprints, level completion, achievement badges, and settings persist automatically in localStorage with safe fallback.",
+      "summary": "Title screen, five-level selector, workbench, gameplay HUD, pause menu, results screen, and local persistence."
+    }
+  ]
+}

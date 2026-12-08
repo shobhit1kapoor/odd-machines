@@ -1,0 +1,86 @@
+{
+  "schema": [
+    {
+      "name": "gravity",
+      "type": "number",
+      "label": "Gravity (px/s²)",
+      "default": 480,
+      "min": 420,
+      "max": 980,
+      "step": 20
+    },
+    {
+      "name": "wheelTorque",
+      "type": "number",
+      "label": "Wheel Drive Power",
+      "default": 520,
+      "min": 300,
+      "max": 850,
+      "step": 20
+    },
+    {
+      "name": "boosterThrust",
+      "type": "number",
+      "label": "Booster Thrust Force",
+      "default": 4200,
+      "min": 2200,
+      "max": 6500,
+      "step": 100
+    },
+    {
+      "name": "fuelCapacity",
+      "type": "number",
+      "label": "Booster Fuel Capacity",
+      "default": 100,
+      "min": 50,
+      "max": 180,
+      "step": 10
+    },
+    {
+      "name": "cargoDurabilityScale",
+      "type": "number",
+      "label": "Cargo Durability",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "step": 0.1
+    },
+    {
+      "name": "ramDamageMultiplier",
+      "type": "number",
+      "label": "Heavy Ram Impact Power",
+      "default": 1.0,
+      "min": 0.6,
+      "max": 2.0,
+      "step": 0.1
+    },
+    {
+      "name": "defaultMusicVolume",
+      "type": "number",
+      "label": "Default Music Volume",
+      "default": 0.25,
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    },
+    {
+      "name": "defaultSfxVolume",
+      "type": "number",
+      "label": "Default SFX Volume",
+      "default": 0.65,
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    }
+  ],
+  "values": {
+    "gravity": 480,
+    "wheelTorque": 520,
+    "boosterThrust": 4200,
+    "fuelCapacity": 100,
+    "cargoDurabilityScale": 1.0,
+    "ramDamageMultiplier": 1.0,
+    "defaultMusicVolume": 0.25,
+    "defaultSfxVolume": 0.65
+  }
+}
